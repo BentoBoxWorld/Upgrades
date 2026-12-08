@@ -1,0 +1,234 @@
+upgrades:
+  commands:
+    main:
+      parameters: ""
+      description: "Open de upgrade shop interface"
+    admin:
+      description: "Open de admin interface voor upgrades"
+  error:
+    costwithdraw: "&c Kon geen geld opnemen. Je moet hierover met een beheerder spreken"
+    increasenolimits: "&c Je kunt de limieten van iets dat niet beperkt is niet verhogen. Je moet hierover met een beheerder spreken"
+    notonisland: "&c Je moet op je eiland zijn om dat te doen"
+    rangeovermax: "&c Je hebt geprobeerd je eiland bereik over het maximum uit te breiden? Je moet hierover met een beheerder spreken"
+    placeblock: "&c Voordat je deze upgrade koopt, moet je minstens één blok plaatsen/breken"
+    loaderror: "&c [what] kon niet worden geladen. Kijk in de console op fouten"
+    upgradeinvalid: "&c Upgrade [what] [upgradeId] is niet geldig. Het zal worden genegeerd"
+    unknownerror: "&c Er is een fout opgetreden. Kijk in de console op fouten"
+    noiteminhand: "&c Je hebt geen item in je hand"
+    rewardinvalid: "&c Deze upgrade is niet correct ingesteld, dus je bent niet in rekening gebracht. Vertel een beheerder dat hij de console moet controleren"
+  message:
+    skipupgradeload: "&c Upgrade [what] [upgradeId] was al geladen"
+    upgradeload: "&a Upgrade [what] [upgradeId] werd geladen"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "Schrijf de unieke naam voor deze upgrade"
+        gettierid: "Schrijf de unieke naam voor deze laag"
+        getupgradedataname: |-
+          Schrijf weergegeven naam
+          Actueel is '[name]'
+        getupgradedatadesc: |-
+          Schrijf de upgrade beschrijving. Elk bericht zal een nieuwe regel in beschrijving
+          Schrijf '[end]' om prompt te beëindigen
+        getupgradedataorder: |-
+          Schrijf de upgrade volgorde. Standaard is -1, -1 is laatst.
+          Voor upgrade in dezelfde volgorde wordt alfabetische volgorde gebruikt.
+        getupgradetiername: |-
+          Schrijf weergegeven naam
+          Actueel is '[name]'
+        getupgradetierdesc: |-
+          Schrijf de laag beschrijving. Elk bericht zal een nieuwe regel in beschrijving
+          Schrijf '[end]' om prompt te beëindigen
+      invalid:
+        getupgradeid: "&c Deze naam is al in gebruik. Kies een ander"
+        gettierid: "&c Deze naam is al in gebruik. Kies een ander"
+        getupgradedataorder: "&c Volgorde moet een getal groter dan -1 zijn"
+  ui:
+    upgradepanel:
+      currentlevel: "&7 Niveau: &a[current]&7 / &2[max]"
+      islandneed: "Eiland Min Niveau: [islandlevel]"
+      limitsupgrade: "[block] limieten upgrade van [level]"
+      limitsupgradedone: "&a Je eiland [block] limieten werden verhoogd met [level]"
+      maxlevel: "Maximaal niveau bereikt"
+      moneycost: "Geldkosten: [cost]"
+      nolimitsupgrade: "&7[block] limieten upgrade"
+      norangeupgrade: "&7 Bereik upgrade"
+      rangeupgrade: "Bereik upgrade van [rangelevel]"
+      rangeupgradedone: "&a Je eiland bereik werd verhoogd met [rangelevel] blokken"
+      tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      title: "Eiland upgrade shop"
+      tryreloadlevel: "Vergeet niet je eiland niveau bij te werken met het level commando"
+      previous:
+        name: "&7Vorige pagina"
+        description: "&7Ga naar vorige pagina"
+        tooltip: "Klik om naar vorige pagina te gaan"
+      next:
+        name: "&7Volgende pagina"
+        description: "&7Ga naar volgende pagina"
+        tooltip: "Klik om naar volgende pagina te gaan"
+      upgrade:
+        tooltip: "Klik om upgrade te kopen"
+    editupgradepanel:
+      active: "Actief"
+      activedesc: "Klik om inactief te maken"
+      inactive: "Inactief"
+      inactivedesc: "Klik om actief te maken"
+      description: "Werkelijke beschrijving"
+      namedesc: "Werkelijke naam, getoond aan de speler"
+      icon: "Upgrade icoon"
+      icondesc: |-
+        Klik om te wijzigen
+        Zal item in je hand nemen
+      tieradd: "Laag toevoegen"
+      tieredit: "Laag bewerken"
+      tierdelete: "Laag verwijderen"
+      tierrequired: "Voeg minstens één laag toe voordat je bewerkt of verwijdert"
+      order: "Werkelijke volgorde: [order]"
+      orderdesc: |-
+        Klik om volgorde te wijzigen
+        upgrade van dezelfde volgorde zal alfabetisch worden gesorteerd
+    edittierpanel:
+      namedesc: "Werkelijke naam, getoond aan de speler"
+      description: "Werkelijke beschrijving"
+      icon: "Laag icoon"
+      icondesc: |-
+        Klik om te wijzigen
+        Zal item in je hand nemen
+      nblevel: "Aantal keren dat je deze laag kunt kopen"
+      nbleveldesc: |-
+        Werkelijk [actual]
+        Linkermuisklik om te verlagen
+        Rechtermuisklik om te verhogen
+      order: "Verander de volgorde van lagen"
+      orderdesc: |-
+        Werkelijk [actual]/[max]
+        Linkermuisklik om volgorde te verlagen
+        Rechtermuisklik om volgorde te verhogen
+      prices: "Prijzen"
+      rewards: "Beloningen"
+    listadmintierpricepanel:
+      title: "Prijslijst"
+      create: "Nieuwe prijs toevoegen"
+      leftdesc: "&cLinkermuisklik: bijwerken"
+      rightdesc: "&cRechtermuisklik: verwijderen"
+    listadminpricepanel:
+      title: "Lijst met beschikbare prijzen"
+    listadmintierrewardpanel:
+      title: "Beloningslijst"
+      create: "Nieuwe beloning toevoegen"
+      leftdesc: "&cLinkermuisklik: bijwerken"
+      rightdesc: "&cRechtermuisklik: verwijderen"
+    listadminrewardpanel:
+      title: "Lijst met beschikbare beloningen"
+    islandlevelpricepanel:
+      title: "Eiland niveau prijs"
+    buttons:
+      return: "Terug"
+      exit: "Afsluiten"
+      yesbutton: "Ja"
+      nobutton: "Nee"
+      addupgrade: "Upgrade toevoegen"
+      deleteupgrade: "Upgrade verwijderen"
+      editupgrade: "Upgrade bewerken"
+      active: "Actief"
+      validconf: "Geldige configuratie"
+      invalidconf: "Ongeldige configuratie"
+      noupgrades: "Nog geen upgrades — klik op 'Upgrade toevoegen' om er een aan te maken"
+      leftclickedit: "&aLinkermuisklik: Bewerken"
+      rightclickdelete: "&cRechtermuisklik: Verwijderen"
+    titles:
+      adminupgrade: "Upgradebeheer"
+      delete: "Verwijderen: [name]"
+      editlist: "Lijst: bewerken"
+      deletelist: "Lijst: verwijderen"
+      listupgradetier: "Laag lijst voor upgrade [upgradedata]"
+      listupgradeprices: "Prijslijst voor deze laag"
+  prices:
+    islandlevel:
+      name: "Eiland niveau"
+      description: "Min. eiland niveau: [level]"
+      admindescription: |-
+        Voeg een minimaal vereist niveau toe
+        Deze prijs gebruikt niets
+      paneltitle: "Eiland niveau prijs"
+      rulequestion: |-
+        Voer de nieuwe regel voor deze eiland niveau prijs in
+        Werkelijk: [actual]
+    money:
+      name: "Geld"
+      description: "Kost [amount] geld"
+      admindescription: "Rekent Vault-valuta af"
+      paneltitle: "Geld prijs"
+      rulequestion: |-
+        Voer kostenformule in (bijv. 100*[level])
+        Werkelijk: [actual]
+    item:
+      name: "Item"
+      description: "Kost [amount]x [item]"
+      admindescription: "Vereist items uit inventaris"
+      paneltitle: "Item prijs"
+    permission:
+      name: "Toestemming"
+      description: "Vereist toestemming [permission]"
+      admindescription: "Poort op basis van toestemming"
+      paneltitle: "Toestemming prijs"
+      rulequestion: |-
+        Voer toestemmingsknooppunt in
+        Werkelijk: [actual]
+  rewards:
+    rangeupgrade:
+      name: "Bereik upgrade"
+      description: "Vergroot grens met [rangelevel] blokken"
+      admindescription: |-
+        Vergroot de eilandgrensgrootte
+        Zorg ervoor dat je niet over de eilandlimiet gaat
+      paneltitle: "Bereik upgrade beloning"
+      rulequestion: |-
+        Voer bereikformule in (bijv. 5, of 2*[level])
+        Werkelijk: [actual]
+      invalidrule: "Ongeldige formule. Gebruik een getal of wiskundige uitdrukking (bijv. 5, 2*[level])"
+      setformula: "Bereikformule instellen"
+      formulastatus: "Formule OK"
+      formulaneeded: "Formule nodig"
+      formulaneededdesc: "Klik op het pictogram Papier om een bereikformule in te stellen"
+    limits:
+      name: "Limieten upgrade"
+      description: "Verhoog [type] limiet voor [target] met [amount]"
+      admindescription: "Verhoog blok-/entiteitslimieten (vereist Limits addon)"
+      paneltitle: "Limieten beloning"
+    command:
+      name: "Commando"
+      description: "Voert commando's uit bij upgrade"
+      admindescription: "Voer console- of speler commando's uit"
+      paneltitle: "Commando beloning"
+    spawner:
+      name: "Spawnerversterking"
+      description: "+[amount] entiteiten per spawner trigger"
+      admindescription: "Spawn extra entiteiten per spawner activering"
+      paneltitle: "Spawner boost beloning"
+      rulequestion: |-
+        Voer spawn bonus formule in (bijv. 0.5, 0.1*[level])
+        Werkelijk: [actual]
+      invalidrule: "Ongeldige formule. Gebruik een getal of wiskundige uitdrukking (bijv. 0.5, 0.1*[level])"
+      setformula: "Spawn bonus formule instellen"
+      formulastatus: "Formule OK"
+      formulaneeded: "Formule nodig"
+      formulaneededdesc: "Klik op het pictogram Papier om een spawn bonus formule in te stellen"
+    cropgrowth:
+      name: "Gewas Groei Boost"
+      description: "+[amount] extra groeistrigger per gewastik"
+      admindescription: "Verhoog groeisnelheid van gewas per eiland"
+      paneltitle: "Gewas groei beloning"
+      rulequestion: |-
+        Voer groei bonus formule in (bijv. 0.5, 0.1*[level])
+        Werkelijk: [actual]
+      invalidrule: "Ongeldige formule. Gebruik een getal of wiskundige uitdrukking (bijv. 0.5, 0.1*[level])"
+      setformula: "Groei bonus formule instellen"
+      formulastatus: "Formule OK"
+      formulaneeded: "Formule nodig"
+      formulaneededdesc: "Klik op het pictogram Papier om een groei bonus formule in te stellen"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "Bepaal wie kan upgraden"
+      name: "Upgrade Rang"

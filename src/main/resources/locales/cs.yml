@@ -1,0 +1,234 @@
+upgrades:
+  commands:
+    main:
+      parameters: ""
+      description: "Otevři rozhraní obchodu s vylepšeními"
+    admin:
+      description: "Otevři administrační rozhraní pro vylepšení"
+  error:
+    costwithdraw: "&c Nepodařilo se vybrat peníze. Měl bys o tom promluvit se správcem"
+    increasenolimits: "&c Nemůžeš zvýšit limity něčeho, co není omezeno. Měl bys o tom promluvit se správcem"
+    notonisland: "&c Musíš být na svém ostrově, aby sis mohl to udělat"
+    rangeovermax: "&c Pokusil ses rozšířit dosah svého ostrova nad maximum? Měl bys o tom promluvit se správcem"
+    placeblock: "&c Než si koupíš toto vylepšení, musíš umístit/zničit alespoň jeden blok"
+    loaderror: "&c [what] se nepodařilo načíst. Podívej se v konzoli na chyby"
+    upgradeinvalid: "&c Vylepšení [what] [upgradeId] není platné. Bude ignorováno"
+    unknownerror: "&c Došlo k chybě. Podívej se v konzoli na chyby"
+    noiteminhand: "&c Nemáš žádný předmět v ruce"
+    rewardinvalid: "&c Toto vylepšení není správně nastaveno, takže ti nebyla účtována žádná částka. Řekni správci, aby zkontroloval konzoli"
+  message:
+    skipupgradeload: "&c Vylepšení [what] [upgradeId] již bylo načteno"
+    upgradeload: "&a Vylepšení [what] [upgradeId] bylo načteno"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "Napiš jedinečné jméno pro toto vylepšení"
+        gettierid: "Napiš jedinečné jméno pro tuto úroveň"
+        getupgradedataname: |-
+          Napiš zobrazované jméno
+          Aktuálně je '[name]'
+        getupgradedatadesc: |-
+          Napiš popis vylepšení. Každá zpráva bude nový řádek v popisu
+          Napiš '[end]' pro ukončení výzvy
+        getupgradedataorder: |-
+          Napiš pořadí vylepšení. Výchozí je -1, -1 je poslední.
+          Pro vylepšení se stejným pořadím se používá abecední pořadí.
+        getupgradetiername: |-
+          Napiš zobrazované jméno
+          Aktuálně je '[name]'
+        getupgradetierdesc: |-
+          Napiš popis úrovně. Každá zpráva bude nový řádek v popisu
+          Napiš '[end]' pro ukončení výzvy
+      invalid:
+        getupgradeid: "&c Toto jméno je již zabrané. Vyber si jiné"
+        gettierid: "&c Toto jméno je již zabrané. Vyber si jiné"
+        getupgradedataorder: "&c Pořadí musí být číslo větší než -1"
+  ui:
+    upgradepanel:
+      currentlevel: "&7 Úroveň: &a[current]&7 / &2[max]"
+      islandneed: "Ostrov Min Úroveň: [islandlevel]"
+      limitsupgrade: "[block] vylepšení limitů [level]"
+      limitsupgradedone: "&a Limity [block] na tvém ostrově byly zvýšeny o [level]"
+      maxlevel: "Dosažena maximální úroveň"
+      moneycost: "Cena peněz: [cost]"
+      nolimitsupgrade: "&7[block] vylepšení limitů"
+      norangeupgrade: "&7 Vylepšení dosahu"
+      rangeupgrade: "Vylepšení dosahu [rangelevel]"
+      rangeupgradedone: "&a Dosah tvého ostrova byl rozšířen o [rangelevel] bloků"
+      tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      title: "Obchod s vylepšením ostrova"
+      tryreloadlevel: "Nezapomeň aktualizovat úroveň ostrova pomocí příkazu level"
+      previous:
+        name: "&7Předchozí stránka"
+        description: "&7Jdi na předchozí stránku"
+        tooltip: "Klikni pro návrat na předchozí stránku"
+      next:
+        name: "&7Další stránka"
+        description: "&7Jdi na další stránku"
+        tooltip: "Klikni pro přechod na další stránku"
+      upgrade:
+        tooltip: "Klikni na nákup vylepšení"
+    editupgradepanel:
+      active: "Aktivní"
+      activedesc: "Klikni pro deaktivaci"
+      inactive: "Neaktivní"
+      inactivedesc: "Klikni pro aktivaci"
+      description: "Skutečný popis"
+      namedesc: "Skutečné jméno, zobrazeno hráči"
+      icon: "Ikona vylepšení"
+      icondesc: |-
+        Klikni pro změnu
+        Vezme si předmět z tvé ruky
+      tieradd: "Přidat úroveň"
+      tieredit: "Upravit úroveň"
+      tierdelete: "Odstranit úroveň"
+      tierrequired: "Přidej alespoň jednu úroveň, než ji upravíš nebo odstraníš"
+      order: "Skutečné pořadí: [order]"
+      orderdesc: |-
+        Klikni pro změnu pořadí
+        vylepšení se stejným pořadím budou seřazena abecedně
+    edittierpanel:
+      namedesc: "Skutečné jméno, zobrazeno hráči"
+      description: "Skutečný popis"
+      icon: "Ikona úrovně"
+      icondesc: |-
+        Klikni pro změnu
+        Vezme si předmět z tvé ruky
+      nblevel: "Počet, kolikrát můžeš tuto úroveň koupit"
+      nbleveldesc: |-
+        Aktuálně [actual]
+        Levý klik pro snížení
+        Pravý klik pro zvýšení
+      order: "Změň pořadí úrovní"
+      orderdesc: |-
+        Aktuálně [actual]/[max]
+        Levý klik pro snížení pořadí
+        Pravý klik pro zvýšení pořadí
+      prices: "Ceny"
+      rewards: "Odměny"
+    listadmintierpricepanel:
+      title: "Seznam cen"
+      create: "Přidat novou cenu"
+      leftdesc: "&cLevý klik: aktualizace"
+      rightdesc: "&cPravý klik: smazání"
+    listadminpricepanel:
+      title: "Seznam dostupných cen"
+    listadmintierrewardpanel:
+      title: "Seznam odměn"
+      create: "Přidat novou odměnu"
+      leftdesc: "&cLevý klik: aktualizace"
+      rightdesc: "&cPravý klik: smazání"
+    listadminrewardpanel:
+      title: "Seznam dostupných odměn"
+    islandlevelpricepanel:
+      title: "Cena úrovně ostrova"
+    buttons:
+      return: "Zpět"
+      exit: "Konec"
+      yesbutton: "Ano"
+      nobutton: "Ne"
+      addupgrade: "Přidat vylepšení"
+      deleteupgrade: "Odstranit vylepšení"
+      editupgrade: "Upravit vylepšení"
+      active: "Aktivní"
+      validconf: "Platná konfigurace"
+      invalidconf: "Neplatná konfigurace"
+      noupgrades: "Zatím žádná vylepšení — klikni na 'Přidat vylepšení' pro vytvoření"
+      leftclickedit: "&aLevý klik: Upravit"
+      rightclickdelete: "&cPravý klik: Smazat"
+    titles:
+      adminupgrade: "Administrační vylepšení"
+      delete: "Smazat: [name]"
+      editlist: "Seznam: upravit"
+      deletelist: "Seznam: smazat"
+      listupgradetier: "Seznam úrovní pro vylepšení [upgradedata]"
+      listupgradeprices: "Seznam cen pro tuto úroveň"
+  prices:
+    islandlevel:
+      name: "Úroveň ostrova"
+      description: "Min. úroveň ostrova: [level]"
+      admindescription: |-
+        Přidej minimální požadovanou úroveň
+        Tato cena nic nepoužívá
+      paneltitle: "Cena úrovně ostrova"
+      rulequestion: |-
+        Zadej nové pravidlo pro tuto cenu úrovně ostrova
+        Aktuálně: [actual]
+    money:
+      name: "Peníze"
+      description: "Stojí [amount] peněz"
+      admindescription: "Účtuj Vault měnu"
+      paneltitle: "Cena peněz"
+      rulequestion: |-
+        Zadej vzorec nákladů (např. 100*[level])
+        Aktuálně: [actual]
+    item:
+      name: "Předmět"
+      description: "Stojí [amount]x [item]"
+      admindescription: "Vyžaduje předměty z inventáře"
+      paneltitle: "Cena předmětu"
+    permission:
+      name: "Povolení"
+      description: "Vyžaduje povolení [permission]"
+      admindescription: "Brána podle povolení"
+      paneltitle: "Cena povolení"
+      rulequestion: |-
+        Zadej uzel povolení
+        Aktuálně: [actual]
+  rewards:
+    rangeupgrade:
+      name: "Vylepšení dosahu"
+      description: "Zvětši hranici o [rangelevel] bloků"
+      admindescription: |-
+        Zvětší velikost hranice ostrova
+        Dej si pozor aby jsi nepřekročil limit ostrova
+      paneltitle: "Odměna vylepšení dosahu"
+      rulequestion: |-
+        Zadej vzorec dosahu (např. 5, nebo 2*[level])
+        Aktuálně: [actual]
+      invalidrule: "Neplatný vzorec. Použij číslo nebo matematický výraz (např. 5, 2*[level])"
+      setformula: "Nastavit vzorec dosahu"
+      formulastatus: "Vzorec OK"
+      formulaneeded: "Vzorec potřebný"
+      formulaneededdesc: "Klikni na ikonu papíru pro nastavení vzorce dosahu"
+    limits:
+      name: "Vylepšení limitů"
+      description: "Zvětši limit [type] pro [target] o [amount]"
+      admindescription: "Zvětši limity bloků/entit (vyžaduje doplněk Limits)"
+      paneltitle: "Odměna limitů"
+    command:
+      name: "Příkaz"
+      description: "Spustí příkazy při vylepšení"
+      admindescription: "Spustí příkazy konzole nebo hráče"
+      paneltitle: "Odměna příkazu"
+    spawner:
+      name: "Zesílení Spawneru"
+      description: "+[amount] entit na spuštění spawneru"
+      admindescription: "Vygeneruj další entity na aktivaci spawneru"
+      paneltitle: "Odměna zesílení spawneru"
+      rulequestion: |-
+        Zadej vzorec bonusu spawnování (např. 0.5, 0.1*[level])
+        Aktuálně: [actual]
+      invalidrule: "Neplatný vzorec. Použij číslo nebo matematický výraz (např. 0.5, 0.1*[level])"
+      setformula: "Nastavit vzorec bonusu spawnování"
+      formulastatus: "Vzorec OK"
+      formulaneeded: "Vzorec potřebný"
+      formulaneededdesc: "Klikni na ikonu papíru pro nastavení vzorce bonusu spawnování"
+    cropgrowth:
+      name: "Zesílení Růstu Plodin"
+      description: "+[amount] extra spuštění růstu na tick plodiny"
+      admindescription: "Zvětši rychlost růstu plodin na ostrově"
+      paneltitle: "Odměna zesílení růstu plodin"
+      rulequestion: |-
+        Zadej vzorec bonusu růstu (např. 0.5, 0.1*[level])
+        Aktuálně: [actual]
+      invalidrule: "Neplatný vzorec. Použij číslo nebo matematický výraz (např. 0.5, 0.1*[level])"
+      setformula: "Nastavit vzorec bonusu růstu"
+      formulastatus: "Vzorec OK"
+      formulaneeded: "Vzorec potřebný"
+      formulaneededdesc: "Klikni na ikonu papíru pro nastavení vzorce bonusu růstu"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "Určí, kdo může vylepšit"
+      name: "Hodnost Vylepšení"

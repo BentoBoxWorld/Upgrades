@@ -1,0 +1,234 @@
+upgrades:
+  commands:
+    main:
+      parameters: ""
+      description: "A fejlesztés bolt felületének megnyitása"
+    admin:
+      description: "Az admin felület megnyitása a fejlesztésekhez"
+  error:
+    costwithdraw: "&c Nem sikerült pénzt felvenni. Beszélj erről egy adminisztrátorral"
+    increasenolimits: "&c Nem tudsz felvenni valaminek a határait, ami nem korlátozott. Beszélj erről egy adminisztrátorral"
+    notonisland: "&c A szigeteden kell lenned ahhoz, hogy ezt megtedd"
+    rangeovermax: "&c Megpróbáltad a szigeted tartományát a maximum fölé bővíteni? Beszélj erről egy adminisztrátorral"
+    placeblock: "&c Mielőtt megvennéd ezt a fejlesztést, legalább egy blokkot kell helyezned/töröltél"
+    loaderror: "&c [what] nem sikerült betölteni. Nézz meg a konzolt a hibák tekintetében"
+    upgradeinvalid: "&c [what] [upgradeId] fejlesztés nem érvényes. Figyelmen kívül lesz hagyva"
+    unknownerror: "&c Hiba történt. Nézz meg a konzolt a hibák tekintetében"
+    noiteminhand: "&c Nincsen tárgy a kezedben"
+    rewardinvalid: "&c Ez a fejlesztés nem megfelelően van beállítva, ezért nem terheltek meg. Mondj az adminisztrátornak, hogy ellenőrizze a konzolt"
+  message:
+    skipupgradeload: "&c [what] [upgradeId] fejlesztés már be lett töltve"
+    upgradeload: "&a [what] [upgradeId] fejlesztés be lett töltve"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "Írd meg az egyedi nevet ehhez a fejlesztéshez"
+        gettierid: "Írd meg az egyedi nevet ehhez a szinthez"
+        getupgradedataname: |-
+          Írd meg a megjelenített nevet
+          Jelenleg ez: '[name]'
+        getupgradedatadesc: |-
+          Írd meg a fejlesztés leírását. Minden üzenet egy új sor lesz a leírásban
+          Írd meg a '[end]' szöveget a kérdés befejezéséhez
+        getupgradedataorder: |-
+          Írd meg a fejlesztés sorrendjét. Az alapértelmezett -1, a -1 az utolsó.
+          Azonos sorrend esetén alfabetikus sorrend használatos.
+        getupgradetiername: |-
+          Írd meg a megjelenített nevet
+          Jelenleg ez: '[name]'
+        getupgradetierdesc: |-
+          Írd meg a szint leírását. Minden üzenet egy új sor lesz a leírásban
+          Írd meg a '[end]' szöveget a kérdés befejezéséhez
+      invalid:
+        getupgradeid: "&c Ez a név már foglalt. Válassz másikat"
+        gettierid: "&c Ez a név már foglalt. Válassz másikat"
+        getupgradedataorder: "&c A sorrend nagyobb számnál -1 kell, hogy legyen"
+  ui:
+    upgradepanel:
+      currentlevel: "&7 Szint: &a[current]&7 / &2[max]"
+      islandneed: "Sziget Min Szint: [islandlevel]"
+      limitsupgrade: "[block] korlátok fejlesztése [level]"
+      limitsupgradedone: "&a A szigeted [block] korlátai [level] értékkel foram megemelve"
+      maxlevel: "Maximális szintet elértél"
+      moneycost: "Pénzköltség: [cost]"
+      nolimitsupgrade: "&7[block] korlátok fejlesztése"
+      norangeupgrade: "&7 Tartomány fejlesztés"
+      rangeupgrade: "[rangelevel] tartomány fejlesztés"
+      rangeupgradedone: "&a A szigeted tartománya [rangelevel] blokkal lett bővítve"
+      tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      title: "Sziget fejlesztés bolt"
+      tryreloadlevel: "Ne felejtsd el frissíteni a sziget szintjét a level parancs segítségével"
+      previous:
+        name: "&7Előző oldal"
+        description: "&7Az előző oldalra menj"
+        tooltip: "Kattints az előző oldalra menéshez"
+      next:
+        name: "&7Következő oldal"
+        description: "&7A következő oldalra menj"
+        tooltip: "Kattints a következő oldalra menéshez"
+      upgrade:
+        tooltip: "Kattints a fejlesztés megvásárlásához"
+    editupgradepanel:
+      active: "Aktív"
+      activedesc: "Kattints az inaktívvá tételhez"
+      inactive: "Inaktív"
+      inactivedesc: "Kattints az aktívvá tételhez"
+      description: "Tényleges leírás"
+      namedesc: "Tényleges név, megjelenítve a játékosnak"
+      icon: "Fejlesztés ikon"
+      icondesc: |-
+        Kattints a módosításhoz
+        Az összes tárgy a kezedből jön
+      tieradd: "Szint hozzáadása"
+      tieredit: "Szint szerkesztése"
+      tierdelete: "Szint törlése"
+      tierrequired: "Legalább egy szintet hozzá kell adnod, mielőtt szerkesztesz vagy törlöl"
+      order: "Tényleges sorrend: [order]"
+      orderdesc: |-
+        Kattints a sorrend módosításához
+        az azonos sorrendű fejlesztéseket ábécé sorrendben rendezi
+    edittierpanel:
+      namedesc: "Tényleges név, megjelenítve a játékosnak"
+      description: "Tényleges leírás"
+      icon: "Szint ikon"
+      icondesc: |-
+        Kattints a módosításhoz
+        Az összes tárgy a kezedből jön
+      nblevel: "A számok, ahányszor meg tudod vásárolni ezt a szintet"
+      nbleveldesc: |-
+        Jelenleg [actual]
+        Bal klikk az csökkentéshez
+        Jobb klikk a növeléshez
+      order: "Módosítsd a szintek sorrendjét"
+      orderdesc: |-
+        Jelenleg [actual]/[max]
+        Bal klikk a sorrend csökkentéséhez
+        Jobb klikk a sorrend növeléséhez
+      prices: "Árak"
+      rewards: "Jutalmazások"
+    listadmintierpricepanel:
+      title: "Árlista"
+      create: "Új ár hozzáadása"
+      leftdesc: "&cBal klikk: frissítés"
+      rightdesc: "&cJobb klikk: törlés"
+    listadminpricepanel:
+      title: "Elérhető árak listája"
+    listadmintierrewardpanel:
+      title: "Jutalmazások listája"
+      create: "Új jutalmazás hozzáadása"
+      leftdesc: "&cBal klikk: frissítés"
+      rightdesc: "&cJobb klikk: törlés"
+    listadminrewardpanel:
+      title: "Elérhető jutalmazások listája"
+    islandlevelpricepanel:
+      title: "Sziget szint ár"
+    buttons:
+      return: "Vissza"
+      exit: "Kilépés"
+      yesbutton: "Igen"
+      nobutton: "Nem"
+      addupgrade: "Fejlesztés hozzáadása"
+      deleteupgrade: "Fejlesztés törlése"
+      editupgrade: "Fejlesztés szerkesztése"
+      active: "Aktív"
+      validconf: "Érvényes konfiguráció"
+      invalidconf: "Érvénytelen konfiguráció"
+      noupgrades: "Még nincsen fejlesztés — kattints a 'Fejlesztés hozzáadása' gombra az elkészítéshez"
+      leftclickedit: "&aBal klikk: Szerkesztés"
+      rightclickdelete: "&cJobb klikk: Törlés"
+    titles:
+      adminupgrade: "Admin fejlesztés"
+      delete: "Törlés: [name]"
+      editlist: "Lista: szerkesztés"
+      deletelist: "Lista: törlés"
+      listupgradetier: "Szintek listája a [upgradedata] fejlesztéshez"
+      listupgradeprices: "Árlistája ehhez a szinthez"
+  prices:
+    islandlevel:
+      name: "Sziget szint"
+      description: "Min. sziget szint: [level]"
+      admindescription: |-
+        Adj hozzá egy minimálisan szükséges szintet
+        Ez az ár semmit nem használ
+      paneltitle: "Sziget szint ár"
+      rulequestion: |-
+        Add meg az új szabályt ehhez a sziget szint árhoz
+        Jelenleg: [actual]
+    money:
+      name: "Pénz"
+      description: "Költsége [amount] pénz"
+      admindescription: "Vault deviza terhelése"
+      paneltitle: "Pénz ár"
+      rulequestion: |-
+        Add meg a költség képletét (pl. 100*[level])
+        Jelenleg: [actual]
+    item:
+      name: "Tárgy"
+      description: "Költsége [amount]x [item]"
+      admindescription: "Készletből szükséges tárgyak"
+      paneltitle: "Tárgy ár"
+    permission:
+      name: "Engedély"
+      description: "Az [permission] engedély szükséges"
+      admindescription: "Engedély alapján kapuzva"
+      paneltitle: "Engedély ár"
+      rulequestion: |-
+        Add meg az engedély csomópontját
+        Jelenleg: [actual]
+  rewards:
+    rangeupgrade:
+      name: "Tartomány fejlesztés"
+      description: "Növeld a határt [rangelevel] blokkal"
+      admindescription: |-
+        Növeld a sziget határméretét
+        Óvatosan, ne menj túl a sziget korlátján
+      paneltitle: "Tartomány fejlesztés jutalmazás"
+      rulequestion: |-
+        Add meg a tartomány képletét (pl. 5, vagy 2*[level])
+        Jelenleg: [actual]
+      invalidrule: "Érvénytelen képlet. Használj egy számot vagy matematikai kifejezést (pl. 5, 2*[level])"
+      setformula: "Tartomány képlet beállítása"
+      formulastatus: "Képlet OK"
+      formulaneeded: "Képlet szükséges"
+      formulaneededdesc: "Kattints a papír ikont a tartomány képlet beállításához"
+    limits:
+      name: "Korlátok fejlesztés"
+      description: "A [type] korlátot növeld a [target] számára [amount] értékkel"
+      admindescription: "Blokk-/entitás korlátok növelése (Limits kiegészítő szükséges)"
+      paneltitle: "Korlátok jutalmazás"
+    command:
+      name: "Parancs"
+      description: "Futtat parancsokat a fejlesztéskor"
+      admindescription: "Konzol vagy játékos parancsok végrehajtása"
+      paneltitle: "Parancs jutalmazás"
+    spawner:
+      name: "Spawner Lendület"
+      description: "+[amount] entitások spawner triggerenként"
+      admindescription: "További entitások hívása spawner aktiválásonként"
+      paneltitle: "Spawner lendület jutalmazás"
+      rulequestion: |-
+        Add meg a spawn bónusz képletét (pl. 0.5, 0.1*[level])
+        Jelenleg: [actual]
+      invalidrule: "Érvénytelen képlet. Használj egy számot vagy matematikai kifejezést (pl. 0.5, 0.1*[level])"
+      setformula: "Spawn bónusz képlet beállítása"
+      formulastatus: "Képlet OK"
+      formulaneeded: "Képlet szükséges"
+      formulaneededdesc: "Kattints a papír ikont a spawn bónusz képlet beállításához"
+    cropgrowth:
+      name: "Növény Növekedési Lendület"
+      description: "+[amount] extra növekedési trigger növény tickenként"
+      admindescription: "Növény növekedési sebesség növelése szigetenként"
+      paneltitle: "Növény növekedési jutalmazás"
+      rulequestion: |-
+        Add meg a növekedési bónusz képletét (pl. 0.5, 0.1*[level])
+        Jelenleg: [actual]
+      invalidrule: "Érvénytelen képlet. Használj egy számot vagy matematikai kifejezést (pl. 0.5, 0.1*[level])"
+      setformula: "Növekedési bónusz képlet beállítása"
+      formulastatus: "Képlet OK"
+      formulaneeded: "Képlet szükséges"
+      formulaneededdesc: "Kattints a papír ikont a növekedési bónusz képlet beállításához"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "Határozd meg, ki fejleszthet"
+      name: "Fejlesztés Rang"

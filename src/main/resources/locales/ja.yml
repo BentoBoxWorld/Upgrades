@@ -2,6 +2,9 @@ upgrades:
   commands:
     main:
       description: アップグレードショップのインターフェースを開く
+      parameters: ""
+    admin:
+      description: "アップグレードの管理画面を開く"
   ui:
     upgradepanel:
       currentlevel: "&7 レベル: &a[current]&7 / &2[max]"
@@ -17,8 +20,215 @@ upgrades:
       moneycost: 費用：[cost]
       tryreloadlevel: levelコマンドで島のレベルを更新することを忘れないでください
       tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      previous:
+        name: "&7前のページ"
+        description: "&7前のページへ移動"
+        tooltip: "クリックして前のページへ移動"
+      next:
+        name: "&7次のページ"
+        description: "&7次のページへ移動"
+        tooltip: "クリックして次のページへ移動"
+      upgrade:
+        tooltip: "クリックしてアップグレードを購入"
+    editupgradepanel:
+      active: "有効"
+      activedesc: "クリックして無効にする"
+      inactive: "無効"
+      inactivedesc: "クリックして有効にする"
+      description: "現在の説明"
+      namedesc: "現在の名前（プレイヤーに表示されます）"
+      icon: "アップグレードのアイコン"
+      icondesc: |-
+        クリックして変更
+        手に持っているアイテムを使用します
+      tieradd: "ティアを追加"
+      tieredit: "ティアを編集"
+      tierdelete: "ティアを削除"
+      tierrequired: "編集や削除の前に、少なくとも1つのティアを追加してください"
+      order: "現在の順番: [order]"
+      orderdesc: |-
+        クリックして順番を変更
+        同じ順番のアップグレードはアルファベット順に並びます
+    edittierpanel:
+      namedesc: "現在の名前（プレイヤーに表示されます）"
+      description: "現在の説明"
+      icon: "ティアのアイコン"
+      icondesc: |-
+        クリックして変更
+        手に持っているアイテムを使用します
+      nblevel: "このティアを購入できる回数"
+      nbleveldesc: |-
+        現在 [actual]
+        左クリックで減らす
+        右クリックで増やす
+      order: "ティアの順番を変更"
+      orderdesc: |-
+        現在 [actual]/[max]
+        左クリックで順番を下げる
+        右クリックで順番を上げる
+      prices: "価格"
+      rewards: "報酬"
+    listadmintierpricepanel:
+      title: "価格の一覧"
+      create: "新しい価格を追加"
+      leftdesc: "&c左クリック: 更新"
+      rightdesc: "&c右クリック: 削除"
+    listadminpricepanel:
+      title: "利用できる価格の一覧"
+    listadmintierrewardpanel:
+      title: "報酬の一覧"
+      create: "新しい報酬を追加"
+      leftdesc: "&c左クリック: 更新"
+      rightdesc: "&c右クリック: 削除"
+    listadminrewardpanel:
+      title: "利用できる報酬の一覧"
+    islandlevelpricepanel:
+      title: "島レベルの価格"
+    buttons:
+      return: "戻る"
+      exit: "終了"
+      yesbutton: "はい"
+      nobutton: "いいえ"
+      addupgrade: "アップグレードを追加"
+      deleteupgrade: "アップグレードを削除"
+      editupgrade: "アップグレードを編集"
+      active: "有効"
+      validconf: "有効な設定"
+      invalidconf: "無効な設定"
+      noupgrades: "アップグレードはまだありません — 「アップグレードを追加」をクリックして作成してください"
+      leftclickedit: "&a左クリック: 編集"
+      rightclickdelete: "&c右クリック: 削除"
+    titles:
+      adminupgrade: "アップグレード管理"
+      delete: "削除: [name]"
+      editlist: "一覧: 編集"
+      deletelist: "一覧: 削除"
+      listupgradetier: "アップグレード [upgradedata] のティア一覧"
+      listupgradeprices: "このティアの価格一覧"
   error:
     notonisland: "&cあなたはそれをするためにあなたの島にいる必要があります"
     rangeovermax: "&c島の範囲を最大値以上にアップグレードしようとしましたか？これについて管理者に相談する必要があります"
     increasenolimits: "&c制限されていないものの制限を増やすことはできません。これについて管理者に相談する必要があります"
     costwithdraw: "&c出金できませんでした。これについて管理者に相談する必要があります"
+    placeblock: "&c このアップグレードを購入する前に、少なくとも1つのブロックを設置/破壊する必要があります"
+    loaderror: "&c [what] の読み込みに失敗しました。コンソールでエラーを確認してください"
+    upgradeinvalid: "&c アップグレード [what] [upgradeId] は無効です。無視されます"
+    unknownerror: "&c エラーが発生しました。コンソールでエラーを確認してください"
+    noiteminhand: "&c メインハンドにアイテムを持っていません"
+    rewardinvalid: "&c このアップグレードは正しく設定されていないため、料金は請求されていません。管理者にコンソールを確認するよう伝えてください"
+  message:
+    skipupgradeload: "&c アップグレード [what] [upgradeId] はすでに読み込まれています"
+    upgradeload: "&a アップグレード [what] [upgradeId] を読み込みました"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "このアップグレードの固有名を入力してください"
+        gettierid: "このティアの固有名を入力してください"
+        getupgradedataname: |-
+          表示名を入力してください
+          現在: '[name]'
+        getupgradedatadesc: |-
+          アップグレードの説明を入力してください。メッセージごとに説明の新しい行になります
+          '[end]' と入力すると終了します
+        getupgradedataorder: |-
+          アップグレードの順番を入力してください。デフォルトは -1 で、-1 は最後です。
+          同じ順番のアップグレードはアルファベット順に並びます。
+        getupgradetiername: |-
+          表示名を入力してください
+          現在: '[name]'
+        getupgradetierdesc: |-
+          ティアの説明を入力してください。メッセージごとに説明の新しい行になります
+          '[end]' と入力すると終了します
+      invalid:
+        getupgradeid: "&c この名前はすでに使われています。別の名前を選んでください"
+        gettierid: "&c この名前はすでに使われています。別の名前を選んでください"
+        getupgradedataorder: "&c 順番は -1 より大きい数値である必要があります"
+  prices:
+    islandlevel:
+      name: "島レベル"
+      description: "最低島レベル: [level]"
+      admindescription: |-
+        必要な最低レベルを追加します
+        この価格は何も消費しません
+      paneltitle: "島レベルの価格"
+      rulequestion: |-
+        この島レベル価格の新しいルールを入力してください
+        現在: [actual]
+    money:
+      name: "お金"
+      description: "費用: [amount]"
+      admindescription: "Vault の通貨を請求します"
+      paneltitle: "お金の価格"
+      rulequestion: |-
+        金額の式を入力してください（例: 100*[level]）
+        現在: [actual]
+    item:
+      name: "アイテム"
+      description: "費用: [item] x[amount]"
+      admindescription: "インベントリのアイテムを必要とします"
+      paneltitle: "アイテムの価格"
+    permission:
+      name: "権限"
+      description: "権限 [permission] が必要です"
+      admindescription: "権限ノードで制限します"
+      paneltitle: "権限の価格"
+      rulequestion: |-
+        権限ノードを入力してください
+        現在: [actual]
+  rewards:
+    rangeupgrade:
+      name: "範囲アップグレード"
+      description: "境界を [rangelevel] ブロック広げます"
+      admindescription: |-
+        島の境界サイズを広げます
+        島の上限を超えないよう注意してください
+      paneltitle: "範囲アップグレードの報酬"
+      rulequestion: |-
+        範囲の式を入力してください（例: 5、または 2*[level]）
+        現在: [actual]
+      invalidrule: "無効な式です。数値または数式を使ってください（例: 5、2*[level]）"
+      setformula: "範囲の式を設定"
+      formulastatus: "式は正常です"
+      formulaneeded: "式が必要です"
+      formulaneededdesc: "紙のアイコンをクリックして範囲の式を設定してください"
+    limits:
+      name: "上限アップグレード"
+      description: "[target] の [type] 上限を [amount] 増やします"
+      admindescription: "ブロック/エンティティの上限を増やします（Limits アドオンが必要）"
+      paneltitle: "上限の報酬"
+    command:
+      name: "コマンド"
+      description: "アップグレード時にコマンドを実行します"
+      admindescription: "コンソールまたはプレイヤーのコマンドを実行します"
+      paneltitle: "コマンドの報酬"
+    spawner:
+      name: "スポナーブースト"
+      description: "スポナーの発動ごとにエンティティ +[amount]"
+      admindescription: "スポナーの発動ごとに追加のエンティティを出現させます"
+      paneltitle: "スポナーブーストの報酬"
+      rulequestion: |-
+        出現ボーナスの式を入力してください（例: 0.5、0.1*[level]）
+        現在: [actual]
+      invalidrule: "無効な式です。数値または数式を使ってください（例: 0.5、0.1*[level]）"
+      setformula: "出現ボーナスの式を設定"
+      formulastatus: "式は正常です"
+      formulaneeded: "式が必要です"
+      formulaneededdesc: "紙のアイコンをクリックして出現ボーナスの式を設定してください"
+    cropgrowth:
+      name: "作物成長ブースト"
+      description: "作物のティックごとに追加の成長 +[amount]"
+      admindescription: "島ごとに作物の成長速度を上げます"
+      paneltitle: "作物成長の報酬"
+      rulequestion: |-
+        成長ボーナスの式を入力してください（例: 0.5、0.1*[level]）
+        現在: [actual]
+      invalidrule: "無効な式です。数値または数式を使ってください（例: 0.5、0.1*[level]）"
+      setformula: "成長ボーナスの式を設定"
+      formulastatus: "式は正常です"
+      formulaneeded: "式が必要です"
+      formulaneededdesc: "紙のアイコンをクリックして成長ボーナスの式を設定してください"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "アップグレードできる人を切り替えます"
+      name: "アップグレードランク"

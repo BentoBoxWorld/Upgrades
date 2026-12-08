@@ -1,0 +1,234 @@
+upgrades:
+  commands:
+    main:
+      parameters: ""
+      description: "업그레이드 상점 인터페이스 열기"
+    admin:
+      description: "업그레이드 관리 인터페이스 열기"
+  error:
+    costwithdraw: "&c 돈을 인출할 수 없습니다. 이것에 대해 관리자와 대화해야 합니다"
+    increasenolimits: "&c 제한되지 않은 항목의 제한을 늘릴 수 없습니다. 이것에 대해 관리자와 대화해야 합니다"
+    notonisland: "&c 그 작업을 하려면 섬에 있어야 합니다"
+    rangeovermax: "&c 섬 범위를 최대값 이상으로 업그레이드하려고 했습니까? 이것에 대해 관리자와 대화해야 합니다"
+    placeblock: "&c 이 업그레이드를 구매하기 전에 블록을 하나 이상 배치/파괴해야 합니다"
+    loaderror: "&c [what]이(가) 로드에 실패했습니다. 콘솔에서 오류를 확인하세요"
+    upgradeinvalid: "&c 업그레이드 [what] [upgradeId]이(가) 유효하지 않습니다. 무시됩니다"
+    unknownerror: "&c 오류가 발생했습니다. 콘솔에서 오류를 확인하세요"
+    noiteminhand: "&c 주손에 아이템이 없습니다"
+    rewardinvalid: "&c 이 업그레이드는 올바르게 설정되지 않았으므로 요금이 청구되지 않았습니다. 관리자에게 콘솔을 확인하도록 알려주세요"
+  message:
+    skipupgradeload: "&c 업그레이드 [what] [upgradeId]이(가) 이미 로드됨"
+    upgradeload: "&a 업그레이드 [what] [upgradeId] 로드됨"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "이 업그레이드의 고유 이름을 입력하세요"
+        gettierid: "이 계층의 고유 이름을 입력하세요"
+        getupgradedataname: |-
+          표시할 이름 입력
+          현재: '[name]'
+        getupgradedatadesc: |-
+          업그레이드 설명을 입력하세요. 각 메시지는 설명의 새 줄이 됩니다
+          '[end]'를 입력하여 종료합니다
+        getupgradedataorder: |-
+          업그레이드 순서를 입력하세요. 기본값은 -1, -1은 마지막입니다.
+          같은 순서의 업그레이드의 경우 사전 순서가 사용됩니다.
+        getupgradetiername: |-
+          표시할 이름 입력
+          현재: '[name]'
+        getupgradetierdesc: |-
+          계층 설명을 입력하세요. 각 메시지는 설명의 새 줄이 됩니다
+          '[end]'를 입력하여 종료합니다
+      invalid:
+        getupgradeid: "&c 이 이름은 이미 사용 중입니다. 다른 이름을 선택하세요"
+        gettierid: "&c 이 이름은 이미 사용 중입니다. 다른 이름을 선택하세요"
+        getupgradedataorder: "&c 순서는 -1보다 큰 숫자여야 합니다"
+  ui:
+    upgradepanel:
+      currentlevel: "&7 레벨: &a[current]&7 / &2[max]"
+      islandneed: "섬 최소 레벨: [islandlevel]"
+      limitsupgrade: "[block] 제한 업그레이드 [level]"
+      limitsupgradedone: "&a 섬의 [block] 제한이 [level]로 업그레이드됨"
+      maxlevel: "최대 레벨 도달"
+      moneycost: "금전 비용: [cost]"
+      nolimitsupgrade: "&7[block] 제한 업그레이드"
+      norangeupgrade: "&7 범위 업그레이드"
+      rangeupgrade: "[rangelevel] 범위 업그레이드"
+      rangeupgradedone: "&a 섬 범위가 [rangelevel] 블록만큼 업그레이드됨"
+      tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      title: "섬 업그레이드 상점"
+      tryreloadlevel: "레벨 명령으로 섬 레벨을 업데이트하는 것을 잊지 마세요"
+      previous:
+        name: "&7이전 페이지"
+        description: "&7이전 페이지로 이동"
+        tooltip: "클릭하여 이전 페이지로 이동"
+      next:
+        name: "&7다음 페이지"
+        description: "&7다음 페이지로 이동"
+        tooltip: "클릭하여 다음 페이지로 이동"
+      upgrade:
+        tooltip: "클릭하여 업그레이드 구매"
+    editupgradepanel:
+      active: "활성"
+      activedesc: "클릭하여 비활성화"
+      inactive: "비활성"
+      inactivedesc: "클릭하여 활성화"
+      description: "현재 설명"
+      namedesc: "현재 이름, 플레이어에게 표시됨"
+      icon: "업그레이드 아이콘"
+      icondesc: |-
+        클릭하여 변경
+        손에 들고 있는 아이템 사용
+      tieradd: "계층 추가"
+      tieredit: "계층 편집"
+      tierdelete: "계층 삭제"
+      tierrequired: "편집하거나 삭제하기 전에 최소한 하나의 계층을 추가하세요"
+      order: "현재 순서: [order]"
+      orderdesc: |-
+        클릭하여 순서 변경
+        같은 순서의 업그레이드는 사전순으로 정렬됩니다
+    edittierpanel:
+      namedesc: "현재 이름, 플레이어에게 표시됨"
+      description: "현재 설명"
+      icon: "계층 아이콘"
+      icondesc: |-
+        클릭하여 변경
+        손에 들고 있는 아이템 사용
+      nblevel: "이 계층을 구매할 수 있는 횟수"
+      nbleveldesc: |-
+        현재 [actual]
+        좌클릭으로 감소
+        우클릭으로 증가
+      order: "계층 순서 변경"
+      orderdesc: |-
+        현재 [actual]/[max]
+        좌클릭으로 순서 낮춤
+        우클릭으로 순서 높임
+      prices: "가격"
+      rewards: "보상"
+    listadmintierpricepanel:
+      title: "가격 목록"
+      create: "새 가격 추가"
+      leftdesc: "&c좌클릭: 편집"
+      rightdesc: "&c우클릭: 삭제"
+    listadminpricepanel:
+      title: "사용 가능한 가격 목록"
+    listadmintierrewardpanel:
+      title: "보상 목록"
+      create: "새 보상 추가"
+      leftdesc: "&c좌클릭: 편집"
+      rightdesc: "&c우클릭: 삭제"
+    listadminrewardpanel:
+      title: "사용 가능한 보상 목록"
+    islandlevelpricepanel:
+      title: "섬 레벨 가격"
+    buttons:
+      return: "돌아가기"
+      exit: "나가기"
+      yesbutton: "예"
+      nobutton: "아니오"
+      addupgrade: "업그레이드 추가"
+      deleteupgrade: "업그레이드 삭제"
+      editupgrade: "업그레이드 편집"
+      active: "활성"
+      validconf: "유효한 구성"
+      invalidconf: "무효한 구성"
+      noupgrades: "아직 업그레이드 없음 — '업그레이드 추가'를 클릭하여 만들기"
+      leftclickedit: "&a좌클릭: 편집"
+      rightclickdelete: "&c우클릭: 삭제"
+    titles:
+      adminupgrade: "관리 업그레이드"
+      delete: "삭제: [name]"
+      editlist: "목록: 편집"
+      deletelist: "목록: 삭제"
+      listupgradetier: "업그레이드 [upgradedata]에 대한 계층 목록"
+      listupgradeprices: "이 계층의 가격 목록"
+  prices:
+    islandlevel:
+      name: "섬 레벨"
+      description: "최소 섬 레벨: [level]"
+      admindescription: |-
+        최소 필요 레벨 추가
+        이 가격은 아무것도 사용하지 않습니다
+      paneltitle: "섬 레벨 가격"
+      rulequestion: |-
+        이 섬 레벨 가격의 새로운 규칙 입력
+        현재: [actual]
+    money:
+      name: "금전"
+      description: "[amount] 금전 비용"
+      admindescription: "Vault 통화 청구"
+      paneltitle: "금전 가격"
+      rulequestion: |-
+        금액 공식 입력 (예: 100*[level])
+        현재: [actual]
+    item:
+      name: "아이템"
+      description: "[amount]x [item] 비용"
+      admindescription: "인벤토리에서 아이템 필요"
+      paneltitle: "아이템 가격"
+    permission:
+      name: "권한"
+      description: "권한 [permission] 필요"
+      admindescription: "권한 노드로 차단"
+      paneltitle: "권한 가격"
+      rulequestion: |-
+        권한 노드 입력
+        현재: [actual]
+  rewards:
+    rangeupgrade:
+      name: "범위 업그레이드"
+      description: "경계를 [rangelevel] 블록만큼 증가"
+      admindescription: |-
+        섬 경계 크기 증가
+        섬 제한을 초과하지 않도록 주의하세요
+      paneltitle: "범위 업그레이드 보상"
+      rulequestion: |-
+        범위 공식 입력 (예: 5 또는 2*[level])
+        현재: [actual]
+      invalidrule: "무효한 공식입니다. 숫자 또는 수식 사용 (예: 5, 2*[level])"
+      setformula: "범위 공식 설정"
+      formulastatus: "공식 정상"
+      formulaneeded: "공식 필요"
+      formulaneededdesc: "종이 아이콘을 클릭하여 범위 공식 설정"
+    limits:
+      name: "제한 업그레이드"
+      description: "[target]의 [type] 제한을 [amount]만큼 증가"
+      admindescription: "블록/엔티티 제한 증가 (Limits 애드온 필요)"
+      paneltitle: "제한 보상"
+    command:
+      name: "명령"
+      description: "업그레이드 시 명령 실행"
+      admindescription: "콘솔 또는 플레이어 명령 실행"
+      paneltitle: "명령 보상"
+    spawner:
+      name: "스포너 부스트"
+      description: "스포너 활성화당 +[amount] 엔티티"
+      admindescription: "스포너 활성화당 추가 엔티티 생성"
+      paneltitle: "스포너 부스트 보상"
+      rulequestion: |-
+        생성 보너스 공식 입력 (예: 0.5, 0.1*[level])
+        현재: [actual]
+      invalidrule: "무효한 공식입니다. 숫자 또는 수식 사용 (예: 0.5, 0.1*[level])"
+      setformula: "생성 보너스 공식 설정"
+      formulastatus: "공식 정상"
+      formulaneeded: "공식 필요"
+      formulaneededdesc: "종이 아이콘을 클릭하여 생성 보너스 공식 설정"
+    cropgrowth:
+      name: "작물 성장 부스트"
+      description: "작물 틱당 +[amount] 추가 성장 트리거"
+      admindescription: "섬당 작물 성장 속도 증가"
+      paneltitle: "작물 성장 보상"
+      rulequestion: |-
+        성장 보너스 공식 입력 (예: 0.5, 0.1*[level])
+        현재: [actual]
+      invalidrule: "무효한 공식입니다. 숫자 또는 수식 사용 (예: 0.5, 0.1*[level])"
+      setformula: "성장 보너스 공식 설정"
+      formulastatus: "공식 정상"
+      formulaneeded: "공식 필요"
+      formulaneededdesc: "종이 아이콘을 클릭하여 성장 보너스 공식 설정"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "업그레이드할 수 있는 사람 변경"
+      name: "업그레이드 등급"

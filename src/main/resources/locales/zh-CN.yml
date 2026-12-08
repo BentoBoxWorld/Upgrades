@@ -2,27 +2,231 @@ upgrades:
   commands: 
     main: 
       description: "打开升级商店界面"
+      parameters: ""
+    admin:
+      description: "打开升级管理界面"
   error: 
     costwithdraw: "&c 无法付款. 请将此问题告诉管理员"
     increasenolimits: "&c 您不能给一个不受限制的内容加上限制. 请将此问题告诉管理员"
     notonisland: "&c 必须要在自己的岛屿上才能这么做"
     rangeovermax: "&c 尝试将岛屿边界扩大到最大值以上? 请将此问题告诉管理员"
     placeblock: "&c 在购买此升级之前, 您至少需要放置/破坏一个方块"
+    loaderror: "&c [what] 加载失败. 请查看控制台中的错误"
+    upgradeinvalid: "&c 升级 [what] [upgradeId] 无效. 将被忽略"
+    unknownerror: "&c 发生错误. 请查看控制台中的错误"
+    noiteminhand: "&c 您的主手中没有物品"
+    rewardinvalid: "&c 此升级配置不正确, 因此没有向您收费. 请告诉管理员检查控制台"
   ui: 
     upgradepanel:
       currentlevel: "&7 等级: &a[current]&7 / &2[max]"
       islandneed: "岛屿最低等级: [islandlevel]"
-      limitsupgrade: "[block] limits upgrade of [level]"
+      limitsupgrade: "[block] 限制升级 [level]"
       limitsupgradedone: "&a 您岛屿的 [block] 限制已升级到 [level]"
       maxlevel: "已达到最大等级"
       moneycost: "需花费: [cost]"
       nolimitsupgrade: "&7升级 [block] 限制"
       norangeupgrade: "&7 边界升级"
-      rangeupgrade: "Range upgrade of [rangelevel]"
+      rangeupgrade: "边界扩大 [rangelevel]"
       rangeupgradedone: "&a 您的岛屿边界已扩大 [rangelevel] 个方块"
       tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
       title: "岛屿升级商店"
       tryreloadlevel: "不要忘了通过岛屿升级指令升级您的岛屿"
+      previous:
+        name: "&7上一页"
+        description: "&7前往上一页"
+        tooltip: "点击前往上一页"
+      next:
+        name: "&7下一页"
+        description: "&7前往下一页"
+        tooltip: "点击前往下一页"
+      upgrade:
+        tooltip: "点击购买升级"
+    editupgradepanel:
+      active: "已启用"
+      activedesc: "点击停用"
+      inactive: "已停用"
+      inactivedesc: "点击启用"
+      description: "当前描述"
+      namedesc: "当前名称, 显示给玩家"
+      icon: "升级图标"
+      icondesc: |-
+        点击更改
+        将使用手中的物品
+      tieradd: "添加阶段"
+      tieredit: "编辑阶段"
+      tierdelete: "删除阶段"
+      tierrequired: "编辑或删除前请至少添加一个阶段"
+      order: "当前排序: [order]"
+      orderdesc: |-
+        点击更改排序
+        排序相同的升级将按字母顺序排列
+    edittierpanel:
+      namedesc: "当前名称, 显示给玩家"
+      description: "当前描述"
+      icon: "阶段图标"
+      icondesc: |-
+        点击更改
+        将使用手中的物品
+      nblevel: "此阶段可购买的次数"
+      nbleveldesc: |-
+        当前 [actual]
+        左键点击减少
+        右键点击增加
+      order: "更改阶段排序"
+      orderdesc: |-
+        当前 [actual]/[max]
+        左键点击降低排序
+        右键点击提高排序
+      prices: "价格"
+      rewards: "奖励"
+    listadmintierpricepanel:
+      title: "价格列表"
+      create: "添加新价格"
+      leftdesc: "&c左键点击: 编辑"
+      rightdesc: "&c右键点击: 删除"
+    listadminpricepanel:
+      title: "可用价格列表"
+    listadmintierrewardpanel:
+      title: "奖励列表"
+      create: "添加新奖励"
+      leftdesc: "&c左键点击: 编辑"
+      rightdesc: "&c右键点击: 删除"
+    listadminrewardpanel:
+      title: "可用奖励列表"
+    islandlevelpricepanel:
+      title: "岛屿等级价格"
+    buttons:
+      return: "返回"
+      exit: "退出"
+      yesbutton: "是"
+      nobutton: "否"
+      addupgrade: "添加升级"
+      deleteupgrade: "删除升级"
+      editupgrade: "编辑升级"
+      active: "已启用"
+      validconf: "配置有效"
+      invalidconf: "配置无效"
+      noupgrades: "还没有升级 — 点击 '添加升级' 来创建一个"
+      leftclickedit: "&a左键点击: 编辑"
+      rightclickdelete: "&c右键点击: 删除"
+    titles:
+      adminupgrade: "升级管理"
+      delete: "删除: [name]"
+      editlist: "列表: 编辑"
+      deletelist: "列表: 删除"
+      listupgradetier: "升级 [upgradedata] 的阶段列表"
+      listupgradeprices: "此阶段的价格列表"
+  message:
+    skipupgradeload: "&c 升级 [what] [upgradeId] 已经加载过了"
+    upgradeload: "&a 升级 [what] [upgradeId] 已加载"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "请输入此升级的唯一名称"
+        gettierid: "请输入此阶段的唯一名称"
+        getupgradedataname: |-
+          请输入显示名称
+          当前为 '[name]'
+        getupgradedatadesc: |-
+          请输入升级描述. 每条消息都将成为描述中的新一行
+          输入 '[end]' 结束输入
+        getupgradedataorder: |-
+          请输入升级的排序. 默认为 -1, -1 表示排在最后.
+          排序相同的升级将按字母顺序排列.
+        getupgradetiername: |-
+          请输入显示名称
+          当前为 '[name]'
+        getupgradetierdesc: |-
+          请输入阶段描述. 每条消息都将成为描述中的新一行
+          输入 '[end]' 结束输入
+      invalid:
+        getupgradeid: "&c 此名称已被使用. 请换一个"
+        gettierid: "&c 此名称已被使用. 请换一个"
+        getupgradedataorder: "&c 排序必须是大于 -1 的数字"
+  prices:
+    islandlevel:
+      name: "岛屿等级"
+      description: "最低岛屿等级: [level]"
+      admindescription: |-
+        添加最低等级要求
+        此价格不会消耗任何东西
+      paneltitle: "岛屿等级价格"
+      rulequestion: |-
+        请输入此岛屿等级价格的新规则
+        当前: [actual]
+    money:
+      name: "金钱"
+      description: "花费 [amount] 金钱"
+      admindescription: "扣除 Vault 货币"
+      paneltitle: "金钱价格"
+      rulequestion: |-
+        请输入金额公式 (例如 100*[level])
+        当前: [actual]
+    item:
+      name: "物品"
+      description: "花费 [amount]x [item]"
+      admindescription: "需要背包中的物品"
+      paneltitle: "物品价格"
+    permission:
+      name: "权限"
+      description: "需要权限 [permission]"
+      admindescription: "按权限节点限制"
+      paneltitle: "权限价格"
+      rulequestion: |-
+        请输入权限节点
+        当前: [actual]
+  rewards:
+    rangeupgrade:
+      name: "边界升级"
+      description: "将边界扩大 [rangelevel] 个方块"
+      admindescription: |-
+        扩大岛屿边界
+        注意不要超过岛屿上限
+      paneltitle: "边界升级奖励"
+      rulequestion: |-
+        请输入边界公式 (例如 5, 或 2*[level])
+        当前: [actual]
+      invalidrule: "公式无效. 请使用数字或数学表达式 (例如 5, 2*[level])"
+      setformula: "设置边界公式"
+      formulastatus: "公式正常"
+      formulaneeded: "需要公式"
+      formulaneededdesc: "点击纸张图标设置边界公式"
+    limits:
+      name: "限制升级"
+      description: "将 [target] 的 [type] 限制提高 [amount]"
+      admindescription: "提高方块/实体限制 (需要 Limits 插件)"
+      paneltitle: "限制奖励"
+    command:
+      name: "指令"
+      description: "升级时执行指令"
+      admindescription: "执行控制台或玩家指令"
+      paneltitle: "指令奖励"
+    spawner:
+      name: "刷怪笼加成"
+      description: "每次刷怪笼触发 +[amount] 个实体"
+      admindescription: "每次刷怪笼激活时生成额外实体"
+      paneltitle: "刷怪笼加成奖励"
+      rulequestion: |-
+        请输入生成加成公式 (例如 0.5, 0.1*[level])
+        当前: [actual]
+      invalidrule: "公式无效. 请使用数字或数学表达式 (例如 0.5, 0.1*[level])"
+      setformula: "设置生成加成公式"
+      formulastatus: "公式正常"
+      formulaneeded: "需要公式"
+      formulaneededdesc: "点击纸张图标设置生成加成公式"
+    cropgrowth:
+      name: "作物生长加成"
+      description: "每个作物刻额外 +[amount] 次生长"
+      admindescription: "提高每个岛屿的作物生长速度"
+      paneltitle: "作物生长奖励"
+      rulequestion: |-
+        请输入生长加成公式 (例如 0.5, 0.1*[level])
+        当前: [actual]
+      invalidrule: "公式无效. 请使用数字或数学表达式 (例如 0.5, 0.1*[level])"
+      setformula: "设置生长加成公式"
+      formulastatus: "公式正常"
+      formulaneeded: "需要公式"
+      formulaneededdesc: "点击纸张图标设置生长加成公式"
 protection: 
   flags: 
     UPGRADES_RANK_RIGHT: 

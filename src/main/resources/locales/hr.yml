@@ -1,0 +1,234 @@
+upgrades:
+  commands:
+    main:
+      parameters: ""
+      description: "Otvori sučelje trgovine nadogradnjama"
+    admin:
+      description: "Otvori sučelje administracije za nadogradnje"
+  error:
+    costwithdraw: "&c Nije bilo moguće povući novac. O tome bi trebao razgovarati s administratorom"
+    increasenolimits: "&c Ne možeš povećati ograničenja nečega što nije ograničeno. O tome bi trebao razgovarati s administratorom"
+    notonisland: "&c Moraš biti na otoku da to učiniš"
+    rangeovermax: "&c Pokušao si nadograditi doseg svoga otoka iznad maksimuma? O tome bi trebao razgovarati s administratorom"
+    placeblock: "&c Prije kupnje ove nadogradnje moraš postaviti/razbijediti najmanje jedan blok"
+    loaderror: "&c [what] nije mogao biti učitan. Trebao bi pogledati konzolu za greške"
+    upgradeinvalid: "&c Nadogradnja [what] [upgradeId] nije validna. Bit će ignorirana"
+    unknownerror: "&c Došlo je do greške. Trebao bi pogledati konzolu za greške"
+    noiteminhand: "&c Nemaš nikakav predmet u svojoj ruci"
+    rewardinvalid: "&c Ova nadogradnja nije pravilno konfigurirana, pa te nismo naplatili. Molim te, zatraži administratora da provjeri konzolu"
+  message:
+    skipupgradeload: "&c Nadogradnja [what] [upgradeId] je već učitana"
+    upgradeload: "&a Nadogradnja [what] [upgradeId] je učitana"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "Napiši jedinstveno ime za ovu nadogradnju"
+        gettierid: "Napiši jedinstveno ime za ovaj nivo"
+        getupgradedataname: |-
+          Napiši prikazano ime
+          Trenutno je '[name]'
+        getupgradedatadesc: |-
+          Napiši opis nadogradnje. Svaka poruka biti će novi red u opisu
+          Napiši '[end]' za završetak upita
+        getupgradedataorder: |-
+          Napiši redoslijed nadogradnje. Zadana vrijednost je -1, -1 je zadnja.
+          Za nadogradnje istoga redoslijeda koristi se abecedno sortiranje.
+        getupgradetiername: |-
+          Napiši prikazano ime
+          Trenutno je '[name]'
+        getupgradetierdesc: |-
+          Napiši opis nivoa. Svaka poruka biti će novi red u opisu
+          Napiši '[end]' za završetak upita
+      invalid:
+        getupgradeid: "&c Ovo ime je već zauzeto. Odaberi drugo"
+        gettierid: "&c Ovo ime je već zauzeto. Odaberi drugo"
+        getupgradedataorder: "&c Redoslijed mora biti broj veći od -1"
+  ui:
+    upgradepanel:
+      currentlevel: "&7 Nivo: &a[current]&7 / &2[max]"
+      islandneed: "Minimalni nivo otoka: [islandlevel]"
+      limitsupgrade: "[block] nadogradnja ograničenja od [level]"
+      limitsupgradedone: "&a Tvoja ograničenja za [block] su nadograđena za [level]"
+      maxlevel: "Maksimalni nivo dostignut"
+      moneycost: "Cijena novca: [cost]"
+      nolimitsupgrade: "&7[block] nadogradnja ograničenja"
+      norangeupgrade: "&7 Nadogradnja dosega"
+      rangeupgrade: "Nadogradnja dosega od [rangelevel]"
+      rangeupgradedone: "&a Doseg tvoga otoka je nadogradjen za [rangelevel] blokova"
+      tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      title: "Trgovina nadogradnji za otok"
+      tryreloadlevel: "Obavezno ažuriraj nivo svoga otoka naredbom level"
+      previous:
+        name: "&7Prethodna stranica"
+        description: "&7Idi na prethodnu stranicu"
+        tooltip: "Klikni za prethodnu stranicu"
+      next:
+        name: "&7Sljedeća stranica"
+        description: "&7Idi na sljedeću stranicu"
+        tooltip: "Klikni za sljedeću stranicu"
+      upgrade:
+        tooltip: "Klikni za kupnju nadogradnje"
+    editupgradepanel:
+      active: "Aktivno"
+      activedesc: "Klikni za deaktiviranje"
+      inactive: "Neaktivno"
+      inactivedesc: "Klikni za aktiviranje"
+      description: "Trenutni opis"
+      namedesc: "Trenutno ime, prikazano igraču"
+      icon: "Ikona nadogradnje"
+      icondesc: |-
+        Klikni za promjenu
+        Uzet će predmet iz tvoje ruke
+      tieradd: "Dodaj nivo"
+      tieredit: "Uredi nivo"
+      tierdelete: "Obriši nivo"
+      tierrequired: "Dodaj najmanje jedan nivo prije uređivanja ili brisanja"
+      order: "Trenutni redoslijed: [order]"
+      orderdesc: |-
+        Klikni za promjenu redoslijeda
+        nadogradnje istoga redoslijeda sortiraju se abecedno
+    edittierpanel:
+      namedesc: "Trenutno ime, prikazano igraču"
+      description: "Trenutni opis"
+      icon: "Ikona nivoa"
+      icondesc: |-
+        Klikni za promjenu
+        Uzet će predmet iz tvoje ruke
+      nblevel: "Broj puta koje možeš kupiti ovaj nivo"
+      nbleveldesc: |-
+        Trenutno [actual]
+        Lijevo klikni za smanjenje
+        Desno klikni za povećanje
+      order: "Promijeni redoslijed nivoa"
+      orderdesc: |-
+        Trenutno [actual]/[max]
+        Lijevo klikni za smanjenje redoslijeda
+        Desno klikni za povećanje redoslijeda
+      prices: "Cijene"
+      rewards: "Nagrade"
+    listadmintierpricepanel:
+      title: "Popis cijena"
+      create: "Dodaj novu cijenu"
+      leftdesc: "&cLijevo klikni: ažuriraj"
+      rightdesc: "&cDesno klikni: obriši"
+    listadminpricepanel:
+      title: "Popis dostupnih cijena"
+    listadmintierrewardpanel:
+      title: "Popis nagrada"
+      create: "Dodaj novu nagradu"
+      leftdesc: "&cLijevo klikni: ažuriraj"
+      rightdesc: "&cDesno klikni: obriši"
+    listadminrewardpanel:
+      title: "Popis dostupnih nagrada"
+    islandlevelpricepanel:
+      title: "Cijena nivoa otoka"
+    buttons:
+      return: "Nazad"
+      exit: "Izlaz"
+      yesbutton: "Da"
+      nobutton: "Ne"
+      addupgrade: "Dodaj nadogradnju"
+      deleteupgrade: "Obriši nadogradnju"
+      editupgrade: "Uredi nadogradnju"
+      active: "Aktivno"
+      validconf: "Validna konfiguracija"
+      invalidconf: "Nevalidna konfiguracija"
+      noupgrades: "Nema nadogradnji — klikni na 'Dodaj nadogradnju' za stvaranje"
+      leftclickedit: "&aLijevo klikni: Uredi"
+      rightclickdelete: "&cDesno klikni: Obriši"
+    titles:
+      adminupgrade: "Administrativa nadogradnje"
+      delete: "Obriši: [name]"
+      editlist: "Popis: uredi"
+      deletelist: "Popis: obriši"
+      listupgradetier: "Popis nivoa za nadogradnju [upgradedata]"
+      listupgradeprices: "Popis cijena za ovaj nivo"
+  prices:
+    islandlevel:
+      name: "Nivo otoka"
+      description: "Min. nivo otoka: [level]"
+      admindescription: |-
+        Dodaj minimalno potreban nivo
+        Ova cijena ne koristi ništa
+      paneltitle: "Cijena nivoa otoka"
+      rulequestion: |-
+        Unesi novo pravilo za ovu cijenu nivoa otoka
+        Trenutno: [actual]
+    money:
+      name: "Novac"
+      description: "Košta [amount] novca"
+      admindescription: "Naplaćuje Vault valutu"
+      paneltitle: "Cijena novca"
+      rulequestion: |-
+        Unesi formulu iznosa (npr. 100*[level])
+        Trenutno: [actual]
+    item:
+      name: "Predmet"
+      description: "Košta [amount]x [item]"
+      admindescription: "Zahtijeva predmete iz inventara"
+      paneltitle: "Cijena predmeta"
+    permission:
+      name: "Dozvola"
+      description: "Zahtijeva dozvolu [permission]"
+      admindescription: "Odvoji prema dozvoli"
+      paneltitle: "Cijena dozvole"
+      rulequestion: |-
+        Unesi čvor dozvole
+        Trenutno: [actual]
+  rewards:
+    rangeupgrade:
+      name: "Nadogradnja dosega"
+      description: "Povećaj granicu za [rangelevel] blokova"
+      admindescription: |-
+        Povećaj veličinu granice otoka
+        Pazi da ne prođeš preko ograničenja otoka
+      paneltitle: "Nagrada nadogradnje dosega"
+      rulequestion: |-
+        Unesi formulu dosega (npr. 5, ili 2*[level])
+        Trenutno: [actual]
+      invalidrule: "Nevalidna formula. Koristi broj ili matematički izraz (npr. 5, 2*[level])"
+      setformula: "Postavi formulu dosega"
+      formulastatus: "Formula je OK"
+      formulaneeded: "Formula je potrebna"
+      formulaneededdesc: "Klikni na ikonu papira da postaviš formulu dosega"
+    limits:
+      name: "Nadogradnja ograničenja"
+      description: "Povećaj [type] ograničenje za [target] za [amount]"
+      admindescription: "Povećaj ograničenja blokova/entiteta (zahtijeva addon Limits)"
+      paneltitle: "Nagrada ograničenja"
+    command:
+      name: "Naredba"
+      description: "Pokreni naredbe pri nadogradnji"
+      admindescription: "Izvrši naredbe konzole ili igrača"
+      paneltitle: "Nagrada naredbe"
+    spawner:
+      name: "Ojačanje generatora"
+      description: "+[amount] entiteta po okidanju generatora"
+      admindescription: "Generiraj dodatne entitete po aktivaciji generatora"
+      paneltitle: "Nagrada ojačanja generatora"
+      rulequestion: |-
+        Unesi formulu bona generatora (npr. 0.5, 0.1*[level])
+        Trenutno: [actual]
+      invalidrule: "Nevalidna formula. Koristi broj ili matematički izraz (npr. 0.5, 0.1*[level])"
+      setformula: "Postavi formulu bona generatora"
+      formulastatus: "Formula je OK"
+      formulaneeded: "Formula je potrebna"
+      formulaneededdesc: "Klikni na ikonu papira da postaviš formulu bona generatora"
+    cropgrowth:
+      name: "Ojačanje rasta kultura"
+      description: "+[amount] dodatnih okidanja rasta po tiću kulture"
+      admindescription: "Povećaj brzinu rasta kultura po otoku"
+      paneltitle: "Nagrada ojačanja rasta kultura"
+      rulequestion: |-
+        Unesi formulu bona rasta (npr. 0.5, 0.1*[level])
+        Trenutno: [actual]
+      invalidrule: "Nevalidna formula. Koristi broj ili matematički izraz (npr. 0.5, 0.1*[level])"
+      setformula: "Postavi formulu bona rasta"
+      formulastatus: "Formula je OK"
+      formulaneeded: "Formula je potrebna"
+      formulaneededdesc: "Klikni na ikonu papira da postaviš formulu bona rasta"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "Odaberi tko može nadograđivati"
+      name: "Rang nadogradnje"
