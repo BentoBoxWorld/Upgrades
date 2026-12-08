@@ -15,6 +15,7 @@ upgrades:
     upgradeinvalid: "&c Upgrade [what] [upgradeId] not valid. It will be ignored"
     unknownerror: "&c An error happened. You should look at the consol for error"
     noiteminhand: "&c You dont have any item in your main hand"
+    rewardinvalid: "&c This upgrade is not set up correctly, so you have not been charged. Please tell an administrator to check the console"
   message:
     skipupgradeload: "&c Upgrade [what] [upgradeId] was already loaded"
     upgradeload: "&a Upgrade [what] [upgradeId] was loaded"

@@ -1,0 +1,234 @@
+upgrades:
+  commands:
+    main:
+      parameters: ""
+      description: "Abre a interface da loja de atualizações"
+    admin:
+      description: "Abre a interface de administração para atualizações"
+  error:
+    costwithdraw: "&c Não foi possível retirar dinheiro. Deve conversar sobre isto com um administrador"
+    increasenolimits: "&c Não pode aumentar os limites de algo que não está limitado. Deve conversar sobre isto com um administrador"
+    notonisland: "&c Precisa estar na sua ilha para fazer isso"
+    rangeovermax: "&c Tentou atualizar o alcance da sua ilha acima do máximo? Deve conversar sobre isto com um administrador"
+    placeblock: "&c Antes de comprar esta atualização, precisa colocar/quebrar pelo menos um bloco"
+    loaderror: "&c [what] falhou ao carregar. Deve verificar a consola para erros"
+    upgradeinvalid: "&c A atualização [what] [upgradeId] não é válida. Será ignorada"
+    unknownerror: "&c Ocorreu um erro. Deve verificar a consola para erros"
+    noiteminhand: "&c Não tem nenhum item na sua mão principal"
+    rewardinvalid: "&c Esta atualização não está configurada corretamente, por isso não foi cobrado. Peça a um administrador para verificar a consola"
+  message:
+    skipupgradeload: "&c A atualização [what] [upgradeId] já foi carregada"
+    upgradeload: "&a A atualização [what] [upgradeId] foi carregada"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "Escreva o nome único para esta atualização"
+        gettierid: "Escreva o nome único para este nível"
+        getupgradedataname: |-
+          Escreva o nome mostrado
+          Atual é '[name]'
+        getupgradedatadesc: |-
+          Escreva a descrição da atualização. Cada mensagem será uma nova linha na descrição
+          Escreva '[end]' para terminar"
+        getupgradedataorder: |-
+          Escreva a ordem da atualização. Padrão é -1, -1 é o último.
+          Para atualizações com a mesma ordem, usa-se a ordem alfabética.
+        getupgradetiername: |-
+          Escreva o nome mostrado
+          Atual é '[name]'
+        getupgradetierdesc: |-
+          Escreva a descrição do nível. Cada mensagem será uma nova linha na descrição
+          Escreva '[end]' para terminar"
+      invalid:
+        getupgradeid: "&c Este nome já está em uso. Escolha outro"
+        gettierid: "&c Este nome já está em uso. Escolha outro"
+        getupgradedataorder: "&c A ordem deve ser um número maior que -1"
+  ui:
+    upgradepanel:
+      currentlevel: "&7 Nível: &a[current]&7 / &2[max]"
+      islandneed: "Nível mínimo da ilha: [islandlevel]"
+      limitsupgrade: "Atualização de limite de [block] de [level]"
+      limitsupgradedone: "&a Os limites de [block] da sua ilha foram atualizados em [level]"
+      maxlevel: "Nível máximo atingido"
+      moneycost: "Custo em dinheiro: [cost]"
+      nolimitsupgrade: "&7Atualização de limite [block]"
+      norangeupgrade: "&7 Atualização de alcance"
+      rangeupgrade: "Atualização de alcance de [rangelevel]"
+      rangeupgradedone: "&a O alcance da sua ilha foi atualizado em [rangelevel] blocos"
+      tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      title: "Loja de atualizações de ilha"
+      tryreloadlevel: "Não esqueça de atualizar o nível da sua ilha com o comando de nível"
+      previous:
+        name: "&7Página anterior"
+        description: "&7Ir para página anterior"
+        tooltip: "Clique para ir para página anterior"
+      next:
+        name: "&7Próxima página"
+        description: "&7Ir para próxima página"
+        tooltip: "Clique para ir para próxima página"
+      upgrade:
+        tooltip: "Clique para comprar atualização"
+    editupgradepanel:
+      active: "Ativo"
+      activedesc: "Clique para desativar"
+      inactive: "Inativo"
+      inactivedesc: "Clique para ativar"
+      description: "Descrição atual"
+      namedesc: "Nome atual, mostrado ao jogador"
+      icon: "Ícone de atualização"
+      icondesc: |-
+        Clique para mudar
+        Levará o item na sua mão
+      tieradd: "Adicionar nível"
+      tieredit: "Editar nível"
+      tierdelete: "Eliminar nível"
+      tierrequired: "Adicione pelo menos um nível antes de editar ou eliminar"
+      order: "Ordem atual: [order]"
+      orderdesc: |-
+        Clique para mudar a ordem
+        Atualizações da mesma ordem serão ordenadas alfabeticamente
+    edittierpanel:
+      namedesc: "Nome atual, mostrado ao jogador"
+      description: "Descrição atual"
+      icon: "Ícone do nível"
+      icondesc: |-
+        Clique para mudar
+        Levará o item na sua mão
+      nblevel: "Número de vezes que pode comprar este nível"
+      nbleveldesc: |-
+        Atual [actual]
+        Clique esquerdo para diminuir
+        Clique direito para aumentar
+      order: "Mudar a ordem dos níveis"
+      orderdesc: |-
+        Atual [actual]/[max]
+        Clique esquerdo para diminuir a ordem
+        Clique direito para aumentar a ordem
+      prices: "Preços"
+      rewards: "Recompensas"
+    listadmintierpricepanel:
+      title: "Lista de preços"
+      create: "Adicionar novo preço"
+      leftdesc: "&cClique esquerdo: atualizar"
+      rightdesc: "&cClique direito: eliminar"
+    listadminpricepanel:
+      title: "Lista de preços disponíveis"
+    listadmintierrewardpanel:
+      title: "Lista de recompensas"
+      create: "Adicionar nova recompensa"
+      leftdesc: "&cClique esquerdo: atualizar"
+      rightdesc: "&cClique direito: eliminar"
+    listadminrewardpanel:
+      title: "Lista de recompensas disponíveis"
+    islandlevelpricepanel:
+      title: "Preço do nível da ilha"
+    buttons:
+      return: "Voltar"
+      exit: "Sair"
+      yesbutton: "Sim"
+      nobutton: "Não"
+      addupgrade: "Adicionar atualização"
+      deleteupgrade: "Eliminar atualização"
+      editupgrade: "Editar atualização"
+      active: "Ativo"
+      validconf: "Configuração válida"
+      invalidconf: "Configuração inválida"
+      noupgrades: "Sem atualizações ainda — clique em 'Adicionar atualização' para criar uma"
+      leftclickedit: "&aClique esquerdo: Editar"
+      rightclickdelete: "&cClique direito: Eliminar"
+    titles:
+      adminupgrade: "Atualização de administração"
+      delete: "Eliminar: [name]"
+      editlist: "Lista: editar"
+      deletelist: "Lista: eliminar"
+      listupgradetier: "Listar nível para atualização [upgradedata]"
+      listupgradeprices: "Lista de preço para este nível"
+  prices:
+    islandlevel:
+      name: "Nível da ilha"
+      description: "Nível mínimo da ilha: [level]"
+      admindescription: |-
+        Adiciona um nível mínimo obrigatório
+        Este preço não usa nada
+      paneltitle: "Preço do nível da ilha"
+      rulequestion: |-
+        Introduza a nova regra para este preço de nível da ilha
+        Atual: [actual]
+    money:
+      name: "Dinheiro"
+      description: "Custa [amount] dinheiro"
+      admindescription: "Cobra moeda Vault"
+      paneltitle: "Preço de dinheiro"
+      rulequestion: |-
+        Introduza fórmula de quantidade (p. ex. 100*[level])
+        Atual: [actual]
+    item:
+      name: "Item"
+      description: "Custa [amount]x [item]"
+      admindescription: "Requer itens do inventário"
+      paneltitle: "Preço de item"
+    permission:
+      name: "Permissão"
+      description: "Requer permissão [permission]"
+      admindescription: "Bloqueia por nó de permissão"
+      paneltitle: "Preço de permissão"
+      rulequestion: |-
+        Introduza nó de permissão
+        Atual: [actual]
+  rewards:
+    rangeupgrade:
+      name: "Atualização de alcance"
+      description: "Aumenta fronteira em [rangelevel] blocos"
+      admindescription: |-
+        Aumenta o tamanho da fronteira da ilha
+        Tenha cuidado para não ultrapassar o limite da ilha
+      paneltitle: "Recompensa de atualização de alcance"
+      rulequestion: |-
+        Introduza a fórmula de alcance (p. ex. 5, ou 2*[level])
+        Atual: [actual]
+      invalidrule: "Fórmula inválida. Use um número ou expressão matemática (p. ex. 5, 2*[level])"
+      setformula: "Define fórmula de alcance"
+      formulastatus: "Fórmula OK"
+      formulaneeded: "Fórmula necessária"
+      formulaneededdesc: "Clique no ícone de papel para definir uma fórmula de alcance"
+    limits:
+      name: "Atualização de limite"
+      description: "Aumenta limite de [type] para [target] em [amount]"
+      admindescription: "Aumenta limites de blocos/entidades (requer addon Limits)"
+      paneltitle: "Recompensa de limite"
+    command:
+      name: "Comando"
+      description: "Executa comandos na atualização"
+      admindescription: "Executa comandos de consola ou de jogador"
+      paneltitle: "Recompensa de comando"
+    spawner:
+      name: "Melhoria de Spawner"
+      description: "+[amount] entidades por ativação de spawner"
+      admindescription: "Gera entidades adicionais por ativação de spawner"
+      paneltitle: "Recompensa de melhoria de spawner"
+      rulequestion: |-
+        Introduza fórmula de bónus de spawn (p. ex. 0.5, 0.1*[level])
+        Atual: [actual]
+      invalidrule: "Fórmula inválida. Use um número ou expressão matemática (p. ex. 0.5, 0.1*[level])"
+      setformula: "Define fórmula de bónus de spawn"
+      formulastatus: "Fórmula OK"
+      formulaneeded: "Fórmula necessária"
+      formulaneededdesc: "Clique no ícone de papel para definir uma fórmula de bónus de spawn"
+    cropgrowth:
+      name: "Melhoria de crescimento de cultura"
+      description: "+[amount] ativação extra de crescimento por tick de cultura"
+      admindescription: "Aumenta velocidade de crescimento de culturas por ilha"
+      paneltitle: "Recompensa de crescimento de cultura"
+      rulequestion: |-
+        Introduza fórmula de bónus de crescimento (p. ex. 0.5, 0.1*[level])
+        Atual: [actual]
+      invalidrule: "Fórmula inválida. Use um número ou expressão matemática (p. ex. 0.5, 0.1*[level])"
+      setformula: "Define fórmula de bónus de crescimento"
+      formulastatus: "Fórmula OK"
+      formulaneeded: "Fórmula necessária"
+      formulaneededdesc: "Clique no ícone de papel para definir uma fórmula de bónus de crescimento"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "Muda quem pode fazer atualizações"
+      name: "Classificação de Atualização"

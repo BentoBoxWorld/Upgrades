@@ -1,0 +1,234 @@
+upgrades:
+  commands:
+    main:
+      parameters: ""
+      description: "Öffne die Upgrade-Shop-Oberfläche"
+    admin:
+      description: "Öffne die Admin-Oberfläche für Upgrades"
+  error:
+    costwithdraw: "&c Konnte kein Geld abheben. Sprich mit einem Administrator darüber"
+    increasenolimits: "&c Du kannst die Grenzen von etwas nicht erhöhen, das nicht begrenzt ist. Sprich mit einem Administrator darüber"
+    notonisland: "&c Du musst auf deiner Insel sein, um das zu tun"
+    rangeovermax: "&c Du hast versucht, die Reichweite deiner Insel über das Maximum hinaus zu erweitern? Sprich mit einem Administrator darüber"
+    placeblock: "&c Bevor du dieses Upgrade kaufst, musst du mindestens einen Block platzieren/abbauen"
+    loaderror: "&c [what] konnte nicht geladen werden. Schau in die Konsole auf Fehler"
+    upgradeinvalid: "&c Upgrade [what] [upgradeId] ist nicht gültig. Es wird ignoriert"
+    unknownerror: "&c Ein Fehler ist aufgetreten. Schau in die Konsole auf Fehler"
+    noiteminhand: "&c Du hast keinen Gegenstand in deiner Hand"
+    rewardinvalid: "&c Dieses Upgrade ist nicht korrekt konfiguriert, daher wurde dir nichts berechnet. Bitte sage einem Administrator, dass er die Konsole überprüfen soll"
+  message:
+    skipupgradeload: "&c Upgrade [what] [upgradeId] wurde bereits geladen"
+    upgradeload: "&a Upgrade [what] [upgradeId] wurde geladen"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "Schreibe den eindeutigen Namen für dieses Upgrade"
+        gettierid: "Schreibe den eindeutigen Namen für diese Stufe"
+        getupgradedataname: |-
+          Schreibe den angezeigten Namen
+          Aktuell ist '[name]'
+        getupgradedatadesc: |-
+          Schreibe die Upgrade-Beschreibung. Jede Nachricht wird eine neue Zeile in der Beschreibung
+          Schreibe '[end]' um die Eingabe zu beenden
+        getupgradedataorder: |-
+          Schreibe die Upgrade-Reihenfolge. Standard ist -1, -1 ist zuletzt.
+          Bei gleicher Reihenfolge wird alphabetische Reihenfolge verwendet.
+        getupgradetiername: |-
+          Schreibe den angezeigten Namen
+          Aktuell ist '[name]'
+        getupgradetierdesc: |-
+          Schreibe die Stufenbeschreibung. Jede Nachricht wird eine neue Zeile in der Beschreibung
+          Schreibe '[end]' um die Eingabe zu beenden
+      invalid:
+        getupgradeid: "&c Dieser Name wird bereits verwendet. Wähle einen anderen"
+        gettierid: "&c Dieser Name wird bereits verwendet. Wähle einen anderen"
+        getupgradedataorder: "&c Reihenfolge muss eine Zahl größer als -1 sein"
+  ui:
+    upgradepanel:
+      currentlevel: "&7 Stufe: &a[current]&7 / &2[max]"
+      islandneed: "Insel Min. Stufe: [islandlevel]"
+      limitsupgrade: "[block] Grenzen-Upgrade von [level]"
+      limitsupgradedone: "&a Die [block]-Grenzen deiner Insel wurden um [level] erhöht"
+      maxlevel: "Maximale Stufe erreicht"
+      moneycost: "Geldkosten: [cost]"
+      nolimitsupgrade: "&7[block] Grenzen-Upgrade"
+      norangeupgrade: "&7 Reichweiten-Upgrade"
+      rangeupgrade: "Reichweiten-Upgrade von [rangelevel]"
+      rangeupgradedone: "&a Die Reichweite deiner Insel wurde um [rangelevel] Blöcke erweitert"
+      tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      title: "Insel-Upgrade-Shop"
+      tryreloadlevel: "Vergiss nicht, deine Inselstufe mit dem Level-Befehl zu aktualisieren"
+      previous:
+        name: "&7Vorherige Seite"
+        description: "&7Gehe zur vorherigen Seite"
+        tooltip: "Klicke, um zur vorherigen Seite zu gehen"
+      next:
+        name: "&7Nächste Seite"
+        description: "&7Gehe zur nächsten Seite"
+        tooltip: "Klicke, um zur nächsten Seite zu gehen"
+      upgrade:
+        tooltip: "Klicke, um Upgrade zu kaufen"
+    editupgradepanel:
+      active: "Aktiv"
+      activedesc: "Klicke, um zu deaktivieren"
+      inactive: "Inaktiv"
+      inactivedesc: "Klicke, um zu aktivieren"
+      description: "Aktuelle Beschreibung"
+      namedesc: "Aktueller Name, angezeigt für den Spieler"
+      icon: "Upgrade-Symbol"
+      icondesc: |-
+        Klicke zum Ändern
+        Nimmt den Gegenstand in deiner Hand
+      tieradd: "Stufe hinzufügen"
+      tieredit: "Stufe bearbeiten"
+      tierdelete: "Stufe löschen"
+      tierrequired: "Füge mindestens eine Stufe hinzu, bevor du sie bearbeitest oder löschst"
+      order: "Aktuelle Reihenfolge: [order]"
+      orderdesc: |-
+        Klicke zum Ändern der Reihenfolge
+        Upgrades mit der gleichen Reihenfolge werden alphabetisch sortiert
+    edittierpanel:
+      namedesc: "Aktueller Name, angezeigt für den Spieler"
+      description: "Aktuelle Beschreibung"
+      icon: "Stufensymbol"
+      icondesc: |-
+        Klicke zum Ändern
+        Nimmt den Gegenstand in deiner Hand
+      nblevel: "Anzahl der Male, die du diese Stufe kaufen kannst"
+      nbleveldesc: |-
+        Aktuell [actual]
+        Linksklick zum Verringern
+        Rechtsklick zum Erhöhen
+      order: "Ändere die Reihenfolge der Stufen"
+      orderdesc: |-
+        Aktuell [actual]/[max]
+        Linksklick zum Verringern der Reihenfolge
+        Rechtsklick zum Erhöhen der Reihenfolge
+      prices: "Preise"
+      rewards: "Belohnungen"
+    listadmintierpricepanel:
+      title: "Preisliste"
+      create: "Neuen Preis hinzufügen"
+      leftdesc: "&cLinksklick: aktualisieren"
+      rightdesc: "&cRechtsklick: löschen"
+    listadminpricepanel:
+      title: "Liste der verfügbaren Preise"
+    listadmintierrewardpanel:
+      title: "Belohnungsliste"
+      create: "Neue Belohnung hinzufügen"
+      leftdesc: "&cLinksklick: aktualisieren"
+      rightdesc: "&cRechtsklick: löschen"
+    listadminrewardpanel:
+      title: "Liste der verfügbaren Belohnungen"
+    islandlevelpricepanel:
+      title: "Inselstufen-Preis"
+    buttons:
+      return: "Zurück"
+      exit: "Beenden"
+      yesbutton: "Ja"
+      nobutton: "Nein"
+      addupgrade: "Upgrade hinzufügen"
+      deleteupgrade: "Upgrade löschen"
+      editupgrade: "Upgrade bearbeiten"
+      active: "Aktiv"
+      validconf: "Gültige Konfiguration"
+      invalidconf: "Ungültige Konfiguration"
+      noupgrades: "Noch keine Upgrades – klicke auf 'Upgrade hinzufügen', um eines zu erstellen"
+      leftclickedit: "&aLinksklick: Bearbeiten"
+      rightclickdelete: "&cRechtsklick: Löschen"
+    titles:
+      adminupgrade: "Admin-Upgrade"
+      delete: "Löschen: [name]"
+      editlist: "Liste: bearbeiten"
+      deletelist: "Liste: löschen"
+      listupgradetier: "Stufenliste für Upgrade [upgradedata]"
+      listupgradeprices: "Preisliste für diese Stufe"
+  prices:
+    islandlevel:
+      name: "Inselstufe"
+      description: "Min. Inselstufe: [level]"
+      admindescription: |-
+        Füge eine erforderliche Mindeststufe hinzu
+        Dieser Preis nutzt nichts
+      paneltitle: "Inselstufen-Preis"
+      rulequestion: |-
+        Gib die neue Regel für diesen Inselstufen-Preis ein
+        Aktuell: [actual]
+    money:
+      name: "Geld"
+      description: "Kostet [amount] Geld"
+      admindescription: "Belaste Vault-Währung"
+      paneltitle: "Geldpreis"
+      rulequestion: |-
+        Gib die Kostenformel ein (z.B. 100*[level])
+        Aktuell: [actual]
+    item:
+      name: "Gegenstand"
+      description: "Kostet [amount]x [item]"
+      admindescription: "Erfordert Gegenstände aus dem Inventar"
+      paneltitle: "Gegenstandspreis"
+    permission:
+      name: "Berechtigung"
+      description: "Erfordert Berechtigung [permission]"
+      admindescription: "Nach Berechtigung gated"
+      paneltitle: "Berechtigungspreis"
+      rulequestion: |-
+        Gib den Berechtigungsknoten ein
+        Aktuell: [actual]
+  rewards:
+    rangeupgrade:
+      name: "Reichweiten-Upgrade"
+      description: "Erhöhe Grenze um [rangelevel] Blöcke"
+      admindescription: |-
+        Erhöhe die Inselgrenzgröße
+        Vorsicht, nicht über das Insellimit gehen
+      paneltitle: "Reichweiten-Upgrade-Belohnung"
+      rulequestion: |-
+        Gib die Reichweitenformel ein (z.B. 5, oder 2*[level])
+        Aktuell: [actual]
+      invalidrule: "Ungültige Formel. Nutze eine Zahl oder einen mathematischen Ausdruck (z.B. 5, 2*[level])"
+      setformula: "Reichweitenformel festlegen"
+      formulastatus: "Formel OK"
+      formulaneeded: "Formel erforderlich"
+      formulaneededdesc: "Klicke auf das Papier-Symbol, um eine Reichweitenformel festzulegen"
+    limits:
+      name: "Grenzen-Upgrade"
+      description: "Erhöhe [type]-Grenze für [target] um [amount]"
+      admindescription: "Erhöhe Block-/Entity-Grenzen (erfordert Limits-Addon)"
+      paneltitle: "Grenzen-Belohnung"
+    command:
+      name: "Befehl"
+      description: "Führt Befehle bei Upgrade aus"
+      admindescription: "Führe Konsolen- oder Spieler-Befehle aus"
+      paneltitle: "Befehls-Belohnung"
+    spawner:
+      name: "Spawner-Schub"
+      description: "+[amount] Entitäten pro Spawner-Auslöser"
+      admindescription: "Spawne zusätzliche Entitäten pro Spawner-Aktivierung"
+      paneltitle: "Spawner-Schub-Belohnung"
+      rulequestion: |-
+        Gib die Spawn-Bonusformel ein (z.B. 0.5, 0.1*[level])
+        Aktuell: [actual]
+      invalidrule: "Ungültige Formel. Nutze eine Zahl oder einen mathematischen Ausdruck (z.B. 0.5, 0.1*[level])"
+      setformula: "Spawn-Bonusformel festlegen"
+      formulastatus: "Formel OK"
+      formulaneeded: "Formel erforderlich"
+      formulaneededdesc: "Klicke auf das Papier-Symbol, um eine Spawn-Bonusformel festzulegen"
+    cropgrowth:
+      name: "Erntegewinn-Schub"
+      description: "+[amount] extra Wachstumstrigger pro Erntetick"
+      admindescription: "Erhöhe Erntegewinn-Geschwindigkeit pro Insel"
+      paneltitle: "Erntegewinn-Belohnung"
+      rulequestion: |-
+        Gib die Wachstumsbonusformel ein (z.B. 0.5, 0.1*[level])
+        Aktuell: [actual]
+      invalidrule: "Ungültige Formel. Nutze eine Zahl oder einen mathematischen Ausdruck (z.B. 0.5, 0.1*[level])"
+      setformula: "Wachstumsbonusformel festlegen"
+      formulastatus: "Formel OK"
+      formulaneeded: "Formel erforderlich"
+      formulaneededdesc: "Klicke auf das Papier-Symbol, um eine Wachstumsbonusformel festzulegen"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "Bestimme, wer upgraden kann"
+      name: "Upgrade-Rang"

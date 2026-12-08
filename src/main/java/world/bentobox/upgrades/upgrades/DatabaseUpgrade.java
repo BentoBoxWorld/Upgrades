@@ -84,6 +84,21 @@ public class DatabaseUpgrade extends UpgradeAPI {
                 return false;
             }
         }
+        return this.canApplyRewards(user, island, nextTier, currentLevel);
+    }
+
+    /**
+     * Checks every reward of the tier can be applied, so nothing is paid for a reward that would fail.
+     */
+    private boolean canApplyRewards(User user, Island island, UpgradeTier tier, int currentLevel) {
+        for (RewardDB rewardDB : tier.getRewards()) {
+            Reward reward = this.getUpgradesAddon().getUpgradesManager().searchReward(rewardDB.getRewardType());
+            if (reward == null) continue;
+            if (!reward.canApply(this.getUpgradesAddon(), user, island, rewardDB, currentLevel)) {
+                user.sendMessage("upgrades.error.rewardinvalid");
+                return false;
+            }
+        }
         return true;
     }
 
@@ -94,6 +109,9 @@ public class DatabaseUpgrade extends UpgradeAPI {
 
         UpgradeTier nextTier = findNextTier(currentLevel);
         if (nextTier == null) return false;
+
+        // Never take payment for rewards that cannot be applied
+        if (!this.canApplyRewards(user, island, nextTier, currentLevel)) return false;
 
         // Collect prices first to check for issues before paying
         for (PriceDB priceDB : nextTier.getPrices()) {

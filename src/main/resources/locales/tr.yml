@@ -1,0 +1,234 @@
+upgrades:
+  commands:
+    main:
+      parameters: ""
+      description: "Yükseltme mağazası arayüzünü aç"
+    admin:
+      description: "Yükseltme yönetimi arayüzünü aç"
+  error:
+    costwithdraw: "&c Para geri çekilemedi. Bu konuda bir yöneticiyle konuşmalısın"
+    increasenolimits: "&c Sınırlı olmayan bir şeyin sınırlarını artıramazsın. Bu konuda bir yöneticiyle konuşmalısın"
+    notonisland: "&c Bunu yapmak için adan üzerinde olmalısın"
+    rangeovermax: "&c Adan aralığını maksimumun üzerine yükseltmeye çalıştın mı? Bu konuda bir yöneticiyle konuşmalısın"
+    placeblock: "&c Bu yükseltmeyi satın almadan önce en az bir blok yerleştirmen/kırman gerekir"
+    loaderror: "&c [what] yüklenemedi. Hatalar için konsolu kontrol etmelisin"
+    upgradeinvalid: "&c Yükseltme [what] [upgradeId] geçersiz. Yoksayılacak"
+    unknownerror: "&c Bir hata oluştu. Hatalar için konsolu kontrol etmelisin"
+    noiteminhand: "&c Ana elinde hiç eşya yok"
+    rewardinvalid: "&c Bu yükseltme düzgün ayarlanmadı, bu nedenle ücretlendirilmedin. Lütfen bir yöneticiyi konsolunu kontrol etmesi için iste"
+  message:
+    skipupgradeload: "&c Yükseltme [what] [upgradeId] zaten yüklendi"
+    upgradeload: "&a Yükseltme [what] [upgradeId] yüklendi"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "Bu yükseltme için benzersiz ad yaz"
+        gettierid: "Bu seviye için benzersiz ad yaz"
+        getupgradedataname: |-
+          Görüntülenen adı yaz
+          Mevcut '[name]'
+        getupgradedatadesc: |-
+          Yükseltme açıklamasını yaz. Her mesaj açıklamada yeni bir satır olacak
+          Istemi bitirmek için '[end]' yaz
+        getupgradedataorder: |-
+          Yükseltme sırasını yaz. Varsayılan -1 olup -1 sonuncu.
+          Aynı sıraya sahip yükseltmeler için alfabetik sıra kullanılır.
+        getupgradetiername: |-
+          Görüntülenen adı yaz
+          Mevcut '[name]'
+        getupgradetierdesc: |-
+          Seviye açıklamasını yaz. Her mesaj açıklamada yeni bir satır olacak
+          Istemi bitirmek için '[end]' yaz
+      invalid:
+        getupgradeid: "&c Bu ad zaten alınmış. Başka bir tane seç"
+        gettierid: "&c Bu ad zaten alınmış. Başka bir tane seç"
+        getupgradedataorder: "&c Sıra -1'den büyük bir sayı olmalı"
+  ui:
+    upgradepanel:
+      currentlevel: "&7 Seviye: &a[current]&7 / &2[max]"
+      islandneed: "Ada minimum seviyesi: [islandlevel]"
+      limitsupgrade: "[block] sınırı yükseltmesi [level]"
+      limitsupgradedone: "&a Adan [block] limitlrini [level] kadar yükselttdin"
+      maxlevel: "Maksimum seviye ulaşıldı"
+      moneycost: "Para maliyeti: [cost]"
+      nolimitsupgrade: "&7[block] sınırı yükseltmesi"
+      norangeupgrade: "&7 Aralık yükseltmesi"
+      rangeupgrade: "[rangelevel] aralık yükseltmesi"
+      rangeupgradedone: "&a Adan aralığın [rangelevel] blok kadar yükseltildi"
+      tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      title: "Ada yükseltme mağazası"
+      tryreloadlevel: "Level komutuyla ada seviyeni güncellemeyi unutma"
+      previous:
+        name: "&7Önceki sayfa"
+        description: "&7Önceki sayfaya git"
+        tooltip: "Önceki sayfaya gitmek için tıkla"
+      next:
+        name: "&7Sonraki sayfa"
+        description: "&7Sonraki sayfaya git"
+        tooltip: "Sonraki sayfaya gitmek için tıkla"
+      upgrade:
+        tooltip: "Yükseltmeyi satın almak için tıkla"
+    editupgradepanel:
+      active: "Aktif"
+      activedesc: "Devre dışı bırakmak için tıkla"
+      inactive: "Pasif"
+      inactivedesc: "Etkinleştirmek için tıkla"
+      description: "Mevcut açıklama"
+      namedesc: "Mevcut ad, oyuncuya gösteriliyor"
+      icon: "Yükseltme simgesi"
+      icondesc: |-
+        Değiştirmek için tıkla
+        Elindeki eşyayı alacak
+      tieradd: "Seviye ekle"
+      tieredit: "Seviyeyi düzenle"
+      tierdelete: "Seviyeyi sil"
+      tierrequired: "Düzenleme veya silmeden önce en az bir seviye ekle"
+      order: "Mevcut sıra: [order]"
+      orderdesc: |-
+        Sırayı değiştirmek için tıkla
+        Aynı sıraya sahip yükseltmeler alfabetik olarak sıralanır
+    edittierpanel:
+      namedesc: "Mevcut ad, oyuncuya gösteriliyor"
+      description: "Mevcut açıklama"
+      icon: "Seviye simgesi"
+      icondesc: |-
+        Değiştirmek için tıkla
+        Elindeki eşyayı alacak
+      nblevel: "Bu seviyeyi satın alabileceğin kez sayısı"
+      nbleveldesc: |-
+        Mevcut [actual]
+        Azaltmak için sol tıkla
+        Artırmak için sağ tıkla
+      order: "Seviyelerin sırasını değiştir"
+      orderdesc: |-
+        Mevcut [actual]/[max]
+        Sırayı azaltmak için sol tıkla
+        Sırayı artırmak için sağ tıkla
+      prices: "Fiyatlar"
+      rewards: "Ödüller"
+    listadmintierpricepanel:
+      title: "Fiyat listesi"
+      create: "Yeni fiyat ekle"
+      leftdesc: "&cSol tıkla: güncelle"
+      rightdesc: "&cSağ tıkla: sil"
+    listadminpricepanel:
+      title: "Mevcut fiyatlar listesi"
+    listadmintierrewardpanel:
+      title: "Ödül listesi"
+      create: "Yeni ödül ekle"
+      leftdesc: "&cSol tıkla: güncelle"
+      rightdesc: "&cSağ tıkla: sil"
+    listadminrewardpanel:
+      title: "Mevcut ödüller listesi"
+    islandlevelpricepanel:
+      title: "Ada seviyesi fiyatı"
+    buttons:
+      return: "Geri"
+      exit: "Çıkış"
+      yesbutton: "Evet"
+      nobutton: "Hayır"
+      addupgrade: "Yükseltme ekle"
+      deleteupgrade: "Yükseltmeyi sil"
+      editupgrade: "Yükseltmeyi düzenle"
+      active: "Aktif"
+      validconf: "Geçerli yapılandırma"
+      invalidconf: "Geçersiz yapılandırma"
+      noupgrades: "Henüz yükseltme yok — oluşturmak için 'Yükseltme ekle' ye tıkla"
+      leftclickedit: "&aSol tıkla: Düzenle"
+      rightclickdelete: "&cSağ tıkla: Sil"
+    titles:
+      adminupgrade: "Yönetici yükseltmesi"
+      delete: "Sil: [name]"
+      editlist: "Liste: düzenle"
+      deletelist: "Liste: sil"
+      listupgradetier: "[upgradedata] yükseltme seviyeleri listele"
+      listupgradeprices: "Bu seviye için fiyat listesi"
+  prices:
+    islandlevel:
+      name: "Ada seviyesi"
+      description: "Min. ada seviyesi: [level]"
+      admindescription: |-
+        Minimum gerekli seviyeyi ekle
+        Bu fiyat hiçbir şey kullanmaz
+      paneltitle: "Ada seviyesi fiyatı"
+      rulequestion: |-
+        Bu ada seviyesi fiyatı için yeni kural gir
+        Mevcut: [actual]
+    money:
+      name: "Para"
+      description: "[amount] para maliyeti"
+      admindescription: "Vault para birimini tahsil et"
+      paneltitle: "Para fiyatı"
+      rulequestion: |-
+        Tutar formülü gir (ör. 100*[level])
+        Mevcut: [actual]
+    item:
+      name: "Eşya"
+      description: "[amount]x [item] maliyeti"
+      admindescription: "Envanterden eşya gerekli"
+      paneltitle: "Eşya fiyatı"
+    permission:
+      name: "İzin"
+      description: "[permission] izni gerekli"
+      admindescription: "İzne göre kapı"
+      paneltitle: "İzin fiyatı"
+      rulequestion: |-
+        İzin düğümünü gir
+        Mevcut: [actual]
+  rewards:
+    rangeupgrade:
+      name: "Aralık yükseltmesi"
+      description: "Sınırı [rangelevel] blok kadar artır"
+      admindescription: |-
+        Ada sınırının boyutunu artır
+        Ada sınırını aşmamak için dikkat et
+      paneltitle: "Aralık yükseltme ödülü"
+      rulequestion: |-
+        Aralık formülü gir (ör. 5, veya 2*[level])
+        Mevcut: [actual]
+      invalidrule: "Geçersiz formül. Sayı veya matematiksel ifade kullan (ör. 5, 2*[level])"
+      setformula: "Aralık formülünü ayarla"
+      formulastatus: "Formül tamam"
+      formulaneeded: "Formül gerekli"
+      formulaneededdesc: "Aralık formülünü ayarlamak için kağıt simgesini tıkla"
+    limits:
+      name: "Sınırları yükseltmesi"
+      description: "[target] [type] sınırını [amount] kadar artır"
+      admindescription: "Blok/varlık limitlerini artır (Limits eklentisi gerekli)"
+      paneltitle: "Sınırları ödülü"
+    command:
+      name: "Komut"
+      description: "Yükseltmede komutları çalıştır"
+      admindescription: "Konsol veya oyuncu komutlarını çalıştır"
+      paneltitle: "Komut ödülü"
+    spawner:
+      name: "Üretici Artırması"
+      description: "Üretici tetiklemesi başına +[amount] varlık"
+      admindescription: "Üretici aktivasyonu başına ek varlıklar oluştur"
+      paneltitle: "Üretici artırması ödülü"
+      rulequestion: |-
+        Üretici bonus formülü gir (ör. 0.5, 0.1*[level])
+        Mevcut: [actual]
+      invalidrule: "Geçersiz formül. Sayı veya matematiksel ifade kullan (ör. 0.5, 0.1*[level])"
+      setformula: "Üretici bonus formülünü ayarla"
+      formulastatus: "Formül tamam"
+      formulaneeded: "Formül gerekli"
+      formulaneededdesc: "Üretici bonus formülünü ayarlamak için kağıt simgesini tıkla"
+    cropgrowth:
+      name: "Mahsul Büyümesi Artırması"
+      description: "Mahsul işlemi başına +[amount] ek büyüme tetiklemesi"
+      admindescription: "Ada başına mahsul büyüme hızını artır"
+      paneltitle: "Mahsul büyümesi artırması ödülü"
+      rulequestion: |-
+        Büyüme bonus formülü gir (ör. 0.5, 0.1*[level])
+        Mevcut: [actual]
+      invalidrule: "Geçersiz formül. Sayı veya matematiksel ifade kullan (ör. 0.5, 0.1*[level])"
+      setformula: "Büyüme bonus formülünü ayarla"
+      formulastatus: "Formül tamam"
+      formulaneeded: "Formül gerekli"
+      formulaneededdesc: "Büyüme bonus formülünü ayarlamak için kağıt simgesini tıkla"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "Yükseltme yapabilecekleri seç"
+      name: "Yükseltme Rütbesi"

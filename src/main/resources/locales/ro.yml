@@ -1,0 +1,234 @@
+upgrades:
+  commands:
+    main:
+      parameters: ""
+      description: "Deschide interfața magazinului de îmbunătățiri"
+    admin:
+      description: "Deschide interfața de administrare pentru îmbunătățiri"
+  error:
+    costwithdraw: "&c Nu s-a putut retrage bani. Ar trebui să vorbești despre asta cu un administrator"
+    increasenolimits: "&c Nu poți crește limitele a ceva nelimitat. Ar trebui să vorbești despre asta cu un administrator"
+    notonisland: "&c Trebuie să fii pe insulă pentru a face asta"
+    rangeovermax: "&c Ai încercat să upgradeezi raza insulei tale peste maxim? Ar trebui să vorbești despre asta cu un administrator"
+    placeblock: "&c Înainte de a cumpăra această îmbunătățire, trebuie să plasezi/spargi cel puțin un bloc"
+    loaderror: "&c [what] a eșuat să se încarce. Ar trebui să te uiți la consolă pentru erori"
+    upgradeinvalid: "&c Îmbunătățirea [what] [upgradeId] nu este validă. Va fi ignorată"
+    unknownerror: "&c A apărut o eroare. Ar trebui să te uiți la consolă pentru erori"
+    noiteminhand: "&c Nu ai niciun articol în mâna ta"
+    rewardinvalid: "&c Această îmbunătățire nu este configurată corect, deci nu ai fost taxat. Te rog, cere unui administrator să verifice consola"
+  message:
+    skipupgradeload: "&c Îmbunătățirea [what] [upgradeId] a fost deja încărcată"
+    upgradeload: "&a Îmbunătățirea [what] [upgradeId] a fost încărcată"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "Scrie numele unic pentru această îmbunătățire"
+        gettierid: "Scrie numele unic pentru acest nivel"
+        getupgradedataname: |-
+          Scrie numele afișat
+          Actual este '[name]'
+        getupgradedatadesc: |-
+          Scrie descrierea îmbunătățirii. Fiecare mesaj va fi o nouă linie în descriere
+          Scrie '[end]' pentru a termina promptul
+        getupgradedataorder: |-
+          Scrie ordinea îmbunătățirii. Implicit este -1, -1 este ultimul.
+          Pentru îmbunătățiri cu același ordin, se folosește ordinea alfabetică.
+        getupgradetiername: |-
+          Scrie numele afișat
+          Actual este '[name]'
+        getupgradetierdesc: |-
+          Scrie descrierea nivelului. Fiecare mesaj va fi o nouă linie în descriere
+          Scrie '[end]' pentru a termina promptul
+      invalid:
+        getupgradeid: "&c Acest nume este deja luat. Alege altul"
+        gettierid: "&c Acest nume este deja luat. Alege altul"
+        getupgradedataorder: "&c Ordinea trebuie să fie un număr mai mare decât -1"
+  ui:
+    upgradepanel:
+      currentlevel: "&7 Nivel: &a[current]&7 / &2[max]"
+      islandneed: "Nivel minim insulă: [islandlevel]"
+      limitsupgrade: "[block] upgrade limită de [level]"
+      limitsupgradedone: "&a Limitele tale pentru [block] au fost îmbunătățite cu [level]"
+      maxlevel: "Nivel maxim atins"
+      moneycost: "Cost bani: [cost]"
+      nolimitsupgrade: "&7[block] upgrade limită"
+      norangeupgrade: "&7 Upgrade rază"
+      rangeupgrade: "Upgrade rază de [rangelevel]"
+      rangeupgradedone: "&a Raza insulei tale a fost îmbunătățită cu [rangelevel] blocuri"
+      tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      title: "Magazin de îmbunătățiri pentru insulă"
+      tryreloadlevel: "Nu uita să îți actualizezi nivelul insulei cu comanda level"
+      previous:
+        name: "&7Pagina anterioară"
+        description: "&7Mergi la pagina anterioară"
+        tooltip: "Clic pentru a merge la pagina anterioară"
+      next:
+        name: "&7Pagina următoare"
+        description: "&7Mergi la pagina următoare"
+        tooltip: "Clic pentru a merge la pagina următoare"
+      upgrade:
+        tooltip: "Clic pentru a cumpăra îmbunătățirea"
+    editupgradepanel:
+      active: "Activ"
+      activedesc: "Clic pentru a dezactiva"
+      inactive: "Inactiv"
+      inactivedesc: "Clic pentru a activa"
+      description: "Descriere actuală"
+      namedesc: "Nume actual, afișat jucătorului"
+      icon: "Icona îmbunătățirii"
+      icondesc: |-
+        Clic pentru a schimba
+        Va lua articolul din mână
+      tieradd: "Adaugă nivel"
+      tieredit: "Editează nivel"
+      tierdelete: "Șterge nivel"
+      tierrequired: "Adaugă cel puțin un nivel înainte de editare sau ștergere"
+      order: "Ordin actual: [order]"
+      orderdesc: |-
+        Clic pentru a schimba ordinea
+        îmbunătățirile cu același ordin vor fi sortate alfabetic
+    edittierpanel:
+      namedesc: "Nume actual, afișat jucătorului"
+      description: "Descriere actuală"
+      icon: "Icona nivelului"
+      icondesc: |-
+        Clic pentru a schimba
+        Va lua articolul din mână
+      nblevel: "Număr de ori pe care îl poți cumpăra pe acest nivel"
+      nbleveldesc: |-
+        Actual [actual]
+        Clic stânga pentru a reduce
+        Clic dreapta pentru a crește
+      order: "Schimbă ordinea nivelurilor"
+      orderdesc: |-
+        Actual [actual]/[max]
+        Clic stânga pentru a reduce ordinea
+        Clic dreapta pentru a crește ordinea
+      prices: "Prețuri"
+      rewards: "Recompense"
+    listadmintierpricepanel:
+      title: "Listă de prețuri"
+      create: "Adaugă preț nou"
+      leftdesc: "&cClic stânga: actualizează"
+      rightdesc: "&cClic dreapta: șterge"
+    listadminpricepanel:
+      title: "Listă de prețuri disponibile"
+    listadmintierrewardpanel:
+      title: "Listă de recompense"
+      create: "Adaugă recompensă nouă"
+      leftdesc: "&cClic stânga: actualizează"
+      rightdesc: "&cClic dreapta: șterge"
+    listadminrewardpanel:
+      title: "Listă de recompense disponibile"
+    islandlevelpricepanel:
+      title: "Preț nivel insulă"
+    buttons:
+      return: "Înapoi"
+      exit: "Ieșire"
+      yesbutton: "Da"
+      nobutton: "Nu"
+      addupgrade: "Adaugă îmbunătățire"
+      deleteupgrade: "Șterge îmbunătățire"
+      editupgrade: "Editează îmbunătățire"
+      active: "Activ"
+      validconf: "Configurație validă"
+      invalidconf: "Configurație nevalidă"
+      noupgrades: "Nicio îmbunătățire yet — clic pe 'Adaugă îmbunătățire' pentru a crea una"
+      leftclickedit: "&aClic stânga: Editează"
+      rightclickdelete: "&cClic dreapta: Șterge"
+    titles:
+      adminupgrade: "Îmbunătățire admin"
+      delete: "Șterge: [name]"
+      editlist: "Listă: editează"
+      deletelist: "Listă: șterge"
+      listupgradetier: "Vezi niveluri pentru îmbunătățirea [upgradedata]"
+      listupgradeprices: "Listă de prețuri pentru acest nivel"
+  prices:
+    islandlevel:
+      name: "Nivel insulă"
+      description: "Nivel insulă min: [level]"
+      admindescription: |-
+        Adaugă un nivel minim necesar
+        Acest preț nu folosește nimic
+      paneltitle: "Preț nivel insulă"
+      rulequestion: |-
+        Introdu noua regulă pentru acest preț de nivel insulă
+        Actual: [actual]
+    money:
+      name: "Bani"
+      description: "Costă [amount] bani"
+      admindescription: "Taxează moneda Vault"
+      paneltitle: "Preț bani"
+      rulequestion: |-
+        Introdu formula de sumă (ex. 100*[level])
+        Actual: [actual]
+    item:
+      name: "Articol"
+      description: "Costă [amount]x [item]"
+      admindescription: "Necesită articole din inventar"
+      paneltitle: "Preț articol"
+    permission:
+      name: "Permisiune"
+      description: "Necesită permisiunea [permission]"
+      admindescription: "Blochează după permisiune"
+      paneltitle: "Preț permisiune"
+      rulequestion: |-
+        Introdu nodul de permisiune
+        Actual: [actual]
+  rewards:
+    rangeupgrade:
+      name: "Upgrade rază"
+      description: "Mărește marginea cu [rangelevel] blocuri"
+      admindescription: |-
+        Mărește dimensiunea marginei insulei
+        Atenție să nu depășești limita insulei
+      paneltitle: "Recompensă upgrade rază"
+      rulequestion: |-
+        Introdu formula de rază (ex. 5, sau 2*[level])
+        Actual: [actual]
+      invalidrule: "Formulă nevalidă. Folosește un număr sau expresie matematică (ex. 5, 2*[level])"
+      setformula: "Setează formula de rază"
+      formulastatus: "Formulă OK"
+      formulaneeded: "Formulă necesară"
+      formulaneededdesc: "Clic pe iconul hârtiei pentru a seta o formulă de rază"
+    limits:
+      name: "Upgrade limite"
+      description: "Mărește limita [type] pentru [target] cu [amount]"
+      admindescription: "Mărește limitele de blocuri/entități (necesită addon Limits)"
+      paneltitle: "Recompensă limite"
+    command:
+      name: "Comandă"
+      description: "Rulează comenzi la upgrade"
+      admindescription: "Execută comenzi din consolă sau jucător"
+      paneltitle: "Recompensă comandă"
+    spawner:
+      name: "Amplificare Spawner"
+      description: "+[amount] entități per declanșare spawner"
+      admindescription: "Generează entități suplimentare per activare spawner"
+      paneltitle: "Recompensă amplificare spawner"
+      rulequestion: |-
+        Introdu formula bonus spawner (ex. 0.5, 0.1*[level])
+        Actual: [actual]
+      invalidrule: "Formulă nevalidă. Folosește un număr sau expresie matematică (ex. 0.5, 0.1*[level])"
+      setformula: "Setează formula bonus spawner"
+      formulastatus: "Formulă OK"
+      formulaneeded: "Formulă necesară"
+      formulaneededdesc: "Clic pe iconul hârtiei pentru a seta o formulă bonus spawner"
+    cropgrowth:
+      name: "Amplificare Creștere Culturi"
+      description: "+[amount] declanșare creștere suplimentară per tic de cultură"
+      admindescription: "Mărește viteza de creștere a culturilor per insulă"
+      paneltitle: "Recompensă amplificare creștere culturi"
+      rulequestion: |-
+        Introdu formula bonus creștere (ex. 0.5, 0.1*[level])
+        Actual: [actual]
+      invalidrule: "Formulă nevalidă. Folosește un număr sau expresie matematică (ex. 0.5, 0.1*[level])"
+      setformula: "Setează formula bonus creștere"
+      formulastatus: "Formulă OK"
+      formulaneeded: "Formulă necesară"
+      formulaneededdesc: "Clic pe iconul hârtiei pentru a seta o formulă bonus creștere"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "Alege cine poate face upgrade-uri"
+      name: "Rang Upgrade"

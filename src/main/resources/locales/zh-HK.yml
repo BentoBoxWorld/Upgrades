@@ -1,0 +1,234 @@
+upgrades:
+  commands:
+    main:
+      parameters: ""
+      description: "打開升級商店界面"
+    admin:
+      description: "打開升級管理界面"
+  error:
+    costwithdraw: "&c 無法提取金錢。您應該跟管理員談談這個"
+    increasenolimits: "&c 您不能提高未受限制內容的限制。您應該跟管理員談談這個"
+    notonisland: "&c 您需要在島上才能做到"
+    rangeovermax: "&c 您試圖將島嶼邊界升級超過最大值？您應該跟管理員談談這個"
+    placeblock: "&c 購買此升級前，您至少需要放置/破壞一個方塊"
+    loaderror: "&c [what] 無法加載。您應該查看控制台中的錯誤"
+    upgradeinvalid: "&c 升級 [what] [upgradeId] 無效。將被忽略"
+    unknownerror: "&c 發生錯誤。您應該查看控制台中的錯誤"
+    noiteminhand: "&c 您的主手中沒有物品"
+    rewardinvalid: "&c 此升級設置不正確，所以您沒有被收費。請告訴管理員檢查控制台"
+  message:
+    skipupgradeload: "&c 升級 [what] [upgradeId] 已經加載"
+    upgradeload: "&a 升級 [what] [upgradeId] 已加載"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "輸入此升級的唯一名稱"
+        gettierid: "輸入此等級的唯一名稱"
+        getupgradedataname: |-
+          輸入顯示名稱
+          當前為 '[name]'
+        getupgradedatadesc: |-
+          輸入升級描述。每條消息都是描述中的新行
+          輸入 '[end]' 來結束提示
+        getupgradedataorder: |-
+          輸入升級的順序。預設為 -1，-1 表示最後。
+          相同順序的升級使用字母順序排列。
+        getupgradetiername: |-
+          輸入顯示名稱
+          當前為 '[name]'
+        getupgradetierdesc: |-
+          輸入等級描述。每條消息都是描述中的新行
+          輸入 '[end]' 來結束提示
+      invalid:
+        getupgradeid: "&c 此名稱已被使用。請選擇另一個"
+        gettierid: "&c 此名稱已被使用。請選擇另一個"
+        getupgradedataorder: "&c 順序需要是大於 -1 的數字"
+  ui:
+    upgradepanel:
+      currentlevel: "&7 等級: &a[current]&7 / &2[max]"
+      islandneed: "島最低等級: [islandlevel]"
+      limitsupgrade: "[block] 限制升級 [level]"
+      limitsupgradedone: "&a 您的島 [block] 限制已升級 [level]"
+      maxlevel: "已達到最高等級"
+      moneycost: "金錢成本: [cost]"
+      nolimitsupgrade: "&7[block] 限制升級"
+      norangeupgrade: "&7 範圍升級"
+      rangeupgrade: "[rangelevel] 範圍升級"
+      rangeupgradedone: "&a 您的島範圍已升級 [rangelevel] 個方塊"
+      tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      title: "島升級商店"
+      tryreloadlevel: "別忘了用等級命令更新您的島等級"
+      previous:
+        name: "&7上一頁"
+        description: "&7前往上一頁"
+        tooltip: "點擊前往上一頁"
+      next:
+        name: "&7下一頁"
+        description: "&7前往下一頁"
+        tooltip: "點擊前往下一頁"
+      upgrade:
+        tooltip: "點擊購買升級"
+    editupgradepanel:
+      active: "已啟用"
+      activedesc: "點擊停用"
+      inactive: "已停用"
+      inactivedesc: "點擊啟用"
+      description: "當前描述"
+      namedesc: "當前名稱，向玩家顯示"
+      icon: "升級圖標"
+      icondesc: |-
+        點擊以更改
+        會使用手中的物品
+      tieradd: "添加等級"
+      tieredit: "編輯等級"
+      tierdelete: "刪除等級"
+      tierrequired: "編輯或刪除前至少添加一個等級"
+      order: "當前順序: [order]"
+      orderdesc: |-
+        點擊以更改順序
+        相同順序的升級將按字母順序排列
+    edittierpanel:
+      namedesc: "當前名稱，向玩家顯示"
+      description: "當前描述"
+      icon: "等級圖標"
+      icondesc: |-
+        點擊以更改
+        會使用手中的物品
+      nblevel: "此等級可購買的次數"
+      nbleveldesc: |-
+        當前 [actual]
+        左鍵點擊以降低
+        右鍵點擊以升高
+      order: "更改等級順序"
+      orderdesc: |-
+        當前 [actual]/[max]
+        左鍵點擊以降低順序
+        右鍵點擊以升高順序
+      prices: "價格"
+      rewards: "獎勵"
+    listadmintierpricepanel:
+      title: "價格列表"
+      create: "添加新價格"
+      leftdesc: "&c左鍵點擊: 編輯"
+      rightdesc: "&c右鍵點擊: 刪除"
+    listadminpricepanel:
+      title: "可用價格列表"
+    listadmintierrewardpanel:
+      title: "獎勵列表"
+      create: "添加新獎勵"
+      leftdesc: "&c左鍵點擊: 編輯"
+      rightdesc: "&c右鍵點擊: 刪除"
+    listadminrewardpanel:
+      title: "可用獎勵列表"
+    islandlevelpricepanel:
+      title: "島等級價格"
+    buttons:
+      return: "返回"
+      exit: "退出"
+      yesbutton: "是"
+      nobutton: "否"
+      addupgrade: "添加升級"
+      deleteupgrade: "刪除升級"
+      editupgrade: "編輯升級"
+      active: "已啟用"
+      validconf: "有效配置"
+      invalidconf: "無效配置"
+      noupgrades: "還沒有升級 — 點擊 '添加升級' 來建立一個"
+      leftclickedit: "&a左鍵點擊: 編輯"
+      rightclickdelete: "&c右鍵點擊: 刪除"
+    titles:
+      adminupgrade: "管理升級"
+      delete: "刪除: [name]"
+      editlist: "列表: 編輯"
+      deletelist: "列表: 刪除"
+      listupgradetier: "升級 [upgradedata] 的等級列表"
+      listupgradeprices: "此等級的價格列表"
+  prices:
+    islandlevel:
+      name: "島等級"
+      description: "最低島等級: [level]"
+      admindescription: |-
+        添加最低要求等級
+        此價格不會消耗任何東西
+      paneltitle: "島等級價格"
+      rulequestion: |-
+        輸入此島等級價格的新規則
+        當前: [actual]
+    money:
+      name: "金錢"
+      description: "花費 [amount] 金錢"
+      admindescription: "扣除 Vault 貨幣"
+      paneltitle: "金錢價格"
+      rulequestion: |-
+        輸入金額公式 (例如 100*[level])
+        當前: [actual]
+    item:
+      name: "物品"
+      description: "花費 [amount]x [item]"
+      admindescription: "需要背包中的物品"
+      paneltitle: "物品價格"
+    permission:
+      name: "權限"
+      description: "需要權限 [permission]"
+      admindescription: "按權限節點限制"
+      paneltitle: "權限價格"
+      rulequestion: |-
+        輸入權限節點
+        當前: [actual]
+  rewards:
+    rangeupgrade:
+      name: "範圍升級"
+      description: "將邊界擴展 [rangelevel] 個方塊"
+      admindescription: |-
+        擴展島邊界大小
+        小心不要超過島限制
+      paneltitle: "範圍升級獎勵"
+      rulequestion: |-
+        輸入範圍公式 (例如 5 或 2*[level])
+        當前: [actual]
+      invalidrule: "無效的公式。使用數字或數學表達式 (例如 5, 2*[level])"
+      setformula: "設置範圍公式"
+      formulastatus: "公式正常"
+      formulaneeded: "需要公式"
+      formulaneededdesc: "點擊紙張圖標來設置範圍公式"
+    limits:
+      name: "限制升級"
+      description: "將 [target] 的 [type] 限制提高 [amount]"
+      admindescription: "提高方塊/實體限制 (需要 Limits 附加元件)"
+      paneltitle: "限制獎勵"
+    command:
+      name: "指令"
+      description: "升級時執行指令"
+      admindescription: "執行控制台或玩家指令"
+      paneltitle: "指令獎勵"
+    spawner:
+      name: "生成器助推"
+      description: "每個生成器觸發 +[amount] 個實體"
+      admindescription: "每個生成器激活時生成額外實體"
+      paneltitle: "生成器助推獎勵"
+      rulequestion: |-
+        輸入生成獎勵公式 (例如 0.5, 0.1*[level])
+        當前: [actual]
+      invalidrule: "無效的公式。使用數字或數學表達式 (例如 0.5, 0.1*[level])"
+      setformula: "設置生成獎勵公式"
+      formulastatus: "公式正常"
+      formulaneeded: "需要公式"
+      formulaneededdesc: "點擊紙張圖標來設置生成獎勵公式"
+    cropgrowth:
+      name: "作物生長助推"
+      description: "每個作物刻 +[amount] 額外生長觸發"
+      admindescription: "提高每個島的作物生長速度"
+      paneltitle: "作物生長獎勵"
+      rulequestion: |-
+        輸入生長獎勵公式 (例如 0.5, 0.1*[level])
+        當前: [actual]
+      invalidrule: "無效的公式。使用數字或數學表達式 (例如 0.5, 0.1*[level])"
+      setformula: "設置生長獎勵公式"
+      formulastatus: "公式正常"
+      formulaneeded: "需要公式"
+      formulaneededdesc: "點擊紙張圖標來設置生長獎勵公式"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "切換誰可以升級"
+      name: "升級等級"
