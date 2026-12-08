@@ -1,0 +1,234 @@
+upgrades:
+  commands:
+    main:
+      parameters: ""
+      description: "Mở giao diện cửa hàng nâng cấp"
+    admin:
+      description: "Mở giao diện quản trị viên cho nâng cấp"
+  error:
+    costwithdraw: "&c Không thể rút tiền. Bạn nên nói về điều này với quản trị viên"
+    increasenolimits: "&c Bạn không thể tăng giới hạn của thứ gì đó không bị giới hạn. Bạn nên nói về điều này với quản trị viên"
+    notonisland: "&c Bạn cần phải ở trên đảo của mình để làm điều đó"
+    rangeovermax: "&c Bạn đã cố gắng nâng cấp phạm vi đảo vượt quá mức tối đa? Bạn nên nói về điều này với quản trị viên"
+    placeblock: "&c Trước khi mua nâng cấp này, bạn cần phải đặt hoặc phá hủy ít nhất một khối"
+    loaderror: "&c [what] không thể tải. Bạn nên kiểm tra bảng điều khiển để xem lỗi"
+    upgradeinvalid: "&c Nâng cấp [what] [upgradeId] không hợp lệ. Nó sẽ bị bỏ qua"
+    unknownerror: "&c Đã xảy ra lỗi. Bạn nên kiểm tra bảng điều khiển để xem lỗi"
+    noiteminhand: "&c Bạn không có vật phẩm nào trong tay chính"
+    rewardinvalid: "&c Nâng cấp này không được thiết lập chính xác, vì vậy bạn chưa bị tính phí. Vui lòng cho quản trị viên biết để kiểm tra bảng điều khiển"
+  message:
+    skipupgradeload: "&c Nâng cấp [what] [upgradeId] đã được tải"
+    upgradeload: "&a Nâng cấp [what] [upgradeId] đã được tải"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "Viết tên duy nhất cho nâng cấp này"
+        gettierid: "Viết tên duy nhất cho tier này"
+        getupgradedataname: |-
+          Viết tên được hiển thị
+          Hiện tại là '[name]'
+        getupgradedatadesc: |-
+          Viết mô tả nâng cấp. Mỗi tin nhắn sẽ là một dòng mới trong mô tả
+          Viết '[end]' để kết thúc dấu nhắc
+        getupgradedataorder: |-
+          Viết thứ tự nâng cấp. Mặc định là -1, -1 là cuối cùng.
+          Đối với nâng cấp cùng thứ tự, thứ tự bảng chữ cái được sử dụng.
+        getupgradetiername: |-
+          Viết tên được hiển thị
+          Hiện tại là '[name]'
+        getupgradetierdesc: |-
+          Viết mô tả tier. Mỗi tin nhắn sẽ là một dòng mới trong mô tả
+          Viết '[end]' để kết thúc dấu nhắc
+      invalid:
+        getupgradeid: "&c Tên này đã được sử dụng. Chọn tên khác"
+        gettierid: "&c Tên này đã được sử dụng. Chọn tên khác"
+        getupgradedataorder: "&c Thứ tự phải là số lớn hơn -1"
+  ui:
+    upgradepanel:
+      currentlevel: "&7 Cấp độ: &a[current]&7 / &2[max]"
+      islandneed: "Cấp độ tối thiểu đảo: [islandlevel]"
+      limitsupgrade: "Nâng cấp giới hạn [block] lên [level]"
+      limitsupgradedone: "&a Giới hạn [block] đảo của bạn được nâng cấp lên [level]"
+      maxlevel: "Đã đạt cấp độ tối đa"
+      moneycost: "Chi phí tiền: [cost]"
+      nolimitsupgrade: "&7Nâng cấp giới hạn [block]"
+      norangeupgrade: "&7 Nâng cấp phạm vi"
+      rangeupgrade: "Nâng cấp phạm vi lên [rangelevel]"
+      rangeupgradedone: "&a Phạm vi đảo của bạn được nâng cấp lên [rangelevel] khối"
+      tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      title: "Cửa hàng nâng cấp đảo"
+      tryreloadlevel: "Đừng quên cập nhật cấp độ đảo của bạn bằng lệnh level"
+      previous:
+        name: "&7Trang trước"
+        description: "&7Đi đến trang trước"
+        tooltip: "Nhấp để đi đến trang trước"
+      next:
+        name: "&7Trang tiếp theo"
+        description: "&7Đi đến trang tiếp theo"
+        tooltip: "Nhấp để đi đến trang tiếp theo"
+      upgrade:
+        tooltip: "Nhấp để mua nâng cấp"
+    editupgradepanel:
+      active: "Hoạt động"
+      activedesc: "Nhấp để vô hiệu hóa"
+      inactive: "Vô hiệu"
+      inactivedesc: "Nhấp để bật"
+      description: "Mô tả hiện tại"
+      namedesc: "Tên hiện tại, hiển thị cho người chơi"
+      icon: "Biểu tượng nâng cấp"
+      icondesc: |-
+        Nhấp để thay đổi
+        Sẽ lấy vật phẩm trong tay
+      tieradd: "Thêm tier"
+      tieredit: "Chỉnh sửa tier"
+      tierdelete: "Xóa tier"
+      tierrequired: "Thêm ít nhất một tier trước khi chỉnh sửa hoặc xóa"
+      order: "Thứ tự hiện tại: [order]"
+      orderdesc: |-
+        Nhấp để thay đổi thứ tự
+        nâng cấp cùng thứ tự sẽ được sắp xếp theo thứ tự bảng chữ cái
+    edittierpanel:
+      namedesc: "Tên hiện tại, hiển thị cho người chơi"
+      description: "Mô tả hiện tại"
+      icon: "Biểu tượng tier"
+      icondesc: |-
+        Nhấp để thay đổi
+        Sẽ lấy vật phẩm trong tay
+      nblevel: "Số lần bạn có thể mua tier này"
+      nbleveldesc: |-
+        Hiện tại [actual]
+        Nhấp trái để giảm
+        Nhấp phải để tăng
+      order: "Thay đổi thứ tự tier"
+      orderdesc: |-
+        Hiện tại [actual]/[max]
+        Nhấp trái để giảm thứ tự
+        Nhấp phải để tăng thứ tự
+      prices: "Giá"
+      rewards: "Phần thưởng"
+    listadmintierpricepanel:
+      title: "Danh sách giá"
+      create: "Thêm giá mới"
+      leftdesc: "&cNhấp trái: cập nhật"
+      rightdesc: "&cNhấp phải: xóa"
+    listadminpricepanel:
+      title: "Danh sách giá khả dụng"
+    listadmintierrewardpanel:
+      title: "Danh sách phần thưởng"
+      create: "Thêm phần thưởng mới"
+      leftdesc: "&cNhấp trái: cập nhật"
+      rightdesc: "&cNhấp phải: xóa"
+    listadminrewardpanel:
+      title: "Danh sách phần thưởng khả dụng"
+    islandlevelpricepanel:
+      title: "Giá cấp độ đảo"
+    buttons:
+      return: "Quay lại"
+      exit: "Thoát"
+      yesbutton: "Có"
+      nobutton: "Không"
+      addupgrade: "Thêm nâng cấp"
+      deleteupgrade: "Xóa nâng cấp"
+      editupgrade: "Chỉnh sửa nâng cấp"
+      active: "Hoạt động"
+      validconf: "Cấu hình hợp lệ"
+      invalidconf: "Cấu hình không hợp lệ"
+      noupgrades: "Chưa có nâng cấp — nhấp 'Thêm nâng cấp' để tạo"
+      leftclickedit: "&aNhấp trái: Chỉnh sửa"
+      rightclickdelete: "&cNhấp phải: Xóa"
+    titles:
+      adminupgrade: "Quản trị viên nâng cấp"
+      delete: "Xóa: [name]"
+      editlist: "Danh sách: chỉnh sửa"
+      deletelist: "Danh sách: xóa"
+      listupgradetier: "Danh sách tier cho nâng cấp [upgradedata]"
+      listupgradeprices: "Danh sách giá cho tier này"
+  prices:
+    islandlevel:
+      name: "Cấp độ đảo"
+      description: "Cấp độ đảo tối thiểu: [level]"
+      admindescription: |-
+        Thêm cấp độ tối thiểu được yêu cầu
+        Giá này không sử dụng bất cứ điều gì
+      paneltitle: "Giá cấp độ đảo"
+      rulequestion: |-
+        Nhập quy tắc mới cho giá cấp độ đảo này
+        Hiện tại: [actual]
+    money:
+      name: "Tiền"
+      description: "Chi phí [amount] tiền"
+      admindescription: "Tính phí tiền tệ Vault"
+      paneltitle: "Giá tiền"
+      rulequestion: |-
+        Nhập công thức số lượng (ví dụ 100*[level])
+        Hiện tại: [actual]
+    item:
+      name: "Vật phẩm"
+      description: "Chi phí [amount]x [item]"
+      admindescription: "Yêu cầu vật phẩm từ hộp tàng trữ"
+      paneltitle: "Giá vật phẩm"
+    permission:
+      name: "Quyền hạn"
+      description: "Yêu cầu quyền hạn [permission]"
+      admindescription: "Cổng bởi nút quyền hạn"
+      paneltitle: "Giá quyền hạn"
+      rulequestion: |-
+        Nhập nút quyền hạn
+        Hiện tại: [actual]
+  rewards:
+    rangeupgrade:
+      name: "Nâng cấp phạm vi"
+      description: "Tăng đường viền lên [rangelevel] khối"
+      admindescription: |-
+        Tăng kích thước đường viền đảo
+        Cẩn thận không vượt quá giới hạn đảo
+      paneltitle: "Phần thưởng nâng cấp phạm vi"
+      rulequestion: |-
+        Nhập công thức phạm vi (ví dụ 5 hoặc 2*[level])
+        Hiện tại: [actual]
+      invalidrule: "Công thức không hợp lệ. Sử dụng một số hoặc biểu thức toán học (ví dụ 5, 2*[level])"
+      setformula: "Đặt công thức phạm vi"
+      formulastatus: "Công thức OK"
+      formulaneeded: "Cần có công thức"
+      formulaneededdesc: "Nhấp vào biểu tượng giấy để đặt công thức phạm vi"
+    limits:
+      name: "Nâng cấp giới hạn"
+      description: "Tăng giới hạn [type] cho [target] lên [amount]"
+      admindescription: "Tăng giới hạn khối/thực thể (yêu cầu addon Limits)"
+      paneltitle: "Phần thưởng giới hạn"
+    command:
+      name: "Lệnh"
+      description: "Chạy lệnh khi nâng cấp"
+      admindescription: "Thực thi lệnh bảng điều khiển hoặc người chơi"
+      paneltitle: "Phần thưởng lệnh"
+    spawner:
+      name: "Tăng Cường Trình Sinh Quái"
+      description: "+[amount] thực thể mỗi lần kích hoạt trình sinh quái"
+      admindescription: "Sinh thêm thực thể cho mỗi kích hoạt trình sinh quái"
+      paneltitle: "Phần thưởng tăng cường trình sinh quái"
+      rulequestion: |-
+        Nhập công thức bonus sinh (ví dụ 0.5 hoặc 0.1*[level])
+        Hiện tại: [actual]
+      invalidrule: "Công thức không hợp lệ. Sử dụng một số hoặc biểu thức toán học (ví dụ 0.5, 0.1*[level])"
+      setformula: "Đặt công thức bonus sinh"
+      formulastatus: "Công thức OK"
+      formulaneeded: "Cần có công thức"
+      formulaneededdesc: "Nhấp vào biểu tượng giấy để đặt công thức bonus sinh"
+    cropgrowth:
+      name: "Tăng Cường Phát Triển Cây Trồng"
+      description: "+[amount] kích hoạt phát triển bổ sung mỗi tick cây trồng"
+      admindescription: "Tăng tốc độ phát triển cây trồng mỗi đảo"
+      paneltitle: "Phần thưởng tăng cường phát triển cây trồng"
+      rulequestion: |-
+        Nhập công thức bonus phát triển (ví dụ 0.5 hoặc 0.1*[level])
+        Hiện tại: [actual]
+      invalidrule: "Công thức không hợp lệ. Sử dụng một số hoặc biểu thức toán học (ví dụ 0.5, 0.1*[level])"
+      setformula: "Đặt công thức bonus phát triển"
+      formulastatus: "Công thức OK"
+      formulaneeded: "Cần có công thức"
+      formulaneededdesc: "Nhấp vào biểu tượng giấy để đặt công thức bonus phát triển"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "Chuyển đổi ai có thể nâng cấp"
+      name: "Hạng Nâng Cấp"

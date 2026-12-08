@@ -1,0 +1,234 @@
+upgrades:
+  commands:
+    main:
+      parameters: ""
+      description: "Buka antarmuka toko upgrade"
+    admin:
+      description: "Buka antarmuka admin untuk upgrade"
+  error:
+    costwithdraw: "&c Gagal menarik uang. Sebaiknya bicarakan hal ini dengan administrator"
+    increasenolimits: "&c Anda tidak dapat meningkatkan batasan dari sesuatu yang tidak dibatasi. Sebaiknya bicarakan hal ini dengan administrator"
+    notonisland: "&c Anda harus berada di pulau Anda untuk melakukan itu"
+    rangeovermax: "&c Anda mencoba meningkatkan jangkauan pulau melebihi maksimal? Sebaiknya bicarakan hal ini dengan administrator"
+    placeblock: "&c Sebelum membeli upgrade ini, Anda perlu menempatkan atau menghancurkan setidaknya satu blok"
+    loaderror: "&c [what] gagal dimuat. Sebaiknya periksa konsol untuk kesalahan"
+    upgradeinvalid: "&c Upgrade [what] [upgradeId] tidak valid. Akan diabaikan"
+    unknownerror: "&c Terjadi kesalahan. Sebaiknya periksa konsol untuk kesalahan"
+    noiteminhand: "&c Anda tidak memiliki item di tangan utama Anda"
+    rewardinvalid: "&c Upgrade ini tidak diatur dengan benar, jadi Anda tidak dikenai biaya. Silakan beri tahu administrator untuk memeriksa konsol"
+  message:
+    skipupgradeload: "&c Upgrade [what] [upgradeId] sudah dimuat"
+    upgradeload: "&a Upgrade [what] [upgradeId] berhasil dimuat"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "Tulis nama unik untuk upgrade ini"
+        gettierid: "Tulis nama unik untuk tier ini"
+        getupgradedataname: |-
+          Tulis nama yang ditampilkan
+          Saat ini '[name]'
+        getupgradedatadesc: |-
+          Tulis deskripsi upgrade. Setiap pesan akan menjadi baris baru dalam deskripsi
+          Tulis '[end]' untuk mengakhiri prompt
+        getupgradedataorder: |-
+          Tulis urutan upgrade. Default adalah -1, -1 adalah terakhir.
+          Untuk upgrade dengan urutan yang sama, urutan alfabetis digunakan.
+        getupgradetiername: |-
+          Tulis nama yang ditampilkan
+          Saat ini '[name]'
+        getupgradetierdesc: |-
+          Tulis deskripsi tier. Setiap pesan akan menjadi baris baru dalam deskripsi
+          Tulis '[end]' untuk mengakhiri prompt
+      invalid:
+        getupgradeid: "&c Nama ini sudah diambil. Pilih nama lain"
+        gettierid: "&c Nama ini sudah diambil. Pilih nama lain"
+        getupgradedataorder: "&c Urutan harus berupa angka lebih besar dari -1"
+  ui:
+    upgradepanel:
+      currentlevel: "&7 Level: &a[current]&7 / &2[max]"
+      islandneed: "Level Minimum Pulau: [islandlevel]"
+      limitsupgrade: "Upgrade batasan [block] sebesar [level]"
+      limitsupgradedone: "&a Batasan [block] pulau Anda ditingkatkan sebesar [level]"
+      maxlevel: "Level maksimal tercapai"
+      moneycost: "Biaya uang: [cost]"
+      nolimitsupgrade: "&7Upgrade batasan [block]"
+      norangeupgrade: "&7 Upgrade jangkauan"
+      rangeupgrade: "Upgrade jangkauan sebesar [rangelevel]"
+      rangeupgradedone: "&a Jangkauan pulau Anda ditingkatkan sebesar [rangelevel] blok"
+      tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      title: "Toko upgrade pulau"
+      tryreloadlevel: "Jangan lupa perbarui level pulau Anda dengan perintah level"
+      previous:
+        name: "&7Halaman sebelumnya"
+        description: "&7Pergi ke halaman sebelumnya"
+        tooltip: "Klik untuk pergi ke halaman sebelumnya"
+      next:
+        name: "&7Halaman berikutnya"
+        description: "&7Pergi ke halaman berikutnya"
+        tooltip: "Klik untuk pergi ke halaman berikutnya"
+      upgrade:
+        tooltip: "Klik untuk membeli upgrade"
+    editupgradepanel:
+      active: "Aktif"
+      activedesc: "Klik untuk menonaktifkan"
+      inactive: "Nonaktif"
+      inactivedesc: "Klik untuk mengaktifkan"
+      description: "Deskripsi saat ini"
+      namedesc: "Nama saat ini, ditampilkan kepada pemain"
+      icon: "Ikon upgrade"
+      icondesc: |-
+        Klik untuk mengubah
+        Akan mengambil item di tangan Anda
+      tieradd: "Tambah tier"
+      tieredit: "Ubah tier"
+      tierdelete: "Hapus tier"
+      tierrequired: "Tambahkan minimal satu tier sebelum mengedit atau menghapus"
+      order: "Urutan saat ini: [order]"
+      orderdesc: |-
+        Klik untuk mengubah urutan
+        upgrade dengan urutan yang sama akan diurutkan secara alfabetis
+    edittierpanel:
+      namedesc: "Nama saat ini, ditampilkan kepada pemain"
+      description: "Deskripsi saat ini"
+      icon: "Ikon tier"
+      icondesc: |-
+        Klik untuk mengubah
+        Akan mengambil item di tangan Anda
+      nblevel: "Jumlah kali Anda dapat membeli tier ini"
+      nbleveldesc: |-
+        Saat ini [actual]
+        Klik kiri untuk mengurangi
+        Klik kanan untuk menambah
+      order: "Ubah urutan tier"
+      orderdesc: |-
+        Saat ini [actual]/[max]
+        Klik kiri untuk menurunkan urutan
+        Klik kanan untuk menaikkan urutan
+      prices: "Harga"
+      rewards: "Hadiah"
+    listadmintierpricepanel:
+      title: "Daftar harga"
+      create: "Tambah harga baru"
+      leftdesc: "&cKlik kiri: perbarui"
+      rightdesc: "&cKlik kanan: hapus"
+    listadminpricepanel:
+      title: "Daftar harga yang tersedia"
+    listadmintierrewardpanel:
+      title: "Daftar hadiah"
+      create: "Tambah hadiah baru"
+      leftdesc: "&cKlik kiri: perbarui"
+      rightdesc: "&cKlik kanan: hapus"
+    listadminrewardpanel:
+      title: "Daftar hadiah yang tersedia"
+    islandlevelpricepanel:
+      title: "Harga level pulau"
+    buttons:
+      return: "Kembali"
+      exit: "Keluar"
+      yesbutton: "Ya"
+      nobutton: "Tidak"
+      addupgrade: "Tambah upgrade"
+      deleteupgrade: "Hapus upgrade"
+      editupgrade: "Ubah upgrade"
+      active: "Aktif"
+      validconf: "Konfigurasi valid"
+      invalidconf: "Konfigurasi tidak valid"
+      noupgrades: "Tidak ada upgrade — klik 'Tambah upgrade' untuk membuat"
+      leftclickedit: "&aKlik kiri: Edit"
+      rightclickdelete: "&cKlik kanan: Hapus"
+    titles:
+      adminupgrade: "Kelola upgrade"
+      delete: "Hapus: [name]"
+      editlist: "Daftar: edit"
+      deletelist: "Daftar: hapus"
+      listupgradetier: "Daftar tier untuk upgrade [upgradedata]"
+      listupgradeprices: "Daftar harga untuk tier ini"
+  prices:
+    islandlevel:
+      name: "Level pulau"
+      description: "Min. level pulau: [level]"
+      admindescription: |-
+        Tambahkan level minimum yang diperlukan
+        Harga ini tidak menggunakan apa pun
+      paneltitle: "Harga level pulau"
+      rulequestion: |-
+        Masukkan aturan baru untuk harga level pulau ini
+        Saat ini: [actual]
+    money:
+      name: "Uang"
+      description: "Biaya [amount] uang"
+      admindescription: "Kenakan biaya Vault"
+      paneltitle: "Harga uang"
+      rulequestion: |-
+        Masukkan rumus jumlah (misalnya 100*[level])
+        Saat ini: [actual]
+    item:
+      name: "Item"
+      description: "Biaya [amount]x [item]"
+      admindescription: "Memerlukan item dari inventaris"
+      paneltitle: "Harga item"
+    permission:
+      name: "Izin"
+      description: "Memerlukan izin [permission]"
+      admindescription: "Gerbang menurut node izin"
+      paneltitle: "Harga izin"
+      rulequestion: |-
+        Masukkan node izin
+        Saat ini: [actual]
+  rewards:
+    rangeupgrade:
+      name: "Upgrade jangkauan"
+      description: "Tingkatkan perbatasan sebesar [rangelevel] blok"
+      admindescription: |-
+        Tingkatkan ukuran perbatasan pulau
+        Hati-hati agar tidak melampaui batas pulau
+      paneltitle: "Hadiah upgrade jangkauan"
+      rulequestion: |-
+        Masukkan rumus jangkauan (misalnya 5, atau 2*[level])
+        Saat ini: [actual]
+      invalidrule: "Rumus tidak valid. Gunakan angka atau ekspresi matematis (misalnya 5, 2*[level])"
+      setformula: "Atur rumus jangkauan"
+      formulastatus: "Rumus OK"
+      formulaneeded: "Rumus diperlukan"
+      formulaneededdesc: "Klik ikon kertas untuk menetapkan rumus jangkauan"
+    limits:
+      name: "Upgrade batasan"
+      description: "Tingkatkan batasan [type] untuk [target] sebesar [amount]"
+      admindescription: "Tingkatkan batasan blok/entitas (memerlukan addon Limits)"
+      paneltitle: "Hadiah batasan"
+    command:
+      name: "Perintah"
+      description: "Jalankan perintah saat upgrade"
+      admindescription: "Jalankan perintah konsol atau pemain"
+      paneltitle: "Hadiah perintah"
+    spawner:
+      name: "Peningkat Spawner"
+      description: "+[amount] entitas per pemicu spawner"
+      admindescription: "Spawn entitas tambahan per aktivasi spawner"
+      paneltitle: "Hadiah peningkat spawner"
+      rulequestion: |-
+        Masukkan rumus bonus spawn (misalnya 0.5, atau 0.1*[level])
+        Saat ini: [actual]
+      invalidrule: "Rumus tidak valid. Gunakan angka atau ekspresi matematis (misalnya 0.5, 0.1*[level])"
+      setformula: "Atur rumus bonus spawn"
+      formulastatus: "Rumus OK"
+      formulaneeded: "Rumus diperlukan"
+      formulaneededdesc: "Klik ikon kertas untuk menetapkan rumus bonus spawn"
+    cropgrowth:
+      name: "Peningkat Pertumbuhan Tanaman"
+      description: "+[amount] pemicu pertumbuhan tambahan per tick tanaman"
+      admindescription: "Tingkatkan kecepatan pertumbuhan tanaman per pulau"
+      paneltitle: "Hadiah peningkat pertumbuhan tanaman"
+      rulequestion: |-
+        Masukkan rumus bonus pertumbuhan (misalnya 0.5, atau 0.1*[level])
+        Saat ini: [actual]
+      invalidrule: "Rumus tidak valid. Gunakan angka atau ekspresi matematis (misalnya 0.5, 0.1*[level])"
+      setformula: "Atur rumus bonus pertumbuhan"
+      formulastatus: "Rumus OK"
+      formulaneeded: "Rumus diperlukan"
+      formulaneededdesc: "Klik ikon kertas untuk menetapkan rumus bonus pertumbuhan"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "Alihkan siapa yang dapat upgrade"
+      name: "Peringkat Upgrade"

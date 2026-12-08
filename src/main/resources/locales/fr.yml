@@ -2,6 +2,9 @@ upgrades:
   commands:
     main:
       description: Ouvre l'interface d'achats d'améliorations
+      parameters: ""
+    admin:
+      description: "Ouvre l'interface d'administration des améliorations"
   ui:
     upgradepanel:
       currentlevel: "&7 Niveau : &a[current]&7 / &2[max]"
@@ -17,6 +20,91 @@ upgrades:
       moneycost: 'Coût: [cost]'
       tryreloadlevel: N'oublie pas de mettre à jour le niveau de ton île
       tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      previous:
+        name: "&7Page précédente"
+        description: "&7Aller à la page précédente"
+        tooltip: "Clique pour aller à la page précédente"
+      next:
+        name: "&7Page suivante"
+        description: "&7Aller à la page suivante"
+        tooltip: "Clique pour aller à la page suivante"
+      upgrade:
+        tooltip: "Clique pour acheter l'amélioration"
+    editupgradepanel:
+      active: "Active"
+      activedesc: "Clique pour désactiver"
+      inactive: "Inactive"
+      inactivedesc: "Clique pour activer"
+      description: "Description actuelle"
+      namedesc: "Nom actuel, affiché au joueur"
+      icon: "Icône de l'amélioration"
+      icondesc: |-
+        Clique pour changer
+        Prend l'objet en main
+      tieradd: "Ajouter un palier"
+      tieredit: "Modifier un palier"
+      tierdelete: "Supprimer un palier"
+      tierrequired: "Ajoute au moins un palier avant de modifier ou supprimer"
+      order: "Ordre actuel : [order]"
+      orderdesc: |-
+        Clique pour changer l'ordre
+        Les améliorations de même ordre sont triées par ordre alphabétique
+    edittierpanel:
+      namedesc: "Nom actuel, affiché au joueur"
+      description: "Description actuelle"
+      icon: "Icône du palier"
+      icondesc: |-
+        Clique pour changer
+        Prend l'objet en main
+      nblevel: "Nombre de fois que ce palier peut être acheté"
+      nbleveldesc: |-
+        Actuel [actual]
+        Clic gauche pour diminuer
+        Clic droit pour augmenter
+      order: "Changer l'ordre des paliers"
+      orderdesc: |-
+        Actuel [actual]/[max]
+        Clic gauche pour diminuer l'ordre
+        Clic droit pour augmenter l'ordre
+      prices: "Prix"
+      rewards: "Récompenses"
+    listadmintierpricepanel:
+      title: "Liste des prix"
+      create: "Ajouter un prix"
+      leftdesc: "&cClic gauche : modifier"
+      rightdesc: "&cClic droit : supprimer"
+    listadminpricepanel:
+      title: "Liste des prix disponibles"
+    listadmintierrewardpanel:
+      title: "Liste des récompenses"
+      create: "Ajouter une récompense"
+      leftdesc: "&cClic gauche : modifier"
+      rightdesc: "&cClic droit : supprimer"
+    listadminrewardpanel:
+      title: "Liste des récompenses disponibles"
+    islandlevelpricepanel:
+      title: "Prix en niveau d'île"
+    buttons:
+      return: "Retour"
+      exit: "Quitter"
+      yesbutton: "Oui"
+      nobutton: "Non"
+      addupgrade: "Ajouter une amélioration"
+      deleteupgrade: "Supprimer une amélioration"
+      editupgrade: "Modifier une amélioration"
+      active: "Active"
+      validconf: "Configuration valide"
+      invalidconf: "Configuration invalide"
+      noupgrades: "Aucune amélioration pour l'instant — clique sur 'Ajouter une amélioration' pour en créer une"
+      leftclickedit: "&aClic gauche : modifier"
+      rightclickdelete: "&cClic droit : supprimer"
+    titles:
+      adminupgrade: "Administration des améliorations"
+      delete: "Supprimer : [name]"
+      editlist: "Liste : modifier"
+      deletelist: "Liste : supprimer"
+      listupgradetier: "Paliers de l'amélioration [upgradedata]"
+      listupgradeprices: "Prix de ce palier"
   error:
     notonisland: "&c Tu dois etre sur ton ile pour faire ça"
     rangeovermax: "&c Tu as essayé d'améliorer ton île au dessus du maximum? Contacte
@@ -24,3 +112,125 @@ upgrades:
     increasenolimits: "&c Tu ne peux pas augmenter la limite de quelque chose sans
       limite. Contacte un administrateur"
     costwithdraw: "&c Impossible de retirer l'argent. Contacte un administrateur"
+    placeblock: "&c Avant d'acheter cette amélioration, tu dois poser/casser au moins un bloc"
+    loaderror: "&c [what] n'a pas pu être chargé. Regarde la console pour l'erreur"
+    upgradeinvalid: "&c L'amélioration [what] [upgradeId] n'est pas valide. Elle sera ignorée"
+    unknownerror: "&c Une erreur est survenue. Regarde la console pour l'erreur"
+    noiteminhand: "&c Tu n'as aucun objet dans ta main principale"
+    rewardinvalid: "&c Cette amélioration n'est pas configurée correctement, tu n'as donc pas été débité. Demande à un administrateur de vérifier la console"
+  message:
+    skipupgradeload: "&c L'amélioration [what] [upgradeId] était déjà chargée"
+    upgradeload: "&a L'amélioration [what] [upgradeId] a été chargée"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "Écris le nom unique de cette amélioration"
+        gettierid: "Écris le nom unique de ce palier"
+        getupgradedataname: |-
+          Écris le nom affiché
+          Actuel : '[name]'
+        getupgradedatadesc: |-
+          Écris la description de l'amélioration. Chaque message sera une nouvelle ligne de la description
+          Écris '[end]' pour terminer
+        getupgradedataorder: |-
+          Écris l'ordre de l'amélioration. Par défaut -1, -1 signifie en dernier.
+          Pour les améliorations de même ordre, l'ordre alphabétique est utilisé.
+        getupgradetiername: |-
+          Écris le nom affiché
+          Actuel : '[name]'
+        getupgradetierdesc: |-
+          Écris la description du palier. Chaque message sera une nouvelle ligne de la description
+          Écris '[end]' pour terminer
+      invalid:
+        getupgradeid: "&c Ce nom est déjà pris. Choisis-en un autre"
+        gettierid: "&c Ce nom est déjà pris. Choisis-en un autre"
+        getupgradedataorder: "&c L'ordre doit être un nombre supérieur à -1"
+  prices:
+    islandlevel:
+      name: "Niveau d'île"
+      description: "Niveau d'île min. : [level]"
+      admindescription: |-
+        Ajoute un niveau minimum requis
+        Ce prix ne consomme rien
+      paneltitle: "Prix en niveau d'île"
+      rulequestion: |-
+        Saisis la nouvelle règle pour ce prix en niveau d'île
+        Actuel : [actual]
+    money:
+      name: "Argent"
+      description: "Coûte [amount] d'argent"
+      admindescription: "Débite la monnaie Vault"
+      paneltitle: "Prix en argent"
+      rulequestion: |-
+        Saisis la formule du montant (ex. 100*[level])
+        Actuel : [actual]
+    item:
+      name: "Objet"
+      description: "Coûte [amount]x [item]"
+      admindescription: "Demande des objets de l'inventaire"
+      paneltitle: "Prix en objets"
+    permission:
+      name: "Permission"
+      description: "Nécessite la permission [permission]"
+      admindescription: "Réservé à une permission"
+      paneltitle: "Prix en permission"
+      rulequestion: |-
+        Saisis la permission
+        Actuelle : [actual]
+  rewards:
+    rangeupgrade:
+      name: "Agrandissement de zone"
+      description: "Agrandit la bordure de [rangelevel] blocs"
+      admindescription: |-
+        Agrandit la bordure de l'île
+        Attention à ne pas dépasser la limite de l'île
+      paneltitle: "Récompense d'agrandissement de zone"
+      rulequestion: |-
+        Saisis la formule de zone (ex. 5, ou 2*[level])
+        Actuelle : [actual]
+      invalidrule: "Formule invalide. Utilise un nombre ou une expression (ex. 5, 2*[level])"
+      setformula: "Définir la formule de zone"
+      formulastatus: "Formule OK"
+      formulaneeded: "Formule requise"
+      formulaneededdesc: "Clique sur le papier pour définir une formule de zone"
+    limits:
+      name: "Augmentation de limite"
+      description: "Augmente la limite [type] de [target] de [amount]"
+      admindescription: "Augmente les limites de blocs/entités (nécessite l'addon Limits)"
+      paneltitle: "Récompense de limite"
+    command:
+      name: "Commande"
+      description: "Exécute des commandes lors de l'amélioration"
+      admindescription: "Exécute des commandes console ou joueur"
+      paneltitle: "Récompense de commande"
+    spawner:
+      name: "Boost de spawner"
+      description: "+[amount] entités par déclenchement de spawner"
+      admindescription: "Fait apparaître des entités en plus à chaque activation de spawner"
+      paneltitle: "Récompense de boost de spawner"
+      rulequestion: |-
+        Saisis la formule du bonus d'apparition (ex. 0.5, 0.1*[level])
+        Actuelle : [actual]
+      invalidrule: "Formule invalide. Utilise un nombre ou une expression (ex. 0.5, 0.1*[level])"
+      setformula: "Définir la formule du bonus d'apparition"
+      formulastatus: "Formule OK"
+      formulaneeded: "Formule requise"
+      formulaneededdesc: "Clique sur le papier pour définir une formule de bonus d'apparition"
+    cropgrowth:
+      name: "Boost de croissance des cultures"
+      description: "+[amount] déclenchement de croissance en plus par tick de culture"
+      admindescription: "Accélère la croissance des cultures par île"
+      paneltitle: "Récompense de croissance des cultures"
+      rulequestion: |-
+        Saisis la formule du bonus de croissance (ex. 0.5, 0.1*[level])
+        Actuelle : [actual]
+      invalidrule: "Formule invalide. Utilise un nombre ou une expression (ex. 0.5, 0.1*[level])"
+      setformula: "Définir la formule du bonus de croissance"
+      formulastatus: "Formule OK"
+      formulaneeded: "Formule requise"
+      formulaneededdesc: "Clique sur le papier pour définir une formule de bonus de croissance"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "Choisir qui peut améliorer"
+      name: "Rang d'amélioration"

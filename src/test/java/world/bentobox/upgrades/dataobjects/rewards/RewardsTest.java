@@ -3,12 +3,17 @@ package world.bentobox.upgrades.dataobjects.rewards;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.contains;
 import static org.mockito.Mockito.*;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 import org.bukkit.Material;
+import org.bukkit.World.Environment;
+import org.bukkit.entity.EntityType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,6 +23,10 @@ import org.mockito.MockitoAnnotations;
 
 import world.bentobox.bentobox.api.user.User;
 import world.bentobox.bentobox.database.objects.Island;
+import world.bentobox.limits.EntityGroup;
+import world.bentobox.limits.Limits;
+import world.bentobox.limits.listeners.BlockLimitsListener;
+import world.bentobox.limits.objects.IslandBlockCount;
 import world.bentobox.upgrades.UpgradesAddon;
 import world.bentobox.upgrades.UpgradesManager;
 
@@ -197,6 +206,126 @@ class RewardsTest {
         db.setAmountEquation("5");
         assertTrue(db.isValid());
         assertEquals(LimitsReward.class, db.getRewardType());
+    }
+
+    @Test
+    void limitsReward_parsesTargetsInAnyCase() {
+        assertEquals(EntityType.COW, LimitsReward.parseEntity("cow"));
+        assertEquals(EntityType.COW, LimitsReward.parseEntity(" minecraft:COW "));
+        assertNull(LimitsReward.parseEntity("STONE"));
+        assertEquals(Material.STONE, LimitsReward.parseBlock("minecraft:stone"));
+        assertNull(LimitsReward.parseBlock("COW"));
+        // Items are not blocks
+        assertNull(LimitsReward.parseBlock("DIAMOND"));
+    }
+
+    @Test
+    void limitsReward_checkTarget_explainsTypeMismatch() {
+        assertNull(LimitsReward.checkTarget(addon, "ENTITY", "cow"));
+        assertNull(LimitsReward.checkTarget(addon, "BLOCK", "hopper"));
+        assertTrue(LimitsReward.checkTarget(addon, "BLOCK", "COW").contains("set the type to ENTITY"));
+        assertTrue(LimitsReward.checkTarget(addon, "ENTITY", "HOPPER").contains("set the type to BLOCK"));
+        assertNotNull(LimitsReward.checkTarget(addon, "ENTITY", "notathing"));
+        assertNotNull(LimitsReward.checkTarget(addon, "WHAT", "COW"));
+    }
+
+    /** Wires a mocked Limits addon holding a real IslandBlockCount for the island. */
+    private IslandBlockCount mockLimits(Map<EntityType, Integer> configEntityLimits, List<EntityGroup> groups) {
+        Limits limits = mock(Limits.class);
+        BlockLimitsListener bll = mock(BlockLimitsListener.class);
+        world.bentobox.limits.Settings limitSettings = mock(world.bentobox.limits.Settings.class);
+        IslandBlockCount ibc = new IslandBlockCount(island.getUniqueId(), "BSkyBlock");
+        when(addon.isLimitsProvided()).thenReturn(true);
+        when(addon.getLimitsAddon()).thenReturn(limits);
+        when(limits.getBlockLimitListener()).thenReturn(bll);
+        when(limits.getSettings()).thenReturn(limitSettings);
+        when(limitSettings.getLimits(any())).thenReturn(configEntityLimits);
+        when(limitSettings.getGroupLimitDefinitions()).thenReturn(groups);
+        when(bll.getIsland(island)).thenReturn(ibc);
+        return ibc;
+    }
+
+    private LimitsRewardDB limitsDb(String type, String target, String amount) {
+        LimitsRewardDB db = new LimitsRewardDB();
+        db.setLimitType(type);
+        db.setTarget(target);
+        db.setAmountEquation(amount);
+        return db;
+    }
+
+    @Test
+    void limitsReward_applyEntity_raisesOffsetEverywhereAndSaves() {
+        IslandBlockCount ibc = mockLimits(Map.of(EntityType.COW, 10), List.of());
+        LimitsReward r = new LimitsReward();
+        LimitsRewardDB db = limitsDb("ENTITY", "cow", "5");
+
+        assertTrue(r.canApply(addon, user, island, db, 1));
+        r.apply(addon, user, island, db, 1);
+        r.apply(addon, user, island, db, 2);
+
+        for (Environment env : Environment.values()) {
+            assertEquals(10, ibc.getEntityLimitOffset(env, EntityType.COW));
+        }
+        verify(addon.getLimitsAddon().getBlockLimitListener(), times(2)).setIsland(island.getUniqueId(), ibc);
+        verify(addon, never()).logWarning(anyString());
+    }
+
+    @Test
+    void limitsReward_applyEntity_warnsWhenLimitsHasNoBaseLimit() {
+        IslandBlockCount ibc = mockLimits(Map.of(), List.of());
+        LimitsReward r = new LimitsReward();
+        r.apply(addon, user, island, limitsDb("ENTITY", "COW", "5"), 1);
+
+        assertEquals(5, ibc.getEntityLimitOffset(Environment.NORMAL, EntityType.COW));
+        verify(addon).logWarning(contains("no limit for COW"));
+    }
+
+    @Test
+    void limitsReward_applyBlock_raisesOffsetAndSaves() {
+        IslandBlockCount ibc = mockLimits(Map.of(), List.of());
+        LimitsReward r = new LimitsReward();
+        r.apply(addon, user, island, limitsDb("BLOCK", "hopper", "3"), 1);
+
+        assertEquals(3, ibc.getBlockLimitOffset(Environment.NORMAL, Material.HOPPER.getKey()));
+        verify(addon.getLimitsAddon().getBlockLimitListener()).setIsland(island.getUniqueId(), ibc);
+    }
+
+    @Test
+    void limitsReward_applyEntityGroup_usesLimitsSpelling() {
+        EntityGroup group = new EntityGroup("Animals", Set.of(EntityType.COW, EntityType.PIG), 10, Material.COW_SPAWN_EGG);
+        IslandBlockCount ibc = mockLimits(Map.of(), List.of(group));
+        LimitsReward r = new LimitsReward();
+        LimitsRewardDB db = limitsDb("ENTITY_GROUP", "animals", "4");
+
+        assertTrue(r.canApply(addon, user, island, db, 1));
+        r.apply(addon, user, island, db, 1);
+
+        assertEquals(4, ibc.getEntityGroupLimitOffset(Environment.NORMAL, "Animals"));
+    }
+
+    @Test
+    void limitsReward_entityTargetWithBlockType_cannotApplyAndChangesNothing() {
+        IslandBlockCount ibc = mockLimits(Map.of(EntityType.COW, 10), List.of());
+        LimitsReward r = new LimitsReward();
+        LimitsRewardDB db = limitsDb("BLOCK", "COW", "5");
+
+        assertFalse(r.canApply(addon, user, island, db, 1));
+        r.apply(addon, user, island, db, 1);
+
+        assertEquals(0, ibc.getEntityLimitOffset(Environment.NORMAL, EntityType.COW));
+        verify(addon.getLimitsAddon().getBlockLimitListener(), never()).setIsland(anyString(), any());
+    }
+
+    @Test
+    void limitsReward_unknownGroup_cannotApply() {
+        mockLimits(Map.of(), List.of());
+        assertFalse(new LimitsReward().canApply(addon, user, island, limitsDb("ENTITY_GROUP", "nope", "1"), 1));
+    }
+
+    @Test
+    void limitsReward_badFormula_cannotApply() {
+        mockLimits(Map.of(EntityType.COW, 10), List.of());
+        assertFalse(new LimitsReward().canApply(addon, user, island, limitsDb("ENTITY", "COW", "5 +* ("), 1));
     }
 
     // ─── CommandReward ───────────────────────────────────────────────────

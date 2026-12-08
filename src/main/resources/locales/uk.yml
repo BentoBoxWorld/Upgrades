@@ -1,0 +1,234 @@
+upgrades:
+  commands:
+    main:
+      parameters: ""
+      description: "Відкрити интерфейс магазину поліпшень"
+    admin:
+      description: "Відкрити панель адміністратора для поліпшень"
+  error:
+    costwithdraw: "&c Не вдалося зняти гроші. Поговоріть про це з адміністратором"
+    increasenolimits: "&c Ви не можете збільшувати обмеження того, що не обмежено. Поговоріть про це з адміністратором"
+    notonisland: "&c Ви повинні бути на своєму острові, щоб це зробити"
+    rangeovermax: "&c Ви спробували збільшити радіус острова понад ліміт? Поговоріть про це з адміністратором"
+    placeblock: "&c Перед покупкою цього поліпшення вам потрібно розмістити або зруйнувати хоча б один блок"
+    loaderror: "&c [what] не вдалося завантажити. Перевірте консоль на помилки"
+    upgradeinvalid: "&c Поліпшення [what] [upgradeId] некоректне. Воно буде проігноровано"
+    unknownerror: "&c Сталася помилка. Перевірте консоль на помилки"
+    noiteminhand: "&c У вас немає предмета в основній руці"
+    rewardinvalid: "&c Це поліпшення налаштовано неправильно, тому вам не списали гроші. Будь ласка, повідомте адміністратора, щоб він перевірив консоль"
+  message:
+    skipupgradeload: "&c Поліпшення [what] [upgradeId] вже було завантажено"
+    upgradeload: "&a Поліпшення [what] [upgradeId] було завантажено"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "Введіть унікальне ім'я для цього поліпшення"
+        gettierid: "Введіть унікальне ім'я для цього рівня"
+        getupgradedataname: |-
+          Введіть відображуване ім'я
+          Поточне: '[name]'
+        getupgradedatadesc: |-
+          Введіть опис поліпшення. Кожне повідомлення буде новим рядком у описі
+          Введіть '[end]' для завершення
+        getupgradedataorder: |-
+          Введіть порядок поліпшення. За замовчуванням -1, -1 означає останнє.
+          Для поліпшень одного порядку використовується alfabetical порядок.
+        getupgradetiername: |-
+          Введіть відображуване ім'я
+          Поточне: '[name]'
+        getupgradetierdesc: |-
+          Введіть опис рівня. Кожне повідомлення буде новим рядком у описі
+          Введіть '[end]' для завершення
+      invalid:
+        getupgradeid: "&c Це ім'я вже зайнято. Виберіть інше"
+        gettierid: "&c Це ім'я вже зайнято. Виберіть інше"
+        getupgradedataorder: "&c Порядок має бути числом більше за -1"
+  ui:
+    upgradepanel:
+      currentlevel: "&7 Рівень: &a[current]&7 / &2[max]"
+      islandneed: "Мінімальний рівень острова: [islandlevel]"
+      limitsupgrade: "Поліпшення обмеження [block] на [level]"
+      limitsupgradedone: "&a Ваше обмеження [block] острова було збільшено на [level]"
+      maxlevel: "Досягнутий максимальний рівень"
+      moneycost: "Вартість: [cost]"
+      nolimitsupgrade: "&7Поліпшення обмеження [block]"
+      norangeupgrade: "&7 Поліпшення радіуса"
+      rangeupgrade: "Поліпшення радіуса на [rangelevel]"
+      rangeupgradedone: "&a Ваш радіус острова був збільшений на [rangelevel] блоків"
+      tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      title: "Магазин поліпшень острова"
+      tryreloadlevel: "Не забудьте оновити рівень вашого острова за допомогою команди level"
+      previous:
+        name: "&7Попередня сторінка"
+        description: "&7Перейти на попередню сторінку"
+        tooltip: "Натисніть, щоб перейти на попередню сторінку"
+      next:
+        name: "&7Наступна сторінка"
+        description: "&7Перейти на наступну сторінку"
+        tooltip: "Натисніть, щоб перейти на наступну сторінку"
+      upgrade:
+        tooltip: "Натисніть, щоб купити поліпшення"
+    editupgradepanel:
+      active: "Активно"
+      activedesc: "Натисніть, щоб деактивувати"
+      inactive: "Неактивно"
+      inactivedesc: "Натисніть, щоб активувати"
+      description: "Поточний опис"
+      namedesc: "Поточне ім'я, показане гравцю"
+      icon: "Значок поліпшення"
+      icondesc: |-
+        Натисніть, щоб змінити
+        Візьме предмет з вашої руки
+      tieradd: "Додати рівень"
+      tieredit: "Змінити рівень"
+      tierdelete: "Видалити рівень"
+      tierrequired: "Додайте хоча б один рівень перед редагуванням або видаленням"
+      order: "Поточний порядок: [order]"
+      orderdesc: |-
+        Натисніть, щоб змінити порядок
+        поліпшення одного порядку буде відсортовано в алфавітному порядку
+    edittierpanel:
+      namedesc: "Поточне ім'я, показане гравцю"
+      description: "Поточний опис"
+      icon: "Значок рівня"
+      icondesc: |-
+        Натисніть, щоб змінити
+        Візьме предмет з вашої руки
+      nblevel: "Кількість разів, що можна купити цей рівень"
+      nbleveldesc: |-
+        Поточне [actual]
+        Лівий клік для зменшення
+        Правий клік для збільшення
+      order: "Змінити порядок рівнів"
+      orderdesc: |-
+        Поточний [actual]/[max]
+        Лівий клік для зменшення порядку
+        Правий клік для збільшення порядку
+      prices: "Ціни"
+      rewards: "Нагороди"
+    listadmintierpricepanel:
+      title: "Список цін"
+      create: "Додати нову ціну"
+      leftdesc: "&cЛівий клік: оновити"
+      rightdesc: "&cПравий клік: видалити"
+    listadminpricepanel:
+      title: "Список доступних цін"
+    listadmintierrewardpanel:
+      title: "Список нагород"
+      create: "Додати нову нагороду"
+      leftdesc: "&cЛівий клік: оновити"
+      rightdesc: "&cПравий клік: видалити"
+    listadminrewardpanel:
+      title: "Список доступних нагород"
+    islandlevelpricepanel:
+      title: "Ціна рівня острова"
+    buttons:
+      return: "Повернутися"
+      exit: "Вихід"
+      yesbutton: "Так"
+      nobutton: "Ні"
+      addupgrade: "Додати поліпшення"
+      deleteupgrade: "Видалити поліпшення"
+      editupgrade: "Змінити поліпшення"
+      active: "Активно"
+      validconf: "Коректна конфігурація"
+      invalidconf: "Неправильна конфігурація"
+      noupgrades: "Немає поліпшень — натисніть 'Додати поліпшення' для створення"
+      leftclickedit: "&aЛівий клік: Змінити"
+      rightclickdelete: "&cПравий клік: Видалити"
+    titles:
+      adminupgrade: "Адміністратор поліпшення"
+      delete: "Видалити: [name]"
+      editlist: "Список: редагування"
+      deletelist: "Список: видалення"
+      listupgradetier: "Список рівнів для поліпшення [upgradedata]"
+      listupgradeprices: "Список цін для цього рівня"
+  prices:
+    islandlevel:
+      name: "Рівень острова"
+      description: "Мінімальний рівень острова: [level]"
+      admindescription: |-
+        Додати мінімальний необхідний рівень
+        Ця ціна нічого не використовує
+      paneltitle: "Ціна рівня острова"
+      rulequestion: |-
+        Введіть нове правило для ціни рівня острова
+        Поточне: [actual]
+    money:
+      name: "Гроші"
+      description: "Вартість [amount] грошей"
+      admindescription: "Взяти гроші з Vault"
+      paneltitle: "Ціна грошей"
+      rulequestion: |-
+        Введіть формулу вартості (наприклад 100*[level])
+        Поточна: [actual]
+    item:
+      name: "Предмет"
+      description: "Вартість [amount]x [item]"
+      admindescription: "Вимагає предмети з інвентарю"
+      paneltitle: "Ціна предмета"
+    permission:
+      name: "Дозвіл"
+      description: "Вимагає дозвіл [permission]"
+      admindescription: "Обмежити доступ за вузлом дозволу"
+      paneltitle: "Ціна дозволу"
+      rulequestion: |-
+        Введіть вузол дозволу
+        Поточний: [actual]
+  rewards:
+    rangeupgrade:
+      name: "Поліпшення радіуса"
+      description: "Збільшити межу на [rangelevel] блоків"
+      admindescription: |-
+        Збільшити розмір межі острова
+        Будьте обережні, щоб не перевищити ліміт острова
+      paneltitle: "Нагорода поліпшення радіуса"
+      rulequestion: |-
+        Введіть формулу радіуса (наприклад 5 або 2*[level])
+        Поточна: [actual]
+      invalidrule: "Невалідна формула. Використовуйте число або математичний вираз (наприклад 5, 2*[level])"
+      setformula: "Встановити формулу радіуса"
+      formulastatus: "Формула коректна"
+      formulaneeded: "Потрібна формула"
+      formulaneededdesc: "Натисніть на значок паперу, щоб встановити формулу радіуса"
+    limits:
+      name: "Поліпшення обмеження"
+      description: "Збільшує обмеження [type] для [target] на [amount]"
+      admindescription: "Збільшити обмеження блоків/сутностей (потрібен аддон Limits)"
+      paneltitle: "Нагорода обмеження"
+    command:
+      name: "Команда"
+      description: "Виконує команди при поліпшенні"
+      admindescription: "Виконати команди консолі або гравця"
+      paneltitle: "Нагорода команди"
+    spawner:
+      name: "Посилення спавнера"
+      description: "+[amount] сутностей за активацію спавнера"
+      admindescription: "Спавнити додаткові сутності при активації спавнера"
+      paneltitle: "Нагорода посилення спавнера"
+      rulequestion: |-
+        Введіть формулу бонусу спавну (наприклад 0.5 або 0.1*[level])
+        Поточна: [actual]
+      invalidrule: "Невалідна формула. Використовуйте число або математичний вираз (наприклад 0.5, 0.1*[level])"
+      setformula: "Встановити формулу бонусу спавну"
+      formulastatus: "Формула коректна"
+      formulaneeded: "Потрібна формула"
+      formulaneededdesc: "Натисніть на значок паперу, щоб встановити формулу бонусу спавну"
+    cropgrowth:
+      name: "Посилення росту врожаю"
+      description: "+[amount] додаткових спрацьовувань росту за тик врожаю"
+      admindescription: "Збільшити швидкість росту врожаю на острові"
+      paneltitle: "Нагорода посилення росту врожаю"
+      rulequestion: |-
+        Введіть формулу бонусу росту (наприклад 0.5 або 0.1*[level])
+        Поточна: [actual]
+      invalidrule: "Невалідна формула. Використовуйте число або математичний вираз (наприклад 0.5, 0.1*[level])"
+      setformula: "Встановити формулу бонусу росту"
+      formulastatus: "Формула коректна"
+      formulaneeded: "Потрібна формула"
+      formulaneededdesc: "Натисніть на значок паперу, щоб встановити формулу бонусу росту"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "Перемкнути, хто може поліпшувати"
+      name: "Ранг поліпшення"

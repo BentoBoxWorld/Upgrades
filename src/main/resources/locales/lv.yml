@@ -1,0 +1,234 @@
+upgrades:
+  commands:
+    main:
+      parameters: ""
+      description: "Atver uzlabojumu veikala saskarni"
+    admin:
+      description: "Atver uzlabojumu administrēšanas saskarni"
+  error:
+    costwithdraw: "&c Neizdevās izņemt naudu. Par to jums jāstāsta administratoram"
+    increasenolimits: "&c Jūs nevarat palielināt kaut kā ierobežojumus, kas nav ierobežoti. Par to jums jāstāsta administratoram"
+    notonisland: "&c Jums jābūt uz salas, lai to darītu"
+    rangeovermax: "&c Jūs mēģinājāt pārsniegt salas diapazona maksimumu? Par to jums jāstāsta administratoram"
+    placeblock: "&c Pirms šī uzlabojuma iegādes jums jānovieto/jāsalauž vismaz viens bloks"
+    loaderror: "&c [what] neizdevās ielādēt. Jums jāpārbaud konsole kļūdu dēļ"
+    upgradeinvalid: "&c Uzlabojums [what] [upgradeId] nav derīgs. Tas tiks ignorēts"
+    unknownerror: "&c Notika kļūda. Jums jāpārbaud konsole kļūdu dēļ"
+    noiteminhand: "&c Jūsu galvenajā rokā nav neviena priekšmeta"
+    rewardinvalid: "&c Šis uzlabojums nav pareizi konfigurēts, tāpēc jums netika ņemta nauda. Lūdzu, lūdziet administratoram pārbaudīt konsoli"
+  message:
+    skipupgradeload: "&c Uzlabojums [what] [upgradeId] jau bija ielādēts"
+    upgradeload: "&a Uzlabojums [what] [upgradeId] bija ielādēts"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "Rakstiet unikālo nosaukumu šim uzlabojumam"
+        gettierid: "Rakstiet unikālo nosaukumu šai pakāpei"
+        getupgradedataname: |-
+          Rakstiet rādīto nosaukumu
+          Pašreiz '[name]'
+        getupgradedatadesc: |-
+          Rakstiet uzlabojuma aprakstu. Katra ziņojuma rinda parādīsies aprakstā
+          Rakstiet '[end]' lai pabeigtu jautājumu
+        getupgradedataorder: |-
+          Rakstiet uzlabojuma secību. Noklusējums ir -1, -1 ir pēdējais.
+          Uzlabojumiem ar tādu pašu secību tiek izmantota alfabētiskā secība.
+        getupgradetiername: |-
+          Rakstiet rādīto nosaukumu
+          Pašreiz '[name]'
+        getupgradetierdesc: |-
+          Rakstiet pakāpes aprakstu. Katra ziņojuma rinda parādīsies aprakstā
+          Rakstiet '[end]' lai pabeigtu jautājumu
+      invalid:
+        getupgradeid: "&c Šis nosaukums jau tiek izmantots. Izvēlieties citu"
+        gettierid: "&c Šis nosaukums jau tiek izmantots. Izvēlieties citu"
+        getupgradedataorder: "&c Secībai jābūt skaitlim, kas lielāks par -1"
+  ui:
+    upgradepanel:
+      currentlevel: "&7 Līmenis: &a[current]&7 / &2[max]"
+      islandneed: "Salas minimālais līmenis: [islandlevel]"
+      limitsupgrade: "[block] ierobežojumu uzlabojums par [level]"
+      limitsupgradedone: "&a Jūsu salas [block] ierobežojumi tika uzlaboti par [level]"
+      maxlevel: "Maksimālais līmenis sasniegts"
+      moneycost: "Naudas izmaksas: [cost]"
+      nolimitsupgrade: "&7[block] ierobežojumu uzlabojums"
+      norangeupgrade: "&7 Diapazona uzlabojums"
+      rangeupgrade: "Diapazona uzlabojums par [rangelevel]"
+      rangeupgradedone: "&a Jūsu salas diapazons tika paplašināts par [rangelevel] blokiem"
+      tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
+      title: "Salas uzlabojumu veikals"
+      tryreloadlevel: "Neaizmirstiet atjaunināt salas līmeni ar level komandu"
+      previous:
+        name: "&7Iepriekšējā lapa"
+        description: "&7Pārejiet uz iepriekšējo lapu"
+        tooltip: "Noklikšķiniet, lai pārietu uz iepriekšējo lapu"
+      next:
+        name: "&7Nākamā lapa"
+        description: "&7Pārejiet uz nākamo lapu"
+        tooltip: "Noklikšķiniet, lai pārietu uz nākamo lapu"
+      upgrade:
+        tooltip: "Noklikšķiniet, lai iegādātos uzlabojumu"
+    editupgradepanel:
+      active: "Aktīvs"
+      activedesc: "Noklikšķiniet, lai deaktivizētu"
+      inactive: "Neaktīvs"
+      inactivedesc: "Noklikšķiniet, lai aktivizētu"
+      description: "Pašreizējais apraksts"
+      namedesc: "Pašreizējais nosaukums, parādīts spēlētājam"
+      icon: "Uzlabojuma ikona"
+      icondesc: |-
+        Noklikšķiniet, lai mainītu
+        Paņems priekšmetu no jūsu rokas
+      tieradd: "Pievienot pakāpi"
+      tieredit: "Rediģēt pakāpi"
+      tierdelete: "Dzēst pakāpi"
+      tierrequired: "Pievienojiet vismaz vienu pakāpi pirms rediģēšanas vai dzēšanas"
+      order: "Pašreizējā secība: [order]"
+      orderdesc: |-
+        Noklikšķiniet, lai mainītu secību
+        vienas secības uzlabojumi tiks kārtoti alfabētiski
+    edittierpanel:
+      namedesc: "Pašreizējais nosaukums, parādīts spēlētājam"
+      description: "Pašreizējais apraksts"
+      icon: "Pakāpes ikona"
+      icondesc: |-
+        Noklikšķiniet, lai mainītu
+        Paņems priekšmetu no jūsu rokas
+      nblevel: "Reizupaļu skaits, cik reizes varat iegādāties šo pakāpi"
+      nbleveldesc: |-
+        Pašreiz [actual]
+        Kreisais klikšķis, lai samazinātu
+        Labais klikšķis, lai palielinātu
+      order: "Mainiet pakāpju secību"
+      orderdesc: |-
+        Pašreiz [actual]/[max]
+        Kreisais klikšķis, lai samazinātu secību
+        Labais klikšķis, lai palielinātu secību
+      prices: "Cenas"
+      rewards: "Balvas"
+    listadmintierpricepanel:
+      title: "Cenu saraksts"
+      create: "Pievienot jaunu cenu"
+      leftdesc: "&cKreisais klikšķis: atjaunināt"
+      rightdesc: "&cLabais klikšķis: dzēst"
+    listadminpricepanel:
+      title: "Pieejamo cenu saraksts"
+    listadmintierrewardpanel:
+      title: "Balvu saraksts"
+      create: "Pievienot jaunu balvu"
+      leftdesc: "&cKreisais klikšķis: atjaunināt"
+      rightdesc: "&cLabais klikšķis: dzēst"
+    listadminrewardpanel:
+      title: "Pieejamo balvu saraksts"
+    islandlevelpricepanel:
+      title: "Salas līmeņa cena"
+    buttons:
+      return: "Atpakaļ"
+      exit: "Iziet"
+      yesbutton: "Jā"
+      nobutton: "Nē"
+      addupgrade: "Pievienot uzlabojumu"
+      deleteupgrade: "Dzēst uzlabojumu"
+      editupgrade: "Rediģēt uzlabojumu"
+      active: "Aktīvs"
+      validconf: "Derīga konfigurācija"
+      invalidconf: "Nederīga konfigurācija"
+      noupgrades: "Vēl nav uzlabojumu — noklikšķiniet uz 'Pievienot uzlabojumu', lai izveidotu"
+      leftclickedit: "&aKreisais klikšķis: Rediģēt"
+      rightclickdelete: "&cLabais klikšķis: Dzēst"
+    titles:
+      adminupgrade: "Uzlabojuma administrācija"
+      delete: "Dzēst: [name]"
+      editlist: "Saraksts: rediģēt"
+      deletelist: "Saraksts: dzēst"
+      listupgradetier: "Saraksts pakāpes uzlabojumiem [upgradedata]"
+      listupgradeprices: "Šīs pakāpes cenu saraksts"
+  prices:
+    islandlevel:
+      name: "Salas līmenis"
+      description: "Min. salas līmenis: [level]"
+      admindescription: |-
+        Pievienojiet minimālo nepieciešamo līmeni
+        Šī cena neko neizmanto
+      paneltitle: "Salas līmeņa cena"
+      rulequestion: |-
+        Ievadiet jaunu noteikumu šai salas līmeņa cenai
+        Pašreiz: [actual]
+    money:
+      name: "Nauda"
+      description: "Maksā [amount] naudu"
+      admindescription: "Uzlādē Vault valūtu"
+      paneltitle: "Naudas cena"
+      rulequestion: |-
+        Ievadiet summas formulu (piem., 100*[level])
+        Pašreiz: [actual]
+    item:
+      name: "Priekšmets"
+      description: "Maksā [amount]x [item]"
+      admindescription: "Nepieciešami priekšmeti no inventāra"
+      paneltitle: "Priekšmeta cena"
+    permission:
+      name: "Atļauja"
+      description: "Nepieciešama atļauja [permission]"
+      admindescription: "Vārti pēc atļaujas"
+      paneltitle: "Atļaujas cena"
+      rulequestion: |-
+        Ievadiet atļaujas mezglu
+        Pašreiz: [actual]
+  rewards:
+    rangeupgrade:
+      name: "Diapazona uzlabojums"
+      description: "Paplašini robežu par [rangelevel] blokiem"
+      admindescription: |-
+        Palielini salas robes lielumu
+        Pārliecinieties, lai nepārsniegtuz salas ierobežojumu
+      paneltitle: "Diapazona uzlabojuma balva"
+      rulequestion: |-
+        Ievadiet diapazona formulu (piem., 5, vai 2*[level])
+        Pašreiz: [actual]
+      invalidrule: "Nederīga formula. Izmantojiet skaitli vai matemātisko izteiksmi (piem., 5, 2*[level])"
+      setformula: "Iestatiet diapazona formulu"
+      formulastatus: "Formula ir labi"
+      formulaneeded: "Formula ir nepieciešama"
+      formulaneededdesc: "Noklikšķiniet uz papīra ikonas, lai iestatītu diapazona formulu"
+    limits:
+      name: "Ierobežojumu uzlabojums"
+      description: "Palielini [type] ierobežojumu [target] par [amount]"
+      admindescription: "Palielini bloku/entītiju ierobežojumus (nepieciešams Limits papildinājums)"
+      paneltitle: "Ierobežojumu balva"
+    command:
+      name: "Komanda"
+      description: "Palaidiet komandas pēc uzlabojuma"
+      admindescription: "Izpildīt konsoles vai spēlētāja komandas"
+      paneltitle: "Komandas balva"
+    spawner:
+      name: "Izšķaidītāja spēks"
+      description: "+[amount] vienības par izšķaidītāja aktivizēšanu"
+      admindescription: "Radīt papildu vienības izšķaidītāja aktivizēšanas gadījumā"
+      paneltitle: "Izšķaidītāja spēka balva"
+      rulequestion: |-
+        Ievadiet izšķaidītāja bonusa formulu (piem., 0.5, 0.1*[level])
+        Pašreiz: [actual]
+      invalidrule: "Nederīga formula. Izmantojiet skaitli vai matemātisko izteiksmi (piem., 0.5, 0.1*[level])"
+      setformula: "Iestatiet izšķaidītāja bonusa formulu"
+      formulastatus: "Formula ir labi"
+      formulaneeded: "Formula ir nepieciešama"
+      formulaneededdesc: "Noklikšķiniet uz papīra ikonas, lai iestatītu izšķaidītāja bonusa formulu"
+    cropgrowth:
+      name: "Ražu augšanas spēks"
+      description: "+[amount] papildu augšanas aktivizēšana ražas takts gadījumā"
+      admindescription: "Palielini ražu augšanas ātrumu par salu"
+      paneltitle: "Ražu augšanas spēka balva"
+      rulequestion: |-
+        Ievadiet augšanas bonusa formulu (piem., 0.5, 0.1*[level])
+        Pašreiz: [actual]
+      invalidrule: "Nederīga formula. Izmantojiet skaitli vai matemātisko izteiksmi (piem., 0.5, 0.1*[level])"
+      setformula: "Iestatiet augšanas bonusa formulu"
+      formulastatus: "Formula ir labi"
+      formulaneeded: "Formula ir nepieciešama"
+      formulaneededdesc: "Noklikšķiniet uz papīra ikonas, lai iestatītu augšanas bonusa formulu"
+protection:
+  flags:
+    UPGRADES_RANK_RIGHT:
+      description: "Izvēlieties, kurš var veikt uzlabojumus"
+      name: "Uzlabojuma rangs"

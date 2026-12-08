@@ -3,6 +3,9 @@ upgrades:
   commands:
     main:
       description: Otwórz interfejs sklepu z aktualizacjami
+      parameters: ""
+    admin:
+      description: "Otwórz panel administratora ulepszeń"
   error:
     costwithdraw: "&c Nie można wypłacić pieniędzy. Powinieneś porozmawiać o tym z
       administratorem"
@@ -13,6 +16,11 @@ upgrades:
       porozmawiać o tym z administratorem"
     placeblock: "&c Przed zakupem tej aktualizacji musisz umieścić/złamać co najmniej
       jeden blok"
+    loaderror: "&c Nie udało się wczytać [what]. Sprawdź błąd w konsoli"
+    upgradeinvalid: "&c Ulepszenie [what] [upgradeId] jest nieprawidłowe. Zostanie pominięte"
+    unknownerror: "&c Wystąpił błąd. Sprawdź błąd w konsoli"
+    noiteminhand: "&c Nie trzymasz żadnego przedmiotu w głównej ręce"
+    rewardinvalid: "&c To ulepszenie nie jest poprawnie skonfigurowane, więc nie pobrano opłaty. Poproś administratora o sprawdzenie konsoli"
   ui:
     upgradepanel:
       currentlevel: "&7 Poziom: &a[current]&7 / &2[max]"
@@ -30,6 +38,202 @@ upgrades:
       title: Sklep z ulepszeniami wyspy
       tryreloadlevel: Nie zapomnij zaktualizować poziomu wyspy za pomocą polecenia
         poziomu
+      previous:
+        name: "&7Poprzednia strona"
+        description: "&7Przejdź do poprzedniej strony"
+        tooltip: "Kliknij, aby przejść do poprzedniej strony"
+      next:
+        name: "&7Następna strona"
+        description: "&7Przejdź do następnej strony"
+        tooltip: "Kliknij, aby przejść do następnej strony"
+      upgrade:
+        tooltip: "Kliknij, aby kupić ulepszenie"
+    editupgradepanel:
+      active: "Aktywne"
+      activedesc: "Kliknij, aby wyłączyć"
+      inactive: "Nieaktywne"
+      inactivedesc: "Kliknij, aby włączyć"
+      description: "Obecny opis"
+      namedesc: "Obecna nazwa, widoczna dla gracza"
+      icon: "Ikona ulepszenia"
+      icondesc: |-
+        Kliknij, aby zmienić
+        Użyje przedmiotu z ręki
+      tieradd: "Dodaj poziom"
+      tieredit: "Edytuj poziom"
+      tierdelete: "Usuń poziom"
+      tierrequired: "Dodaj co najmniej jeden poziom przed edycją lub usuwaniem"
+      order: "Obecna kolejność: [order]"
+      orderdesc: |-
+        Kliknij, aby zmienić kolejność
+        Ulepszenia o tej samej kolejności są sortowane alfabetycznie
+    edittierpanel:
+      namedesc: "Obecna nazwa, widoczna dla gracza"
+      description: "Obecny opis"
+      icon: "Ikona poziomu"
+      icondesc: |-
+        Kliknij, aby zmienić
+        Użyje przedmiotu z ręki
+      nblevel: "Ile razy można kupić ten poziom"
+      nbleveldesc: |-
+        Obecnie [actual]
+        Lewy klik, aby zmniejszyć
+        Prawy klik, aby zwiększyć
+      order: "Zmień kolejność poziomów"
+      orderdesc: |-
+        Obecnie [actual]/[max]
+        Lewy klik, aby obniżyć kolejność
+        Prawy klik, aby podnieść kolejność
+      prices: "Ceny"
+      rewards: "Nagrody"
+    listadmintierpricepanel:
+      title: "Lista cen"
+      create: "Dodaj nową cenę"
+      leftdesc: "&cLewy klik: edytuj"
+      rightdesc: "&cPrawy klik: usuń"
+    listadminpricepanel:
+      title: "Lista dostępnych cen"
+    listadmintierrewardpanel:
+      title: "Lista nagród"
+      create: "Dodaj nową nagrodę"
+      leftdesc: "&cLewy klik: edytuj"
+      rightdesc: "&cPrawy klik: usuń"
+    listadminrewardpanel:
+      title: "Lista dostępnych nagród"
+    islandlevelpricepanel:
+      title: "Cena w poziomie wyspy"
+    buttons:
+      return: "Wróć"
+      exit: "Wyjdź"
+      yesbutton: "Tak"
+      nobutton: "Nie"
+      addupgrade: "Dodaj ulepszenie"
+      deleteupgrade: "Usuń ulepszenie"
+      editupgrade: "Edytuj ulepszenie"
+      active: "Aktywne"
+      validconf: "Poprawna konfiguracja"
+      invalidconf: "Niepoprawna konfiguracja"
+      noupgrades: "Brak ulepszeń — kliknij 'Dodaj ulepszenie', aby je utworzyć"
+      leftclickedit: "&aLewy klik: edytuj"
+      rightclickdelete: "&cPrawy klik: usuń"
+    titles:
+      adminupgrade: "Zarządzanie ulepszeniami"
+      delete: "Usuń: [name]"
+      editlist: "Lista: edycja"
+      deletelist: "Lista: usuwanie"
+      listupgradetier: "Poziomy ulepszenia [upgradedata]"
+      listupgradeprices: "Ceny tego poziomu"
+  message:
+    skipupgradeload: "&c Ulepszenie [what] [upgradeId] było już wczytane"
+    upgradeload: "&a Wczytano ulepszenie [what] [upgradeId]"
+  chatinput:
+    admin:
+      question:
+        getupgradeid: "Wpisz unikalną nazwę tego ulepszenia"
+        gettierid: "Wpisz unikalną nazwę tego poziomu"
+        getupgradedataname: |-
+          Wpisz wyświetlaną nazwę
+          Obecnie: '[name]'
+        getupgradedatadesc: |-
+          Wpisz opis ulepszenia. Każda wiadomość będzie nową linią opisu
+          Wpisz '[end]', aby zakończyć
+        getupgradedataorder: |-
+          Wpisz kolejność ulepszenia. Domyślnie -1, -1 oznacza ostatnie.
+          Ulepszenia o tej samej kolejności są sortowane alfabetycznie.
+        getupgradetiername: |-
+          Wpisz wyświetlaną nazwę
+          Obecnie: '[name]'
+        getupgradetierdesc: |-
+          Wpisz opis poziomu. Każda wiadomość będzie nową linią opisu
+          Wpisz '[end]', aby zakończyć
+      invalid:
+        getupgradeid: "&c Ta nazwa jest już zajęta. Wybierz inną"
+        gettierid: "&c Ta nazwa jest już zajęta. Wybierz inną"
+        getupgradedataorder: "&c Kolejność musi być liczbą większą niż -1"
+  prices:
+    islandlevel:
+      name: "Poziom wyspy"
+      description: "Min. poziom wyspy: [level]"
+      admindescription: |-
+        Dodaj minimalny wymagany poziom
+        Ta cena niczego nie zużywa
+      paneltitle: "Cena w poziomie wyspy"
+      rulequestion: |-
+        Wpisz nową regułę dla tej ceny w poziomie wyspy
+        Obecnie: [actual]
+    money:
+      name: "Pieniądze"
+      description: "Kosztuje [amount] pieniędzy"
+      admindescription: "Pobiera walutę Vault"
+      paneltitle: "Cena w pieniądzach"
+      rulequestion: |-
+        Wpisz wzór kwoty (np. 100*[level])
+        Obecnie: [actual]
+    item:
+      name: "Przedmiot"
+      description: "Kosztuje [amount]x [item]"
+      admindescription: "Wymaga przedmiotów z ekwipunku"
+      paneltitle: "Cena w przedmiotach"
+    permission:
+      name: "Uprawnienie"
+      description: "Wymaga uprawnienia [permission]"
+      admindescription: "Dostęp tylko z uprawnieniem"
+      paneltitle: "Cena w uprawnieniu"
+      rulequestion: |-
+        Wpisz uprawnienie
+        Obecnie: [actual]
+  rewards:
+    rangeupgrade:
+      name: "Ulepszenie zasięgu"
+      description: "Powiększa granicę o [rangelevel] bloków"
+      admindescription: |-
+        Powiększa granicę wyspy
+        Uważaj, aby nie przekroczyć limitu wyspy
+      paneltitle: "Nagroda: ulepszenie zasięgu"
+      rulequestion: |-
+        Wpisz wzór zasięgu (np. 5 lub 2*[level])
+        Obecnie: [actual]
+      invalidrule: "Nieprawidłowy wzór. Użyj liczby lub wyrażenia (np. 5, 2*[level])"
+      setformula: "Ustaw wzór zasięgu"
+      formulastatus: "Wzór OK"
+      formulaneeded: "Wymagany wzór"
+      formulaneededdesc: "Kliknij ikonę papieru, aby ustawić wzór zasięgu"
+    limits:
+      name: "Ulepszenie limitu"
+      description: "Zwiększa limit [type] dla [target] o [amount]"
+      admindescription: "Zwiększa limity bloków/bytów (wymaga dodatku Limits)"
+      paneltitle: "Nagroda: limity"
+    command:
+      name: "Komenda"
+      description: "Wykonuje komendy przy ulepszeniu"
+      admindescription: "Wykonuje komendy konsoli lub gracza"
+      paneltitle: "Nagroda: komenda"
+    spawner:
+      name: "Wzmocnienie spawnera"
+      description: "+[amount] bytów na aktywację spawnera"
+      admindescription: "Przywołuje dodatkowe byty przy każdej aktywacji spawnera"
+      paneltitle: "Nagroda: wzmocnienie spawnera"
+      rulequestion: |-
+        Wpisz wzór premii za pojawianie (np. 0.5, 0.1*[level])
+        Obecnie: [actual]
+      invalidrule: "Nieprawidłowy wzór. Użyj liczby lub wyrażenia (np. 0.5, 0.1*[level])"
+      setformula: "Ustaw wzór premii za pojawianie"
+      formulastatus: "Wzór OK"
+      formulaneeded: "Wymagany wzór"
+      formulaneededdesc: "Kliknij ikonę papieru, aby ustawić wzór premii za pojawianie"
+    cropgrowth:
+      name: "Wzmocnienie wzrostu upraw"
+      description: "+[amount] dodatkowego wzrostu na tick uprawy"
+      admindescription: "Przyspiesza wzrost upraw na wyspie"
+      paneltitle: "Nagroda: wzrost upraw"
+      rulequestion: |-
+        Wpisz wzór premii wzrostu (np. 0.5, 0.1*[level])
+        Obecnie: [actual]
+      invalidrule: "Nieprawidłowy wzór. Użyj liczby lub wyrażenia (np. 0.5, 0.1*[level])"
+      setformula: "Ustaw wzór premii wzrostu"
+      formulastatus: "Wzór OK"
+      formulaneeded: "Wymagany wzór"
+      formulaneededdesc: "Kliknij ikonę papieru, aby ustawić wzór premii wzrostu"
 protection:
   flags:
     UPGRADES_RANK_RIGHT:
