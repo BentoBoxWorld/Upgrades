@@ -49,6 +49,18 @@ public abstract class Reward implements PanelAdminItem, PanelPublicItem {
     public abstract AbPanel getAdminPanel(UpgradesAddon addon, GameModeAddon gamemode, User user,
                                           AbPanel parent, UpgradeTier tier, @Nullable RewardDB saved);
 
+    /**
+     * Checks that this reward can be applied, before any price is taken.
+     * A reward that cannot be applied (bad configuration, missing dependency) must
+     * say no here, so the player is not charged for an upgrade that does nothing.
+     * The default says yes.
+     *
+     * @return true if {@link #apply} would take effect
+     */
+    public boolean canApply(UpgradesAddon addon, User user, Island island, RewardDB rewardDB, int currentLevel) {
+        return true;
+    }
+
     public abstract void apply(UpgradesAddon addon, User user, Island island, RewardDB rewardDB, int currentLevel);
 
 }

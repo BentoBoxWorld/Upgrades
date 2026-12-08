@@ -10,6 +10,8 @@ import world.bentobox.bentobox.api.panels.PanelItem;
 import world.bentobox.bentobox.api.panels.builders.PanelItemBuilder;
 import world.bentobox.bentobox.api.user.User;
 import world.bentobox.bentobox.database.objects.Island;
+import world.bentobox.limits.EntityGroup;
+import world.bentobox.limits.Limits;
 import world.bentobox.limits.listeners.BlockLimitsListener;
 import world.bentobox.limits.objects.IslandBlockCount;
 import world.bentobox.upgrades.UpgradesAddon;
@@ -20,6 +22,7 @@ import world.bentobox.upgrades.ui.utils.AbPanel;
 
 import java.security.InvalidParameterException;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class LimitsReward extends Reward {
@@ -62,10 +65,101 @@ public class LimitsReward extends Reward {
                 "[amount]", db.getAmountEquation());
     }
 
+    /**
+     * Turns a target name into a block, accepting "stone", "STONE" or "minecraft:stone".
+     * @return the block, or null if the name is not a block
+     */
+    @Nullable
+    static Material parseBlock(String target) {
+        Material mat = target == null ? null : Material.matchMaterial(target.trim());
+        return mat != null && mat.isBlock() ? mat : null;
+    }
+
+    /**
+     * Turns a target name into an entity type, accepting "cow", "COW" or "minecraft:cow".
+     * @return the entity type, or null if the name is not an entity type
+     */
+    @Nullable
+    static EntityType parseEntity(String target) {
+        if (target == null) return null;
+        String name = target.trim();
+        if (name.toLowerCase(Locale.ENGLISH).startsWith("minecraft:")) {
+            name = name.substring("minecraft:".length());
+        }
+        try {
+            return EntityType.valueOf(name.toUpperCase(Locale.ENGLISH));
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    /**
+     * Finds the Limits entity group with this name, ignoring case.
+     * @return the group's name as Limits spells it, or null if Limits has no such group
+     */
+    @Nullable
+    static String findEntityGroup(UpgradesAddon addon, String target) {
+        if (target == null || !addon.isLimitsProvided()) return null;
+        return addon.getLimitsAddon().getSettings().getGroupLimitDefinitions().stream()
+                .map(EntityGroup::getName)
+                .filter(name -> name.equalsIgnoreCase(target.trim()))
+                .findFirst().orElse(null);
+    }
+
+    /**
+     * Checks that the target names something of the limit type.
+     * @return null if it does, or what is wrong with it
+     */
+    @Nullable
+    static String checkTarget(UpgradesAddon addon, String limitType, String target) {
+        switch (limitType == null ? "" : limitType.toUpperCase(Locale.ENGLISH)) {
+            case TYPE_BLOCK -> {
+                if (parseBlock(target) != null) return null;
+                return parseEntity(target) != null
+                        ? "'" + target + "' is an entity, but the limit type is BLOCK: set the type to ENTITY"
+                        : "'" + target + "' is not a block";
+            }
+            case TYPE_ENTITY -> {
+                if (parseEntity(target) != null) return null;
+                return parseBlock(target) != null
+                        ? "'" + target + "' is a block, but the limit type is ENTITY: set the type to BLOCK"
+                        : "'" + target + "' is not an entity type";
+            }
+            case TYPE_ENTITY_GROUP -> {
+                return findEntityGroup(addon, target) != null ? null
+                        : "'" + target + "' is not an entity group in the Limits config";
+            }
+            default -> {
+                return "unknown limit type '" + limitType + "'";
+            }
+        }
+    }
+
+    @Override
+    public boolean canApply(UpgradesAddon addon, User user, Island island, RewardDB rewardDB, int currentLevel) {
+        if (!addon.isLimitsProvided()) {
+            addon.logWarning("LimitsReward: Limits addon not available, so this upgrade cannot be bought");
+            return false;
+        }
+        LimitsRewardDB db = (LimitsRewardDB) rewardDB;
+        String problem = checkTarget(addon, db.getLimitType(), db.getTarget());
+        if (problem != null) {
+            addon.logWarning("LimitsReward: " + problem + ", so this upgrade cannot be bought");
+            return false;
+        }
+        try {
+            Settings.evaluate(db.getAmountEquation(), FormulaVariables.of(addon, island, currentLevel));
+        } catch (RuntimeException e) {
+            addon.logWarning("LimitsReward: amount '" + db.getAmountEquation() + "' cannot be calculated: "
+                    + e.getMessage());
+            return false;
+        }
+        return true;
+    }
+
     @Override
     public void apply(UpgradesAddon addon, User user, Island island, RewardDB rewardDB, int currentLevel) {
-        if (!addon.isLimitsProvided()) {
-            addon.logWarning("LimitsReward: Limits addon not available");
+        if (!canApply(addon, user, island, rewardDB, currentLevel)) {
             return;
         }
 
@@ -73,40 +167,54 @@ public class LimitsReward extends Reward {
         Map<String, Double> variables = FormulaVariables.of(addon, island, currentLevel);
         int amount = (int) Settings.evaluate(db.getAmountEquation(), variables);
 
-        BlockLimitsListener bLListener = addon.getLimitsAddon().getBlockLimitListener();
+        Limits limits = addon.getLimitsAddon();
+        BlockLimitsListener bLListener = limits.getBlockLimitListener();
         IslandBlockCount isb = bLListener.getIsland(island);
 
         // Upgrades are island-wide, so raise the offset in every environment
-        switch (db.getLimitType().toUpperCase()) {
+        switch (db.getLimitType().toUpperCase(Locale.ENGLISH)) {
             case TYPE_BLOCK -> {
-                try {
-                    Material mat = Material.valueOf(db.getTarget().toUpperCase());
-                    for (Environment env : Environment.values()) {
-                        isb.setBlockLimitsOffset(env, mat.getKey(),
-                                isb.getBlockLimitOffset(env, mat.getKey()) + amount);
-                    }
-                } catch (IllegalArgumentException e) {
-                    addon.logWarning("LimitsReward: invalid material '" + db.getTarget() + "'");
+                Material mat = parseBlock(db.getTarget());
+                for (Environment env : Environment.values()) {
+                    isb.setBlockLimitsOffset(env, mat.getKey(),
+                            isb.getBlockLimitOffset(env, mat.getKey()) + amount);
                 }
             }
             case TYPE_ENTITY -> {
-                try {
-                    EntityType et = EntityType.valueOf(db.getTarget().toUpperCase());
-                    for (Environment env : Environment.values()) {
-                        isb.setEntityLimitsOffset(env, et, isb.getEntityLimitOffset(env, et) + amount);
-                    }
-                } catch (IllegalArgumentException e) {
-                    addon.logWarning("LimitsReward: invalid entity type '" + db.getTarget() + "'");
+                EntityType et = parseEntity(db.getTarget());
+                for (Environment env : Environment.values()) {
+                    isb.setEntityLimitsOffset(env, et, isb.getEntityLimitOffset(env, et) + amount);
                 }
+                warnIfNotLimited(addon, isb, et);
             }
             case TYPE_ENTITY_GROUP -> {
+                String group = findEntityGroup(addon, db.getTarget());
                 for (Environment env : Environment.values()) {
-                    isb.setEntityGroupLimitsOffset(env, db.getTarget(),
-                            isb.getEntityGroupLimitOffset(env, db.getTarget()) + amount);
+                    isb.setEntityGroupLimitsOffset(env, group,
+                            isb.getEntityGroupLimitOffset(env, group) + amount);
                 }
             }
-            default -> addon.logWarning("LimitsReward: unknown limit type '" + db.getLimitType() + "'");
+            default -> {
+                // canApply has rejected every other type
+            }
         }
+        // Store the change: Limits only saves records it is told about
+        bLListener.setIsland(island.getUniqueId(), isb);
+    }
+
+    /**
+     * Limits only adds an offset to a limit that exists. With no limit set for the entity
+     * in the Limits config or by permission, the entity stays unlimited and the offset does nothing.
+     */
+    private void warnIfNotLimited(UpgradesAddon addon, IslandBlockCount isb, EntityType et) {
+        Limits limits = addon.getLimitsAddon();
+        for (Environment env : Environment.values()) {
+            if (limits.getSettings().getLimits(env).containsKey(et) || isb.getEntityLimit(env, et) >= 0) {
+                return;
+            }
+        }
+        addon.logWarning("LimitsReward: Limits has no limit for " + et + ", so raising it has no effect."
+                + " Set a base limit for " + et + " in the Limits config.yml (entitylimits) for the upgrade to work.");
     }
 
     @Override
@@ -206,9 +314,10 @@ public class LimitsReward extends Reward {
                             this.createInterface();
                             this.getBuild().build();
                         },
-                        input -> true,
+                        input -> checkTarget(this.getAddon(), this.saved.getLimitType(), input) == null,
                         "Enter target (" + this.saved.getLimitType() + "). Current: " + this.saved.getTarget(),
-                        "", client, false);
+                        "Not a valid " + this.saved.getLimitType() + " target. Check the limit type first.",
+                        client, false);
                 return true;
             };
         }

@@ -291,6 +291,7 @@ class DatabaseUpgradeTest {
 
         RewardDB rewardDB = mock(RewardDB.class);
         Reward reward = mock(Reward.class);
+        when(reward.canApply(any(), any(), any(), any(), anyInt())).thenReturn(true);
         when(upgradesManager.searchReward(any())).thenReturn(reward);
         tier.setRewards(List.of(rewardDB));
 
@@ -298,6 +299,38 @@ class DatabaseUpgradeTest {
 
         verify(price).pay(eq(addon), eq(user), eq(island), eq(priceDB), anyInt());
         verify(reward).apply(eq(addon), eq(user), eq(island), eq(rewardDB), anyInt());
+    }
+
+    @Test
+    void doUpgrade_rewardCannotApply_nothingPaidAndLevelUnchanged() {
+        PriceDB priceDB = mock(PriceDB.class);
+        Price price = mock(Price.class);
+        when(upgradesManager.searchPrice(any())).thenReturn(price);
+        tier.setPrices(List.of(priceDB));
+
+        RewardDB rewardDB = mock(RewardDB.class);
+        Reward reward = mock(Reward.class);
+        when(reward.canApply(any(), any(), any(), any(), anyInt())).thenReturn(false);
+        when(upgradesManager.searchReward(any())).thenReturn(reward);
+        tier.setRewards(List.of(rewardDB));
+
+        assertFalse(databaseUpgrade.doUpgrade(user, island));
+
+        verify(price, never()).pay(any(), any(), any(), any(), anyInt());
+        verify(reward, never()).apply(any(), any(), any(), any(), anyInt());
+        verify(user).sendMessage("upgrades.error.rewardinvalid");
+        assertEquals(0, upgradesData.getUpgradeLevel(upgradeData.getUniqueId()));
+    }
+
+    @Test
+    void canUpgrade_rewardCannotApply_returnsFalse() {
+        RewardDB rewardDB = mock(RewardDB.class);
+        Reward reward = mock(Reward.class);
+        when(reward.canApply(any(), any(), any(), any(), anyInt())).thenReturn(false);
+        when(upgradesManager.searchReward(any())).thenReturn(reward);
+        tier.setRewards(List.of(rewardDB));
+
+        assertFalse(databaseUpgrade.canUpgrade(user, island));
     }
 
     @Test
