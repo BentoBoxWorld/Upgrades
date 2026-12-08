@@ -54,7 +54,7 @@
         <mock-bukkit.version>4.119.0</mock-bukkit.version>
 
         <paper.version>26.3.build.231-stable</paper.version>
-        <bentobox.version>3.25.0-SNAPSHOT</bentobox.version>
+        <bentobox.version>3.25.0</bentobox.version>
         <level.version>2.17.0</level.version>
         <limits.version>1.29.1</limits.version>
         <vault.version>1.7</vault.version>
