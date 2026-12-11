@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Upgrades is a BentoBox addon (Paper/Bukkit plugin) that lets island players purchase upgrades using Vault economy. It hooks into BentoBox GameMode addons (BSkyBlock, AcidIsland, CaveBlock, SkyGrid, AOneBlock) and optionally integrates with the Level and Limits addons.
+Upgrades is a BentoBox addon (Paper/Bukkit plugin) that lets island players buy upgrades from a shop panel. Admins build the upgrades in-game: each upgrade has tiers, and each tier has prices (money, island level, items, permission) and rewards (island range, Limits offsets, commands, spawner and crop-growth boosts). It hooks into BentoBox GameMode addons (BSkyBlock, AcidIsland, CaveBlock, SkyGrid, AOneBlock) and optionally integrates with Level, Limits and Vault.
 
 ### Relation to other addons for BentoBox
 
@@ -28,51 +28,89 @@ mvn test -Dtest=UpgradesAddonTest#testOnEnable
 
 Java 25 is required. The surefire plugin is configured with `--add-opens` flags so tests work with MockBukkit.
 
+`mvn test` rewrites the tracked `database_backup/UpgradeData/*.json` files as a side effect. Run `git checkout -- database_backup` before committing.
+
 ## Architecture
 
-### Core Components
+Upgrades are data, not classes. Admins create them in the admin panel and they are stored in the BentoBox database. One generic class, `DatabaseUpgrade`, turns each stored upgrade into a shop item.
 
-**`UpgradesAddon`** — Main entry point extending BentoBox's `Addon`. Lifecycle:
-- `onLoad`: loads config, creates `Settings`
-- `onEnable`: iterates all non-disabled GameMode addons, registers `PlayerUpgradeCommand` in each, creates `UpgradesManager`, hooks optional soft-deps (Level, Limits, Vault), instantiates and registers all `Upgrade` objects
-- `onDisable`: async-saves all cached `UpgradesData` to DB
+### Data model (`dataobjects/`)
 
-**`UpgradesManager`** — Resolves upgrade tiers per-world by merging global defaults with game-mode-specific overrides from `Settings`. Every public method takes a `World` to look up the active GameModeAddon name and apply the right tier config.
+- **`UpgradeData`** (table `UpgradeData`): one upgrade. It has a unique id, the game mode name (`world`), a display name, a description, an icon, an order and an `active` flag.
+- **`UpgradeTier`** (table `UpgradeTier`): a level range of one upgrade. `upgrade` holds the `UpgradeData` id, and `startLevel`/`endLevel` give the inclusive range of *current* levels the tier sells. It holds a `List<PriceDB>` and a `List<RewardDB>`. These lists are polymorphic, and `PriceDBAdapter`/`RewardDBAdapter` store each entry as `{"class": <simple name>, "parameters": {...}}`. The class must live in the `prices`/`rewards` package.
+- **`UpgradesData`** (table `UpgradesData`): per-island progress, a `Map<String, Integer>` from upgrade id to the number of levels bought. The id is the island's unique id. Levels start at **0**: `getUpgradeLevel` inserts 0 with `putIfAbsent`.
+- **Prices and rewards** come in pairs. The `Price`/`Reward` singleton holds the behaviour, admin panel and display text. Its `PriceDB`/`RewardDB` subclass holds the stored settings, which are `@Expose` fields, often formula strings.
+  - Prices: `IslandLevelPrice`, `MoneyPrice` (Vault), `ItemPrice`, `PermissionPrice`.
+  - Rewards: `RangeReward`, `LimitsReward` (BLOCK / ENTITY / ENTITY_GROUP offsets in the Limits addon), `CommandReward`, `SpawnerReward`, `CropGrowthReward`.
+- **`FormulaVariables`**: builds the variables a formula can use, `[level]`, `[islandLevel]` and `[numberPlayer]`. `Settings.evaluate(equation, vars)` evaluates the formula and throws `FormulaParseException` if it can't be parsed.
 
-**`Settings`** — Parses `config.yml` into typed tier maps. Per-upgrade-type maps exist in two layers: default (global) and custom (per game mode). `UpgradesManager` merges them on each lookup.
+### Core components
 
-**`Upgrade` (abstract)** — Base class for all upgrade types. Key contract:
-- `updateUpgradeValue(user, island)` — called each time the panel opens; must populate `playerCache` via `setUpgradeValues()` and `setOwnDescription()`
-- `canUpgrade(user, island)` — checks island level and Vault balance; override and call `super`
-- `doUpgrade(user, island)` — withdraws Vault cost, increments level in `UpgradesData`; override and call `super`
-- `isShowed(user, island)` — returns `true` by default; override to hide when maxed out
+**`UpgradesAddon`**: the entry point.
+- `onLoad` reads `config.yml` into `Settings`.
+- `onEnable`, for every game mode not listed in `disabled-gamemodes`:
+  - adds `PlayerUpgradeCommand` (`/<gamemode> upgrade`) and `AdminCommand` (`/<gamemode>admin upgrade`)
+  - creates `UpgradesManager`, `UpgradesDataManager` and `ChatInput`
+  - looks for the optional Level, Limits and Vault hooks
+  - registers the built-in prices and rewards
+  - runs `DefaultUpgradeSeeder`
+  - wraps every active `UpgradeData` in a `DatabaseUpgrade`
+  - registers the listeners and the `UPGRADES_RANK_RIGHT` flag
+- `onDisable` saves the cached `UpgradesData` asynchronously.
+- `onReload` reloads settings and data, then rebuilds the `DatabaseUpgrade`s with `refreshDatabaseUpgrades()`.
+- It also caches each island's `UpgradesData` (`getUpgradesLevels`, `uncacheIsland`).
 
-Concrete subclasses: `RangeUpgrade`, `BlockLimitsUpgrade`, `EntityLimitsUpgrade`, `EntityGroupLimitsUpgrade`, `CommandUpgrade`.
+**`UpgradesDataManager`**: loads, caches, validates, creates, saves and deletes `UpgradeData` and `UpgradeTier`. Look them up with `getUpgradeDataByGameMode`, `getUpgradeTierByUpgradeData` and `getUpgradeTierById`. Call `saveUpgradeTier(tier)` after changing a tier's prices or rewards.
 
-**`UpgradesData`** — BentoBox `DataObject` (table `UpgradesData`) storing a `Map<String, Integer>` of upgrade name → current level per island (uniqueId = island UUID). Levels start at 1 (first call to `getUpgradeLevel` inserts 1 via `putIfAbsent`).
+**`UpgradesManager`**: the registry of `Price` and `Reward` singletons (`addPrice`/`searchPrice`, `addReward`/`searchReward`, where search takes the class a `PriceDB`/`RewardDB` names). It also provides `getIslandLevel(island)`, which reads the Level addon, and `canOperateInWorld`.
 
-**`Panel` / `PanelClick`** — BentoBox Panel API GUI. `Panel.showPanel()` iterates registered upgrades, calls `updateUpgradeValue`, and builds panel items. `PanelClick` handles the click → `canUpgrade` → `doUpgrade` flow.
+**`UpgradeAPI`** (`api/`): the abstract shop item.
+- `updateUpgradeValue(user, island)` runs every time the panel opens and fills the per-user cache through `setOwnDescription` and `setUpgradeValues`.
+- `canUpgrade`, `doUpgrade` and `isShowed` decide whether the player can buy it, buy it, and whether it appears.
+- `getMaxLevel` returns the top level for the "Level: x / y" lore line.
 
-### Data Flow for a Purchase
+Its own `canUpgrade`/`doUpgrade` and `UpgradeValues` (island level, money cost) are the old fixed-price model. `DatabaseUpgrade` overrides all of them and never sets `UpgradeValues`.
 
-1. Player runs `/[gamemode] upgrades` → `PlayerUpgradeCommand` → opens `Panel`
-2. Panel calls `upgrade.updateUpgradeValue()` for each registered upgrade (populates per-user cache)
-3. Player clicks an item → `PanelClick.onClick()` → `upgrade.canUpgrade()` → `upgrade.doUpgrade()` → panel reopens
+**`DatabaseUpgrade`** (`upgrades/`): the only `UpgradeAPI` the addon registers. The upgrade name is the `UpgradeData` id. `findNextTier(currentLevel)` finds the tier whose range contains the current level.
+- `canUpgrade` asks each price `canPay`, then each reward `canApply`.
+- `doUpgrade` checks `canApply` again before paying, then `pay`s every price, `apply`s every reward and adds one to the level.
+- `isShowed` hides upgrades that are inactive, have no tiers, or belong to another game mode.
 
-### Key Design Notes
+**`DefaultUpgradeSeeder`**: on first run, adds example upgrades to each game mode that has none. It records which game modes it has seeded in `.seeded-gamemodes` in the data folder, so examples an admin deletes don't come back.
 
-- Island upgrade data is memory-cached in `UpgradesAddon.upgradesCache` (Map<islandUniqueId, UpgradesData>) and saved async on disable or island uncache.
-- Per-user `UpgradeValues` (islandLevel req, moneyCost, upgradeValue) are stored in `Upgrade.playerCache` (Map<UUID, UpgradeValues>) and are stale between panel opens.
-- Soft dependencies (Level, Limits, Vault) are each guarded by `isLevelProvided()`, `isLimitsProvided()`, `isVaultProvided()`. Block/Entity Limits upgrades are only registered if Limits is present.
-- Permission-based max level overrides: upgrades check player permissions (e.g. `[gamemode].island.maxrange.[n]`) to cap upgrades, taking the highest permission value found.
-- Tier configs support formula strings for `islandMinLevel`, `vaultCost`, and `upgrade` values that can reference `%level%`, `%islandlevel%`, and `%numberofmembers%`.
+**UI (`ui/`)**
+- **Player shop:** `Panel` builds the shop from the `panels/upgrades_panel.yml` template with `TemplatedPanelBuilder`, using the item types `UPGRADE`, `NEXT` and `PREVIOUS`. `PanelClick` handles a click: `canUpgrade`, then `doUpgrade`.
+- **Admin editor:** `ui/admin/` contains `AdminPanel`, `EditUpgradePanel`, `EditTierPanel`, the list panels and `YesNoPanel`, all built on `ui/utils/AbPanel`. Each `Price`/`Reward` supplies its own settings panel through `getAdminPanel(...)`.
+- **Text input:** `ChatInput` asks for text through BentoBox's prompts API (BentoBox 3.25.0+). That is a dialog where the server supports it, and chat otherwise. The consumer gets `null` when the admin cancels. The `chat-input-escape` setting also cancels.
 
-### Adding a New Upgrade Type
+**Listeners (`listeners/`)**
+- `IslandChangeListener` drops the island's `UpgradesData` from the cache and the database when the island is deleted.
+- `SpawnerUpgradeListener` and `CropGrowthListener` apply the bonuses that `BonusCalculator` adds up from the island's bought tiers.
+- `JoinPermCheckListener` (only when Limits is present) cancels Limits' permission-based limit for anything listed in the legacy `*-limits-upgrade` sections of `config.yml`.
+- `LimitsPermCheckListener` is never registered.
 
-1. Extend `Upgrade`, implement `updateUpgradeValue()` and override `doUpgrade()`/`canUpgrade()`/`isShowed()` as needed
-2. Register an instance via `UpgradesAddon.registerUpgrade()` in `onEnable()`
-3. Add any new config sections to `Settings` and expose them via `UpgradesManager`
-4. Add locale keys to `src/main/resources/locales/en-US.yml`
+**`Settings`**: `config.yml` settings: `disabled-gamemodes`, `chat-input-escape`, and the legacy block/entity/entity-group limit tier maps, which only `JoinPermCheckListener` still reads through `UpgradesManager.getAll*LimitsUpgradeTiers`. It also contains the formula parser (`parse`/`evaluate`).
+
+### Data flow for a purchase
+
+1. A player runs `/<gamemode> upgrade`. `PlayerUpgradeCommand` checks that they are on their island and have the rank set by the `UPGRADES_RANK_RIGHT` flag, then opens `Panel`.
+2. `Panel` calls `updateUpgradeValue` on each upgrade that `isShowed`. `DatabaseUpgrade` describes the next tier's prices and rewards, filling in their formulas.
+3. A click calls `PanelClick` → `canUpgrade` → `doUpgrade`. `doUpgrade` checks every reward can apply before taking any price, pays, applies the rewards, adds one to the island's level in `UpgradesData`, and saves it asynchronously.
+
+### Key design notes
+
+- `Reward.apply` runs once per purchase and adds to what earlier tiers gave (e.g. `LimitsReward` adds its amount to the current offset). A reward must save its own side effects: `LimitsReward` calls Limits' `BlockLimitsListener.setIsland(...)` so the offset is saved.
+- `Reward.canApply` (default `true`) is the guard against charging for a reward that can't work. Override it whenever a reward depends on settings, targets or an optional addon.
+- Soft dependencies are checked with `isLevelProvided()`, `isLimitsProvided()` and `isVaultProvided()`. A price or reward that needs one must handle its absence.
+- Per-user shop state in `UpgradeAPI` (description, values) is only refreshed when the panel opens.
+- Admin-panel strings in prices and rewards are partly hard-coded English. Player-facing text comes from the locale files.
+
+### Adding a new price or reward
+
+1. Create `XxxPrice extends Price` (implement `canPay`, `pay`, `getAdminPanel` and the name and description methods) with `XxxPriceDB extends PriceDB` (`@Expose` fields, `getPriceType`, `isValid`). Put both in `dataobjects/prices/`, because the JSON adapter finds classes by name in that package. Rewards follow the same pattern in `dataobjects/rewards/`, implementing `apply` and, when it can fail, `canApply`.
+2. Register the singleton in `UpgradesAddon.onEnable()` with `upgradesManager.addPrice(...)` or `addReward(...)`.
+3. If it's an ongoing bonus rather than a one-off, add a listener that sums it with `BonusCalculator`.
+4. Add locale keys under `upgrades.prices.<name>` or `upgrades.rewards.<name>` in `en-US.yml`, then add them to **every** other locale file. The addon ships every language BentoBox core ships.
 
 ## Dependency Source Lookup
 
