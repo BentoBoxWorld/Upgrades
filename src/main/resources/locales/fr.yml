@@ -1,24 +1,24 @@
 upgrades:
   commands:
     main:
-      description: Ouvre l'interface d'achats d'améliorations
+      description: Ouvre la boutique d'améliorations
       parameters: ""
     admin:
       description: "Ouvre l'interface d'administration des améliorations"
   ui:
     upgradepanel:
       currentlevel: "&7 Niveau : &a[current]&7 / &2[max]"
-      title: Magasin d'améliorations de l'ile
-      rangeupgrade: Amélioration de [rangelevel] blocs
-      norangeupgrade: "&7 Zone agrandie"
-      rangeupgradedone: "&a La zone de ton ile a été augmentée de [rangelevel] blocs"
-      limitsupgrade: "[block] limite augmentée de [level]"
-      nolimitsupgrade: "&7 [block] limites augmentée"
-      limitsupgradedone: "&a La limite de [block] de ton ile a été augmentée de [level]"
+      title: Boutique d'améliorations de l'île
+      rangeupgrade: Agrandissement de zone de [rangelevel]
+      norangeupgrade: "&7 Agrandissement de zone"
+      rangeupgradedone: "&a La zone de ton île a été augmentée de [rangelevel] blocs"
+      limitsupgrade: "Augmentation de la limite de [block] de [level]"
+      nolimitsupgrade: "&7Augmentation de la limite de [block]"
+      limitsupgradedone: "&a La limite de [block] de ton île a été augmentée de [level]"
       maxlevel: Niveau maximum atteint
-      islandneed: 'Niveau minimum de l''''ile: [islandlevel]'
-      moneycost: 'Coût: [cost]'
-      tryreloadlevel: N'oublie pas de mettre à jour le niveau de ton île
+      islandneed: 'Niveau minimum de l''île : [islandlevel]'
+      moneycost: 'Coût : [cost]'
+      tryreloadlevel: N'oublie pas de mettre à jour le niveau de ton île avec la commande level
       tiernameandlevel: "&e&o&l[name]&e &7(&a[current] &7/ &2[max]&7)"
       previous:
         name: "&7Page précédente"
@@ -40,7 +40,7 @@ upgrades:
       icon: "Icône de l'amélioration"
       icondesc: |-
         Clique pour changer
-        Prend l'objet en main
+        Utilise l'objet que tu tiens en main
       tieradd: "Ajouter un palier"
       tieredit: "Modifier un palier"
       tierdelete: "Supprimer un palier"
@@ -55,15 +55,15 @@ upgrades:
       icon: "Icône du palier"
       icondesc: |-
         Clique pour changer
-        Prend l'objet en main
+        Utilise l'objet que tu tiens en main
       nblevel: "Nombre de fois que ce palier peut être acheté"
       nbleveldesc: |-
-        Actuel [actual]
-        Clic gauche pour diminuer
-        Clic droit pour augmenter
+        Actuel : [actual]
+        Clic gauche pour diminuer le nombre
+        Clic droit pour augmenter le nombre
       order: "Changer l'ordre des paliers"
       orderdesc: |-
-        Actuel [actual]/[max]
+        Actuel : [actual]/[max]
         Clic gauche pour diminuer l'ordre
         Clic droit pour augmenter l'ordre
       prices: "Prix"
@@ -106,16 +106,14 @@ upgrades:
       listupgradetier: "Paliers de l'amélioration [upgradedata]"
       listupgradeprices: "Prix de ce palier"
   error:
-    notonisland: "&c Tu dois etre sur ton ile pour faire ça"
-    rangeovermax: "&c Tu as essayé d'améliorer ton île au dessus du maximum? Contacte
-      un administrateur"
-    increasenolimits: "&c Tu ne peux pas augmenter la limite de quelque chose sans
-      limite. Contacte un administrateur"
+    notonisland: "&c Tu dois être sur ton île pour faire ça"
+    rangeovermax: "&c Tu as essayé d'agrandir la zone de ton île au-delà du maximum ? Contacte un administrateur"
+    increasenolimits: "&c Tu ne peux pas augmenter la limite de quelque chose qui n'est pas limité. Contacte un administrateur"
     costwithdraw: "&c Impossible de retirer l'argent. Contacte un administrateur"
     placeblock: "&c Avant d'acheter cette amélioration, tu dois poser/casser au moins un bloc"
-    loaderror: "&c [what] n'a pas pu être chargé. Regarde la console pour l'erreur"
+    loaderror: "&c [what] n'a pas pu être chargé. Regarde la console pour voir l'erreur"
     upgradeinvalid: "&c L'amélioration [what] [upgradeId] n'est pas valide. Elle sera ignorée"
-    unknownerror: "&c Une erreur est survenue. Regarde la console pour l'erreur"
+    unknownerror: "&c Une erreur est survenue. Regarde la console pour voir l'erreur"
     noiteminhand: "&c Tu n'as aucun objet dans ta main principale"
     rewardinvalid: "&c Cette amélioration n'est pas configurée correctement, tu n'as donc pas été débité. Demande à un administrateur de vérifier la console"
   message:
@@ -151,23 +149,23 @@ upgrades:
       description: "Niveau d'île min. : [level]"
       admindescription: |-
         Ajoute un niveau minimum requis
-        Ce prix ne consomme rien
+        Ce prix ne retire rien au joueur
       paneltitle: "Prix en niveau d'île"
       rulequestion: |-
         Saisis la nouvelle règle pour ce prix en niveau d'île
-        Actuel : [actual]
+        Valeur actuelle : [actual]
     money:
       name: "Argent"
       description: "Coûte [amount] d'argent"
-      admindescription: "Débite la monnaie Vault"
+      admindescription: "Débite de l'argent via Vault"
       paneltitle: "Prix en argent"
       rulequestion: |-
         Saisis la formule du montant (ex. 100*[level])
-        Actuel : [actual]
+        Valeur actuelle : [actual]
     item:
       name: "Objet"
       description: "Coûte [amount]x [item]"
-      admindescription: "Demande des objets de l'inventaire"
+      admindescription: "Nécessite des objets dans l'inventaire"
       paneltitle: "Prix en objets"
     permission:
       name: "Permission"
@@ -175,8 +173,8 @@ upgrades:
       admindescription: "Réservé à une permission"
       paneltitle: "Prix en permission"
       rulequestion: |-
-        Saisis la permission
-        Actuelle : [actual]
+        Saisis le nœud de permission
+        Valeur actuelle : [actual]
   rewards:
     rangeupgrade:
       name: "Agrandissement de zone"
@@ -187,7 +185,7 @@ upgrades:
       paneltitle: "Récompense d'agrandissement de zone"
       rulequestion: |-
         Saisis la formule de zone (ex. 5, ou 2*[level])
-        Actuelle : [actual]
+        Valeur actuelle : [actual]
       invalidrule: "Formule invalide. Utilise un nombre ou une expression (ex. 5, 2*[level])"
       setformula: "Définir la formule de zone"
       formulastatus: "Formule OK"
@@ -201,16 +199,16 @@ upgrades:
     command:
       name: "Commande"
       description: "Exécute des commandes lors de l'amélioration"
-      admindescription: "Exécute des commandes console ou joueur"
+      admindescription: "Exécute des commandes depuis la console ou par le joueur"
       paneltitle: "Récompense de commande"
     spawner:
-      name: "Boost de spawner"
-      description: "+[amount] entités par déclenchement de spawner"
-      admindescription: "Fait apparaître des entités en plus à chaque activation de spawner"
-      paneltitle: "Récompense de boost de spawner"
+      name: "Boost de générateur de monstres"
+      description: "+[amount] entités à chaque déclenchement d'un générateur de monstres"
+      admindescription: "Fait apparaître des entités en plus à chaque activation d'un générateur de monstres"
+      paneltitle: "Récompense de boost de générateur de monstres"
       rulequestion: |-
         Saisis la formule du bonus d'apparition (ex. 0.5, 0.1*[level])
-        Actuelle : [actual]
+        Valeur actuelle : [actual]
       invalidrule: "Formule invalide. Utilise un nombre ou une expression (ex. 0.5, 0.1*[level])"
       setformula: "Définir la formule du bonus d'apparition"
       formulastatus: "Formule OK"
@@ -218,12 +216,12 @@ upgrades:
       formulaneededdesc: "Clique sur le papier pour définir une formule de bonus d'apparition"
     cropgrowth:
       name: "Boost de croissance des cultures"
-      description: "+[amount] déclenchement de croissance en plus par tick de culture"
-      admindescription: "Accélère la croissance des cultures par île"
+      description: "+[amount] déclenchement(s) de croissance en plus par tick de culture"
+      admindescription: "Accélère la croissance des cultures sur l'île"
       paneltitle: "Récompense de croissance des cultures"
       rulequestion: |-
         Saisis la formule du bonus de croissance (ex. 0.5, 0.1*[level])
-        Actuelle : [actual]
+        Valeur actuelle : [actual]
       invalidrule: "Formule invalide. Utilise un nombre ou une expression (ex. 0.5, 0.1*[level])"
       setformula: "Définir la formule du bonus de croissance"
       formulastatus: "Formule OK"
@@ -232,5 +230,5 @@ upgrades:
 protection:
   flags:
     UPGRADES_RANK_RIGHT:
-      description: "Choisir qui peut améliorer"
+      description: "Choisis qui peut acheter des améliorations"
       name: "Rang d'amélioration"
