@@ -5,7 +5,7 @@
 
 <div align="center">
 
-[![Discord](https://img.shields.io/discord/272499714048524288.svg?logo=discord&label=Discord)](https://discord.bentobox.world)
+[![Discord](https://discord.com/api/guilds/272499714048524288/widget.png?style=shield)](https://discord.bentobox.world)
 [![Build Status](https://ci.codemc.io/buildStatus/icon?job=BentoBoxWorld/Upgrades)](https://ci.codemc.io/job/BentoBoxWorld/job/Upgrades/)
 [![Java Version](https://img.shields.io/badge/Java-21+-orange?logo=java)](https://www.java.com)
 [![License](https://img.shields.io/github/license/BentoBoxWorld/Upgrades?color=blue)](LICENSE)
